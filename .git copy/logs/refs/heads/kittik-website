@@ -1,0 +1,9 @@
+0000000000000000000000000000000000000000 f6f87fd33732b2a967b62c45ca1e8d6f3b5b46c6 bloodofspring <t.shagin@gmail.com> 1766751067 +0300	branch: Created from master
+f6f87fd33732b2a967b62c45ca1e8d6f3b5b46c6 4924718a75290393723737318598e7e4f12a15cf bloodofspring <t.shagin@gmail.com> 1766751202 +0300	commit: feat: Added legacy path
+4924718a75290393723737318598e7e4f12a15cf 304845bc652be97651a7b8ca923c5b6f4894ab82 bloodofspring <t.shagin@gmail.com> 1766757092 +0300	commit: feat: Legacy версия перенесена на next
+304845bc652be97651a7b8ca923c5b6f4894ab82 3ef31eda3cfee23219ba4701d6a4b5e3e804d20a bloodofspring <t.shagin@gmail.com> 1766770671 +0300	commit: feat: Добавлен эффект жидкого стекла (v1)
+3ef31eda3cfee23219ba4701d6a4b5e3e804d20a 7242e9d34c5a79970e3deb3de0a1bd34dd20d70f bloodofspring <t.shagin@gmail.com> 1766771746 +0300	commit: feat: Эффект жидкого стекла сильно улучшен (v2)
+7242e9d34c5a79970e3deb3de0a1bd34dd20d70f 73d7d858a59563c93b0eddee3ab3a424eb9dbb46 bloodofspring <t.shagin@gmail.com> 1766773875 +0300	commit: feat: Раздроблены ts скрипты
+73d7d858a59563c93b0eddee3ab3a424eb9dbb46 de480142149e4e01319a3611372a572cbc3f9546 bloodofspring <t.shagin@gmail.com> 1766829696 +0300	commit: feat: Added description card
+de480142149e4e01319a3611372a572cbc3f9546 748d1252a853dc82bc6ab57b51c3b2cab5e5e40c bloodofspring <t.shagin@gmail.com> 1766831278 +0300	commit: feat: Added cat to icon
+748d1252a853dc82bc6ab57b51c3b2cab5e5e40c f6f87fd33732b2a967b62c45ca1e8d6f3b5b46c6 bloodofspring <t.shagin@gmail.com> 1766855018 +0300	reset: moving to f6f87fd33732b2a967b62c45ca1e8d6f3b5b46c6

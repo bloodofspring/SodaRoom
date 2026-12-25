@@ -1,0 +1,27 @@
+{
+  "slug": "example-feature-with-figma",
+  "intent": "feature",
+  "profile": "full",
+  "routingDecision": {
+    "complexity": "high",
+    "riskFlags": ["cross-layer", "broad-test-surface"],
+    "routingReasons": [
+      "The Figma mockup adds a UI surface whose tokens and states must match a frozen contract, so `mockup-reviewer` runs before the architect.",
+      "The flow spans UI and data boundaries, so the full profile keeps architecture, implementation, validation, and review as separate checkpoints."
+    ],
+    "estimatedWorkPackages": 2,
+    "openDecisionCount": 1
+  },
+  "summary": "Feature with Figma mockup URL — mockup-reviewer after analyst, before architect and developer",
+  "steps": [
+    { "agent": "task-analyst", "label": "Clarify and decompose" },
+    { "agent": "mockup-reviewer", "label": "Figma mockup review", "model": "strong" },
+    { "agent": "solution-architect", "label": "Design boundaries", "model": "strong" },
+    { "agent": "feature-developer", "label": "Implement" },
+    { "agent": "build-verifier", "label": "Validation gate", "model": "cheap" },
+    { "agent": "code-reviewer", "label": "Code review", "model": "cheap" }
+  ],
+  "humanGates": ["after:task-analyst"],
+  "autoChain": true,
+  "skipped": []
+}

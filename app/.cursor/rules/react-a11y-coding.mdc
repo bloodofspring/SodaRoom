@@ -1,0 +1,37 @@
+---
+description: Accessibility при написании React UI — семантика, формы, focus, keyboard
+globs: app/src/ui/**/*.tsx,app/src/ui/**/*.ts
+alwaysApply: false
+---
+
+# A11y при разработке UI
+
+Reviewer (`accessibility-reviewer`) проверяет diff; эти правила — **при написании** кода.
+
+## Семантика и ARIA
+
+- Предпочитать **нативные элементы** (`button`, `a`, `label`, `input`) вместо `div` с `onClick`.
+- **`role` / `aria-*`** — только когда нативного аналога нет; не дублировать то, что даёт семантика.
+- Заголовки — иераархия `h1`–`h6` без пропусков уровней ради стилей.
+
+## Формы
+
+- Каждый input связан с **`label`** (`htmlFor` / `id` или обёртка).
+- Сообщения об ошибках — **`aria-describedby`**, `aria-invalid` при validation errors.
+- Кнопки submit vs button — явный `type`.
+
+## Клавиатура и focus
+
+- Все интерактивные элементы **достижимы с Tab** и активируются Enter/Space где ожидается.
+- **Modals/drawers** — focus trap, возврат focus на trigger при закрытии, Esc закрывает (если по UX).
+- Не удалять видимый **focus outline** без замены на доступный custom focus style.
+
+## Контент
+
+- Изображения — **`alt`** (пустой `alt` только для декора).
+- Иконки-кнопки — **`aria-label`** или visually hidden text.
+- Динамические обновления — `aria-live` для критичных status/error (умеренно).
+
+## Проверка
+
+- При сомнении — devtools a11y tree или `accessibility-reviewer` в pipeline для UI-heavy фич.

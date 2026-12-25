@@ -1,0 +1,84 @@
+{
+  "slug": "example-feature-parallel",
+  "intent": "feature",
+  "specMode": "none",
+  "profile": "full",
+  "routingDecision": {
+    "complexity": "high",
+    "riskFlags": ["cross-layer", "concurrency-state", "broad-test-surface"],
+    "routingReasons": [
+      "Two independent review surfaces (code + security) sit on the same dependency level, so the pipeline may schedule them as one parallel wave.",
+      "The step graph carries declared write scopes so the conflict model can prove the wave conflict-free before any step is marked parallel."
+    ],
+    "estimatedWorkPackages": 2,
+    "openDecisionCount": 0
+  },
+  "summary": "Step-graph feature pipeline with one parallel review wave",
+  "steps": [
+    {
+      "id": "T1",
+      "taskIds": ["T1"],
+      "agent": "task-analyst",
+      "label": "Clarify and decompose",
+      "writeScopes": [".ai.local/team/tasks/<slug>/brief.md", ".ai.local/team/tasks/<slug>/decomposition.md"],
+      "artifactOutputId": "analysis"
+    },
+    {
+      "id": "T2",
+      "taskIds": ["T2"],
+      "agent": "solution-architect",
+      "label": "Design boundaries",
+      "model": "strong",
+      "dependsOn": ["T1"],
+      "writeScopes": [".ai.local/team/tasks/<slug>/architecture.md"],
+      "artifactOutputId": "architecture"
+    },
+    {
+      "id": "T3",
+      "taskIds": ["T3"],
+      "agent": "feature-developer",
+      "label": "Implement + unit tests",
+      "scope": "unit-in-dev",
+      "dependsOn": ["T2"],
+      "writeScopes": ["app/src/feature", ".ai.local/team/tasks/<slug>/implementation.md"],
+      "artifactOutputId": "implementation"
+    },
+    {
+      "id": "T4",
+      "taskIds": ["T4"],
+      "agent": ["code-reviewer", "security-reviewer"],
+      "label": "Review (code + security)",
+      "parallel": true,
+      "dependsOn": ["T3"],
+      "writeScopes": [".ai.local/team/tasks/<slug>/review.md", ".ai.local/team/tasks/<slug>/security-review.md"],
+      "artifactInputIds": ["implementation"],
+      "artifactOutputIds": {
+        "code-reviewer": "review",
+        "security-reviewer": "security-review"
+      }
+    },
+    {
+      "id": "T5",
+      "taskIds": ["T5"],
+      "agent": "tech-writer",
+      "label": "Documentation",
+      "dependsOn": ["T3"],
+      "writeScopes": [".ai.local/team/tasks/<slug>/documentation.md"],
+      "artifactOutputId": "documentation"
+    },
+    {
+      "id": "T6",
+      "taskIds": ["T6"],
+      "agent": "build-verifier",
+      "label": "Validation gate",
+      "model": "cheap",
+      "dependsOn": ["T4", "T5"],
+      "writeScopes": [".ai.local/team/tasks/<slug>/validation-report.md"],
+      "artifactInputIds": ["implementation", "review", "security-review"],
+      "artifactOutputId": "validation"
+    }
+  ],
+  "humanGates": ["after:task-analyst"],
+  "autoChain": true,
+  "skipped": []
+}

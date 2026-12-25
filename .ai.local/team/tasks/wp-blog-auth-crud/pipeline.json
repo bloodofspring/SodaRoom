@@ -1,0 +1,108 @@
+{
+  "slug": "wp-blog-auth-crud",
+  "intent": "feature",
+  "profile": "full",
+  "taskLevel": "L3",
+  "routingDecision": {
+    "complexity": "high",
+    "riskFlags": [
+      "cross-layer",
+      "security-sensitive",
+      "public-contract",
+      "broad-test-surface",
+      "unclear-acceptance-criteria",
+      "external-dependency"
+    ],
+    "routingReasons": [
+      "goal.md asks for a new authenticated editorial surface (login, logout, session hydration, route guard, post CRUD, revisions) over the frozen Go /api/v1 contract; that spans types, api, store, ui, app routes, config, Docker and CI, so the profile is full and the task levels to L3 (>10 files, >1 subsystem, session-cookie boundary).",
+      "Task level L3 keeps the L2 change contract: openspec-author writes proposal.md, design.md and tasks.md into openspec/changes/2026-11-08-wp-blog-auth-crud/ after the plan gate, then feature-developer executes against it; the L1 execution files stay brief.md + decomposition.md + pipeline.json in this folder.",
+      "openspec CLI 1.10.0 is installed, but the repository has no openspec/ tree; the openspec-author rule reports blocked rather than inventing directories, so `openspec init` is a precondition the human settles at the analyst gate (open decision 1).",
+      "solution-architect is skipped: the approved frontend-plan.md already fixes the App Router provider and hydration order (§3.3, §4.2), AuthGuard on next/navigation (§4.3), the route map (§4.1), Gravity UI integration (§4.11), env/CORS/cookie/deploy (§5) and the F0-F8 staging (§6.1); no unresolved boundary decision remains for the implementer to consume.",
+      "api-contract-reviewer runs before implementation because the plan introduces DTOs, mappers and exported path constants (§2.3, §2.4); the check is conformance to architecture.md §4/§7 and the existing backend api-contract-review.md — the backend contract is frozen and is not redesigned here.",
+      "build-verifier runs `yarn lint`, `yarn type-check`, `yarn test` and `yarn build` from app/ (yarn per app/yarn.lock); the repo already contradicts the preset default in one place the plan must fix — app/playwright.config.ts sets testDir './__tests__/e2e' while the smoke suite lives in app/src/__tests__/e2e.",
+      "security-reviewer (model strong) covers the httpOnly bs_session cookie with credentials: 'include', CORS origin and preflight, CSRF exposure on session writes, no credentials or session secrets in JS storage, 401 boot behaviour and 409/X-Current-Version conflict handling.",
+      "accessibility-reviewer stays because login, the neutral hydration shell and the delete/restore/purge dialogs are form-, focus- and announcement-sensitive, and frontend-plan §4.12 plus the F4 exit criteria already name a11y basics (labels, focus, error announcements); the review is read-only and does not import a design-system gate.",
+      "mockup-reviewer is omitted under an explicit task-owner waiver recorded in the handoff: there is no figma.com URL, the prompt says design is not important yet, and the Gravity UI reference plus the plan are the visual source. The preset UI-scope mockup gate is therefore waived rather than silently dropped — open decision 2 asks the human to confirm the waiver at the analyst gate.",
+      "qa-tester runs scope e2e-only after review because goal.md requires a Playwright pass for login/logout + post CRUD + restore; a separate playwright-test-planner is skipped since the plan's §6.2 test plan and F-stage exit criteria already hold the scenario matrix.",
+      "Reviewer steps are emitted serially (no parallel: true, no dependsOn graph): the chain is linear by construction and two reviewers would only contend on the manifest lock, so the plan keeps the single-pass hook path instead of switching the pipeline into graph mode.",
+      "Open decisions the analyst must resolve or carry into brief.md: (1) run `openspec init` or accept L3 without the openspec tree, (2) confirm the mockup-gate waiver, (3) purge UX — one-shot undo context vs two-step delete-then-purge since the API 409s on a live post, (4) production site and API hosts with TLS for the F8 deploy/config deliverable. Plan §7.2 items 2, 3, 5, 6, 7 keep their plan defaults (UTC dates, Russian copy, no trash list, PUBLIC_READ=true, id routes) unless the human overrides.",
+      "Plan revision 2: openspec-author removed (no openspec/ tree; L2 contract in brief.md + decomposition.md + frontend-plan.md); mockup-reviewer waiver confirmed; purge UX defaults to two-step delete→purge; production site/API hosts and TLS remain an F8 assumption."
+    ],
+    "estimatedWorkPackages": 9,
+    "openDecisionCount": 1
+  },
+  "summary": "Add login/logout, session hydration and route guard, post CRUD with revisions, and Gravity UI adoption to the App Router blog frontend against the frozen Go /api/v1 backend.",
+  "steps": [
+    {
+      "agent": "task-analyst",
+      "label": "Brief, AC-IDs and decomposition from the approved F0-F8 plan"
+    },
+    {
+      "agent": "api-contract-reviewer",
+      "label": "DTO, mapper and path-constant conformance to the frozen contract"
+    },
+    {
+      "agent": "feature-developer",
+      "label": "Implement F0-F8 with unit tests",
+      "scope": "unit-in-dev"
+    },
+    {
+      "agent": "build-verifier",
+      "label": "Lint, type-check, unit tests, production build"
+    },
+    {
+      "agent": "security-reviewer",
+      "label": "Cookie, CORS, CSRF, session-storage and 401/409 audit",
+      "model": "strong"
+    },
+    {
+      "agent": "accessibility-reviewer",
+      "label": "Login form, hydration shell and destructive dialogs a11y"
+    },
+    {
+      "agent": "code-reviewer",
+      "label": "Layer boundaries, DTO leakage and plan conformance review"
+    },
+    {
+      "agent": "qa-tester",
+      "label": "Playwright e2e for login/logout, post CRUD and restore",
+      "scope": "e2e-only"
+    }
+  ],
+  "humanGates": [
+    "after:task-analyst"
+  ],
+  "autoChain": true,
+  "skipped": [
+    {
+      "agent": "openspec-author",
+      "reason": "Plan revision 2: L3 OpenSpec storage deferred because the repository has no openspec/ tree; the L2 contract lives in brief.md + decomposition.md + the approved frontend-plan.md. The user confirmed the plan without initializing OpenSpec."
+    },
+    {
+      "agent": "solution-architect",
+      "reason": "frontend-plan.md already fixes providers/hydration (§3.3, §4.2), AuthGuard (§4.3), routes (§4.1), Gravity UI (§4.11) and deploy (§5); adding an architect would restate an approved design."
+    },
+    {
+      "agent": "mockup-reviewer",
+      "reason": "Task-owner waiver: no figma.com URL, design explicitly low priority in prompt.md, Gravity UI reference plus the plan are the visual source. Confirm the waiver at the analyst gate (open decision 2)."
+    },
+    {
+      "agent": "playwright-test-planner",
+      "reason": "frontend-plan.md §6.2 and the F4-F6 exit criteria already contain the e2e scenario matrix; qa-tester writes *.cases.md with the specs, so a separate planning gate would duplicate it."
+    },
+    {
+      "agent": "unit-test-planner",
+      "reason": "unit-in-dev on feature-developer covers both planner and generator work for mappers, thunks and components per the plan's test column."
+    },
+    {
+      "agent": "tech-writer",
+      "reason": "Env, CORS and deploy documentation is the F8 deliverable inside the implementation (frontend-plan §5), not a separate docs task."
+    },
+    {
+      "agent": "performance-auditor",
+      "reason": "No performance AC; the contract caps pagination and the plan already fixes the bundle-relevant choices (client-only hydration, no extra router or framework)."
+    }
+  ],
+  "contextBudget": "Broad surface: frontend-plan §9 lists 73 create and 17 edit paths across app/src/{types,api,store,ui,app,lib}, app/package.json, .docker and .github/workflows. Checkpoint every F-stage in .memlog.md and implementation.md; resume from artifact-manifest.json authoritativePaths.",
+  "planRevision": 2
+}

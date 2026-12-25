@@ -1,0 +1,8 @@
+---
+description: Moved to public-imports.mdc — read that file instead
+alwaysApply: false
+---
+
+# Deprecated
+
+Содержимое перенесено в **`public-imports.mdc`** (раздел `@/api`).

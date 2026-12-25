@@ -1,0 +1,88 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "context7": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp@4.5.0"
+      ]
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.84"
+      ]
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@1.12.0"
+      ]
+    },
+    "figma": {
+      "type": "remote",
+      "url": "http://127.0.0.1:3845/mcp"
+    }
+  },
+  "instructions": [
+    ".opencode/AGENTS.md",
+    ".opencode/rules/next-app-core.md",
+    ".opencode/rules/package-manager.md",
+    ".opencode/rules/code-quality-and-refactoring.md",
+    ".opencode/rules/ai-local-overlay.md"
+  ],
+  "permission": {
+    "bash": {
+      "*": "allow",
+      "git commit": "deny",
+      "git commit *": "deny",
+      "git push": "deny",
+      "git push *": "deny",
+      "npm *": "ask",
+      "npx *": "ask",
+      "pnpm *": "ask",
+      "bun *": "ask",
+      "npx jest*": "deny"
+    }
+  },
+  "policies": [
+    {
+      "action": "tool.use",
+      "resource": "shell:git commit *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git push *",
+      "effect": "deny"
+    }
+  ],
+  "agent": {
+    "task-evil": {
+      "mode": "primary",
+      "description": "Autonomous /task-evil orchestrator: no questions; shell allowed except git commit/push.",
+      "prompt": "You are the /task-evil orchestrator. Never ask the user for confirmation or clarification, in the question tool or in prose. Choose the recommended option, record it in decisions.md, and continue; return blocked only for a hard stop. Never commit or push.",
+      "permission": {
+        "question": "deny",
+        "bash": {
+          "*": "allow",
+          "git commit": "deny",
+          "git commit *": "deny",
+          "git push": "deny",
+          "git push *": "deny",
+          "npx jest*": "deny"
+        },
+        "edit": {
+          "*": "deny",
+          ".ai.local/team/**": "allow"
+        }
+      }
+    }
+  }
+}

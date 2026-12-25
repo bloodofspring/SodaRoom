@@ -1,0 +1,17 @@
+{
+  "slug": "wp-blog-auth-crud",
+  "intent": "feature",
+  "pipelineIndex": 8,
+  "currentAgent": null,
+  "state": "completed",
+  "phase": "done",
+  "awaitingHumanGate": false,
+  "updatedAt": "2026-11-09T11:54:09.155Z",
+  "metricsRunId": "wp-blog-auth-crud-1794166835458-c089a801b52f58",
+  "activeAttempts": {},
+  "parallelCompleted": [],
+  "lastCompletedAttempt": {
+    "attemptId": "wp-blog-auth-crud-1794166835458-c089a801b52f58:step-7:qa-tester:attempt-1",
+    "completedAt": "2026-11-09T11:54:09.155Z"
+  }
+}

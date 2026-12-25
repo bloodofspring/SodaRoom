@@ -1,0 +1,41 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [ master ]
+  push:
+    branches-ignore: [ master ]
+
+jobs:
+  build-lint-test:
+    name: Build, Lint & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: app/.nvmrc
+          cache: yarn
+          cache-dependency-path: app/yarn.lock
+
+      - name: Install dependencies
+        working-directory: ./app
+        run: yarn install --frozen-lockfile
+
+      - name: Lint
+        working-directory: ./app
+        run: yarn lint
+
+      - name: Test
+        working-directory: ./app
+        run: yarn test
+
+      - name: Build
+        working-directory: ./app
+        env:
+          NEXT_PUBLIC_API_BASE_URL: http://localhost:8200
+        run: yarn build

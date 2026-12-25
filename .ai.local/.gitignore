@@ -1,0 +1,12 @@
+# Files written by the in-task self-learning engine and by legacy-team
+# migration backups. Local safety net — never commit.
+*.lock
+*.tmp
+.rollback/
+.template-base.json
+*.intent
+# Rebuildable SQLite projection of .ai.local/team; never commit a database.
+team.db
+team.db-wal
+team.db-shm
+team-db-errors.log

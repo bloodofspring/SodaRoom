@@ -1,0 +1,9 @@
+feat: Added cat to icon
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# Текущая ветка: kittik-website
+# Изменения, которые будут включены в коммит:
+#	изменено:      app/src/app/favicon.ico
+#	изменено:      app/src/app/layout.tsx
+#

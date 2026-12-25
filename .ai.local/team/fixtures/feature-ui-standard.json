@@ -1,0 +1,24 @@
+{
+  "slug": "example-feature-ui-standard",
+  "intent": "feature",
+  "profile": "standard",
+  "routingDecision": {
+    "complexity": "medium",
+    "riskFlags": [],
+    "routingReasons": [
+      "The scope includes app/src/ui/** and there is no figma.com URL, so mockup-reviewer reviews against the acceptance criteria.",
+      "Profile is standard, so a UI feature schedules mockup-reviewer before feature-developer."
+    ],
+    "estimatedWorkPackages": 1,
+    "openDecisionCount": 0
+  },
+  "summary": "UI feature without a Figma URL",
+  "steps": [
+    { "agent": "mockup-reviewer", "label": "Review UI against AC", "model": "strong" },
+    { "agent": "feature-developer", "label": "Implement", "model": "cheap" },
+    { "agent": "build-verifier", "label": "Validation gate", "model": "cheap" }
+  ],
+  "humanGates": [],
+  "autoChain": true,
+  "skipped": []
+}

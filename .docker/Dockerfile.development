@@ -1,0 +1,20 @@
+FROM node:26-alpine
+
+WORKDIR /app
+
+RUN npm install -g corepack \
+  && corepack enable \
+  && corepack prepare yarn@1.22.22 --activate
+
+# Install dependencies
+COPY app/package.json app/yarn.lock* app/package-lock.json* ./
+RUN yarn install --frozen-lockfile
+
+# Copy source files
+COPY app/ ./
+
+# Expose port
+EXPOSE 3000
+
+# Start development server
+CMD ["yarn", "dev"] 

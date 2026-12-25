@@ -1,0 +1,36 @@
+---
+description: Next.js App Router — Server/Client Components, data fetching, loading and error UI
+globs: app/src/app/**/*,app/**/app/**/*
+alwaysApply: false
+---
+
+# Next.js App Router
+
+Применять при работе с `app/src/app/**` или маршрутами App Router в целевом репо.
+
+## Server vs Client
+
+- **Server Components по умолчанию** — без `'use client'`, если не нужны hooks, browser API, event handlers.
+- **`'use client'`** — только для интерактива, `useState`/`useEffect`, browser-only API.
+- Не тянуть store/RTK и тяжёлый client-state в Server Components без необходимости.
+
+## Data fetching
+
+- Предпочитать fetch/data-loader на **server** (RSC, route handlers, server actions — по принятому в репо паттерну).
+- **Не дублировать** один запрос в RSC и client без причины.
+- Кеш и revalidate — как в существующих страницах репо (`fetch` options, `revalidate`, tags).
+
+## Маршруты и UX
+
+- Для async routes использовать **`loading.tsx`**, **`error.tsx`**, **`not-found.tsx`** по образцу соседних routes.
+- **Suspense** — для медленных client/server секций; fallback согласован с дизайн-системой.
+- Навигация — `navigation-router-stack.mdc` + router/link паттерны проекта.
+
+## Границы слоёв
+
+- RSC/route handlers **не импортируют UI-компоненты с client-only зависимостями** напрямую в server tree без `'use client'` границы.
+- Доменные типы — `@/types`; вызовы backend — через `@/api` / services, не raw `fetch` из page.tsx без слоя API.
+
+## Эталон
+
+Смотри существующий route той же сложности в `app/src/app/**` и повтори структуру (`reference-features.mdc`).

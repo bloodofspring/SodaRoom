@@ -1,0 +1,115 @@
+{
+  "paths": [
+    ".ai.local/team/tasks/wp-blog-auth-crud/prompt.md",
+    ".ai.local/team/tasks/wp-blog-auth-crud/goal.md",
+    ".ai.local/team/tasks/wp-blog-auth-crud/pipeline.json",
+    ".ai.local/team/tasks/wp-blog-auth-crud/artifact-manifest.json",
+    ".ai.local/team/tasks/wp-blog-auth-crud",
+    "a11y-review.md",
+    "app/src/app",
+    "app/src/ui",
+    "app/src/components",
+    "app/src/store",
+    "app/src/lib",
+    "app/globals.css",
+    "app/package.json",
+    "app/src/__tests__/unit/ui",
+    "app/src/lib/security"
+  ],
+  "chains": [
+    {
+      "for": ".ai.local/team/tasks/wp-blog-auth-crud/prompt.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/wp-blog-auth-crud/goal.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/wp-blog-auth-crud/pipeline.json",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/wp-blog-auth-crud/artifact-manifest.json",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/wp-blog-auth-crud",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "a11y-review.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/app",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/ui",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/components",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/store",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/lib",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/globals.css",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/package.json",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/__tests__/unit/ui",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "app/src/lib/security",
+      "overlays": [
+        ".ai.local"
+      ]
+    }
+  ],
+  "read": [
+    ".ai.local/conventions.md",
+    ".ai.local/rules/task-levels.md"
+  ]
+}

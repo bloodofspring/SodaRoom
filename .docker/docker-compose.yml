@@ -1,0 +1,26 @@
+name: bonesofspring
+
+services:
+  app-dev:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile.development
+    volumes:
+      - ../app:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+
+  app-prod:
+    image: bonesofspring/bonesofspring:latest
+    container_name: bonesofspring
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      # NEXT_PUBLIC_* is inlined at image build time (see Dockerfile.production);
+      # runtime environment entries for it are inert. Pass the build arg in CI.
+      - NODE_ENV=production

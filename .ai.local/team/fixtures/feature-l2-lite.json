@@ -1,0 +1,27 @@
+{
+  "slug": "example-feature-l2-lite",
+  "intent": "feature",
+  "profile": "standard",
+  "routingDecision": {
+    "complexity": "moderate",
+    "riskFlags": ["cross-layer", "public-contract"],
+    "routingReasons": [
+      "L2-lite: the public contract is machine-checked by the OpenAPI contract gate, so no L2 OpenSpec is required.",
+      "Bounded cross-layer change: one human gate after the analyst; the contract review and code review freeze the design.",
+      "Generated trees, snapshots, CLI goldens, docs, and test fixtures do not count toward the substantive-file threshold."
+    ],
+    "estimatedWorkPackages": 2,
+    "openDecisionCount": 0
+  },
+  "summary": "Bounded additive API + UI change with a machine-checked contract",
+  "steps": [
+    { "agent": "task-analyst", "label": "Brief, decomposition, ux-design", "model": "cheap" },
+    { "agent": "api-contract-reviewer", "label": "Contract review", "model": "standard" },
+    { "agent": "feature-developer", "label": "Implement", "model": "standard" },
+    { "agent": "build-verifier", "label": "Validation gate", "model": "cheap" },
+    { "agent": "code-reviewer", "label": "Code review", "model": "cheap" }
+  ],
+  "humanGates": ["after:task-analyst"],
+  "autoChain": true,
+  "skipped": []
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "packageVersion": "0.2.57",
+  "platform": "claude",
+  "preset": "next",
+  "installedAt": "2026-11-09T13:10:20.656Z",
+  "managedFiles": {
+    ".claude/CLAUDE.md": "9a4f4aff8fb74e77a17a058de76f49d7bf97c7be4df70231881c7b988d909ea7",
+    ".claude/rules/README.md": "e703176e70df5b52056b6e06d6a5e6be6e19f54f86b7fc9ab88289090e64095a",
+    ".claude/rules/anti-hallucination/react-next-anti-hallucination.md": "9d08a4c0fba67e9b866d4c4a25537dd7b2c80e42ce463d14b48a896265984724",
+    ".claude/rules/api-and-data/README.md": "1caace24921f00d60a58bea551988abd15c32f13a2711ae799ce1e689b838de2",
+    ".claude/rules/api-and-data/api-services.md": "f6aeaf8f549684fdb961fe672f67abd99ec94f77088561820e3a4c3871984385",
+    ".claude/rules/api-and-data/http-client.md": "c015aae66b6dcd7b8767b67f6e58a31bcda56be8360c5f90cbb2ddfd7ad0c350",
+    ".claude/rules/api-and-data/store-rtk.md": "6872602a8346a20ec8fbe290429cf6f163dd276a2932aa847ee59b4df0c625d2",
+    ".claude/rules/architecture/README.md": "289158e67b7048545c69efdb4d5e03cc721dbf23d66e0cfe5830093d281d2326",
+    ".claude/rules/architecture/architecture-boundaries-ui.md": "49cad3dfe4349542e99a117ab8f8fbfdc36073a98a972bcd42f34680e0be0eb1",
+    ".claude/rules/architecture/architecture-boundaries.md": "3ea4cede1079030e339bb3c858107707f93c209047d359f75af683ffb7d557d6",
+    ".claude/rules/architecture/feature-delivery-workflow.md": "50b5f25e503e5ab8e2a632e8ee6b362dfd96824d9cb35f9d5a9525f6c0ebaf50",
+    ".claude/rules/architecture/layer-barrel-exports.md": "57976890944b31be45f452e645df78336a589ca4a59579941718659c056fb988",
+    ".claude/rules/architecture/product-specs-authoring.md": "734b2f340f3d405f7f074c155d9d23bee9f9fb7a49f2a9082e2d2b90e3080876",
+    ".claude/rules/architecture/product-specs.md": "c4c2536a6cff2652dbbe4fc7aac5bbfd7fa03a38fbdf61b5588a76dbd4e77f72",
+    ".claude/rules/architecture/public-imports.md": "0f8e75c387a65c7999e296f5ec8fc73947bc8ffef676c52874ed63e1e902b478",
+    ".claude/rules/architecture/reference-features.md": "6fdd0f373597336f22c705b669b5b6ac46c1b16b6ca3551432a945de7eda5c86",
+    ".claude/rules/stack/README.md": "8dda2a6cacc3346300ea445bcb87d157c898fabdc820ca202667b915f9088de2",
+    ".claude/rules/stack/arrow-functions.md": "862a896d71a30d526801c0028ec16cffac7cbe1c93003d9de994aed7fe2754d6",
+    ".claude/rules/stack/navigation-router-ui.md": "d415b0fd79eefb6859febe29148e6741167a98603fdfed64c37ba730ee1ab182",
+    ".claude/rules/stack/navigation-router.md": "8d5657b7702bf9d828b09b0252104e68ca607677e4d741a912b67f6538d85aee",
+    ".claude/rules/stack/next-app-core.md": "bca27d7b81d2973c8273f254aeb2532349391f7ecf5745e718861b69904753ad",
+    ".claude/rules/stack/next-app-router.md": "a6398e84d302ad9cd6c12f7a6260f8a6efec55a9913920df701c0d33cd9f75df",
+    ".claude/rules/stack/next-static-export.md": "560a13cc077b94839392b2f0cc5b1336a5df4920be9f6b15ede022cd22faa63f",
+    ".claude/rules/stack/no-type-assertion.md": "f8a48ef41ff701ef4efa4cb532a4bddc93a9d5fe688387cc52bd3579f3a64a02",
+    ".claude/rules/stack/types-jsdoc.md": "67c308bd144fa47a146e56b12d45a3ea674504e58eff746c5c2a49f6bd521dc3",
+    ".claude/rules/testing/README.md": "0018e4e37f60352fafac64cad74209aedf88e9129d9bbbd3016a6cb36efe7e0a",
+    ".claude/rules/testing/playwright-agents.md": "a74c9b0f32daa48592281290afbc26e0e56670e1623e1a733ca9c94a5eda3f5a",
+    ".claude/rules/testing/tests-e2e-structure.md": "acd3504fc755f8d9f0351800793088dc82d88ca8c0563b810d0d76e3db268f26",
+    ".claude/rules/testing/tests-unit.md": "43b411fcf232faf3c73bb83adce52a2bbbbfd28c2c02e45de0c526c22a9721ba",
+    ".claude/rules/tooling-and-review/README.md": "27a956fa7fa68c58cd17a9b598580b06cb2241aadef29e3b647a31ab418d99ec",
+    ".claude/rules/tooling-and-review/agent-team-intake.md": "c8c3c0fc718b8021d0970c838d76b888f75eff067fe18002cfd03a9209e88051",
+    ".claude/rules/tooling-and-review/agent-team-orchestrator.md": "172fa0f3a6bd7da11036c38b6be2c9401d6e507db33f0047c0d96958d7e19047",
+    ".claude/rules/tooling-and-review/ai-local-overlay.md": "972259e2cc1e6e86315ac6b685d8bfd05e9fd43ec305a0c798818164c5926467",
+    ".claude/rules/tooling-and-review/anti-hallucination-contract.md": "8dc1be740e6f66973a37f465c80d20f653be00bdc830f2e70cba191d154d6a1d",
+    ".claude/rules/tooling-and-review/anti-sycophancy-discipline.md": "83ddc94913f6e4149842917cb6158a860cdfd5f15436165647c3cf0a172ca216",
+    ".claude/rules/tooling-and-review/code-quality.md": "64524573875721107ab06b71b909b662a87d60df34c3815cff48b8270465ed5d",
+    ".claude/rules/tooling-and-review/code-review-mr.md": "ce22b72fb656fbbd062cc116c83b4eabd3c8fab53bb29d2f5bc00f6d5e80cd84",
+    ".claude/rules/tooling-and-review/design-guidance.md": "2a608609beb4ca9f5a07a6abd15fcdb5d8e5a0729e777fac6487a8ececf074ff",
+    ".claude/rules/tooling-and-review/interactive-questions.md": "371c28b6721b05b657762e0def0c03feed23ca0f82ccc29a75cd4ed3144a23da",
+    ".claude/rules/tooling-and-review/language-policy.md": "93d2850f5fd2da50fd7726ce6c582a4dc537c0ce2cb3466ad95b0a045795c03c",
+    ".claude/rules/tooling-and-review/mcp-usage.md": "dde35c969b97d91ede91f412d9813fae3bec53927c0ea8db606ff32c81485970",
+    ".claude/rules/tooling-and-review/mockup-review.md": "ebcaf0f29687f1da723bccb2b2c31c532699784e50bda1c87ee2369574391d50",
+    ".claude/rules/tooling-and-review/package-manager.md": "1379a44ca0bffda92cebf50006fe31567620090b5d8321246e0ae18fdd6f6d9b",
+    ".claude/rules/tooling-and-review/post-change-lint.md": "5261c289011d9e6200f2ad3dc6d58059efb6495ede55b190d8649d85ffaea7e2",
+    ".claude/rules/tooling-and-review/preset-goals.md": "64636373bd5d12fdb9474114e922de90ecb8a59ad42fe1cb08cef84ebd6e8e22",
+    ".claude/rules/tooling-and-review/preset-layering.md": "7ec6812043ed665927f0b1e422d687ff3dbbc4acdde333b802ed9229b52a8199",
+    ".claude/rules/tooling-and-review/preset-no-cross-stack-leakage.md": "e041e415331767aeb488c0bb57870ad30f47298084eee6b32ff27bbfa27ad0b0",
+    ".claude/rules/tooling-and-review/preset-pr-checklist.md": "d56b39fb68206a233eddd9641ea7bfcdc75607a7c6d444f306ecd1abf80c432f",
+    ".claude/rules/tooling-and-review/preset-token-budget.md": "02f05e044d0b0ca4bb9dfc4781cefff015ae6c44bce2eb1e0885e6d797a277fd",
+    ".claude/rules/tooling-and-review/preset-twin-sync.md": "abc1f1a1bc6b712c316613ba0663b97b4719ca9b7032d6caaa90e523c38b7591",
+    ".claude/rules/tooling-and-review/preset-writing-style.md": "bf6d413e2f7875c9d2e338d22d338ff8be0246e191c8a9bf57ea13f30c6bbefa",
+    ".claude/rules/tooling-and-review/security-next.md": "ff67c72d8255a9d7951a8d57135dc8a783de6a7823b418e823a20bf815cf42e1",
+    ".claude/rules/tooling-and-review/technical-retro.md": "e1d4052791f09b63230efe7a78c9f22c5fddc057df1a23d781554f84404260f5",
+    ".claude/rules/tooling-and-review/ux-design.md": "a618a207e56b120f7c75e7ed50ceb4deba59c92c84febe34a64bba80c47d42da",
+    ".claude/rules/ui-and-accessibility/README.md": "60476cf73ffcaa2c9e2010a9b8b13c14d52e663a7f7bdde8fea3fb8edd6a6a2c",
+    ".claude/rules/ui-and-accessibility/component-catalog-gate.md": "9001b28798a2817ef248a84a3d35ea93ea6500a41e1e109d9cbe2dfa6361f354",
+    ".claude/rules/ui-and-accessibility/css-property-order.md": "8a0d313eb724409f7594595b02c567c3568469fa8b9f840bfdac0b0356a8ef7d",
+    ".claude/rules/ui-and-accessibility/design-tokens-binding.md": "a73112f521fc3400b7d8cabf82354a819f86b9ca0bf380ebc984a5c8427c5efe",
+    ".claude/rules/ui-and-accessibility/forms-validation.md": "a33a2a1e3ef523c0e0a2073e8e84fd348b58b7505feffbd87a42ce6d36cbd8aa",
+    ".claude/rules/ui-and-accessibility/no-props-spread.md": "486df6b63d8e8dcfee8a468cc52d9cbc65f8d25628628c0898ffe12fa198d0a4",
+    ".claude/rules/ui-and-accessibility/react-a11y-coding.md": "98a19fc69bc4d6cb53dfac21004b82d99c67a04d015c2d5cdd0d3619fcf71b7c",
+    ".claude/rules/ui-and-accessibility/react-ui.md": "ad003d29f1d90a3ad85a2faa13496ff19e382eeb74c502805906cea29ca25a65",
+    ".claude/commands/README.md": "a49a1bbed464176ebdee52e7237b16e9261f4a528c1f303b76ebb5eb31e45f9c",
+    ".claude/commands/migrate-tasks.md": "05efdf1b74d20dd3f4b3d1f3ddcab3ebf8f714ee351b8bd9c57b7474132eabcd",
+    ".claude/commands/spec-start.md": "4c6ca849ea2d8835a9cc0902a4e39749510db1021fbc0b1a623a46c9644afbf1",
+    ".claude/commands/task-continue.md": "8538cab37bba2f9e54b9e1483689df14d77d91b7c471f91be44b7800333f4e1a",
+    ".claude/commands/task-evil.md": "1abb0f46865e9d69aeec5c0f2246df6ed1b271a289233f5edde9f745f10704ec",
+    ".claude/commands/task.md": "d7752b8219f71b4a4007629e617504f2b5a1a302f18f28cf5296700776a36eac",
+    ".claude/commands/technical-retro.md": "034893773995a91867029e924493056fbf65bb2908a15ff9935ab491237e4d3f",
+    ".claude/commands/update.md": "fde425318d15ea6b722c2c16a8baa62e50c972cb5b10668565139bf802b76ce9",
+    ".claude/skills/README.md": "6e3e425b9a3091c23ffc81fe84e9dadefa88a8fac299a4c090b76b333070d652",
+    ".claude/skills/ci-investigation/SKILL.md": "b13ed9de0716671b7d192dc2ba7fec139466a933b52f25c075623dcdef38b399",
+    ".claude/skills/code-review/SKILL.md": "c70205874bba1f155971a665ff0b863c40788f14192fa111ee01b7d646d7d1d7",
+    ".claude/skills/debug-investigation/SKILL.md": "a3bf3d1dc50366b983fa89b84ee9bfeb491ce11fbd005f5949baf273c79cb99f",
+    ".claude/skills/feature-delivery/SKILL.md": "0d73925b4670eb7c81fa870e85c9c058e5416dfce53b9ebcde8b421ab36498eb",
+    ".claude/skills/figma-fidelity/SKILL.md": "2d7260959247ab64c7bfb47cf988749c4794be382a347c0f7e452a87619fe4a4",
+    ".claude/skills/mockup-review/SKILL.md": "e9a36200174e647add91ab13b3bfbb8f1162a7151e513817fd2118d531044cdc",
+    ".claude/skills/playwright-e2e/SKILL.md": "df1ef0a4febcd7939757d8ffdffa4f347aa09e4fb030a84be2d89cd80701ffe8",
+    ".claude/skills/react-performance/SKILL.md": "6733b1a21dd4ac2661b72ed3ad41f925b6acea0861e6e294410915848c442750",
+    ".claude/skills/spec-authoring/SKILL.md": "37fcaf06088daee07de6b620a522143823d831579aa9c824bc1d7040f1d25e9d",
+    ".claude/skills/spec-discovery/SKILL.md": "bce9d01acab4d24015eda8c268c0c13d3893c1b258c2689b36ae25014ac47d91",
+    ".claude/skills/technical-retro/SKILL.md": "3b173c33fb6792c073a80e3c8b37a12335f637a3a25df75bbc650f32aff32beb",
+    ".claude/skills/unit-testing/SKILL.md": "57b81de9ebb35570c280b090baa2167792aefd12774e0e5f3a731c4c0bc457d9",
+    ".claude/skills/ux-design/SKILL.md": "74b70875ba3d41ffb8401c42bc8c9e442e73b36c6a6b0d8d9d2aae0a6017479c",
+    ".claude/skills/write-adr/SKILL.md": "607d70eff78d6a7b67b783237721fdc42eaa5170cb6175882e7e2a4adf132242",
+    ".claude/agents/README.md": "919823cb36bbd3bfc5e89853ac165b7a4de7a5d8ca67fe679f024c16c147ecf2",
+    ".claude/agents/accessibility-reviewer.md": "833a15ef721263a6875b211ec14e2edb25cbabf4e04ee08354515cfc3bf0c093",
+    ".claude/agents/api-contract-reviewer.md": "2705bb25583a4f290a73e5debba5ce404561b0d6233cd03de3552f549d47c32a",
+    ".claude/agents/build-verifier.md": "5f453f20ae2011699da0b008760a07e058c0a5df7561e1cb8e3ffc5f5bacc758",
+    ".claude/agents/ci-investigator.md": "f5026f86e861824a62cd2c115c5e46d213fb711d65b4e56ac1dec38211657980",
+    ".claude/agents/code-reviewer.md": "7e85cfa9ae63930dfae366112dd8127098bd6ef38de9facfb6b5d5d81dbe41bd",
+    ".claude/agents/codebase-analyzer.md": "36d3d9a4d9772346e65a2aaf9527f781f2a451d0f4c9e2211d72ca3fa7a87c54",
+    ".claude/agents/debugger.md": "fa1a2c72a4f556a936217c0f2a55116d622eb3394ac6d80572cbd3b92baa5464",
+    ".claude/agents/feature-developer.md": "52e03fe66bd71e47eec027ca95818d95a3666620fcc719696c9d46ec67701ebe",
+    ".claude/agents/migration-specialist.md": "4a7a2d94650ebd061e20b439af189b3dd5c1236dbab91fc63e3402862a73e6b4",
+    ".claude/agents/mockup-reviewer.md": "6a19ca1ede0ed9cf36fc9a56939f68a4a9bd1112ca7b1e079102f14fa7e9572f",
+    ".claude/agents/openspec-author.md": "42b6b2f530b09faefef63077aaff2fadde6668dfa90230ee21d2a5f4de5591f7",
+    ".claude/agents/performance-auditor.md": "e6b267337ceb04a2b2ab655e928f83e9ad74880e181f4608b15257a61c47a036",
+    ".claude/agents/playwright-test-generator.md": "944b07d03584873fb397c5dc50316c1cb275e5e97b39e6eb879d8775e2fd8491",
+    ".claude/agents/playwright-test-healer.md": "910613c4cebcc569b131e178eeb581f30a48cb0dd18c71de03319f29f75cddbe",
+    ".claude/agents/playwright-test-planner.md": "15d1cb77cb9ec1e1563e245b29f592e46e743072ca02346a90d7321e3540baa3",
+    ".claude/agents/qa-tester.md": "6273d5add17c233253fafdf201259a8bfeb44a443ea0ee7e36ee18b75e03b55b",
+    ".claude/agents/security-reviewer.md": "a09ca93f57a044fe8ebecd93d57bf445e8b0e1c909267c7066a550f2c5402f1e",
+    ".claude/agents/solution-architect.md": "963505bd1065d7668cca931c3620687e20c9107e69e6e300e6ac9534f4bbaa1a",
+    ".claude/agents/task-analyst.md": "0645145471c471568d9b3040bede2f59786a14675c0fc2aa4ab223cf5d1c19c1",
+    ".claude/agents/task-router.md": "6fe01a09b8ac80400e45fd84712720633444fe0cfe772f90826a6eeecad2e8bc",
+    ".claude/agents/tech-writer.md": "d5cd8c9bca2fefaf41d596766c57eb0bccadd47103c2899dff986f86798f3291",
+    ".claude/agents/unit-test-generator.md": "01afa7d5324b25221ee60e6d9f37940db0f1fc641b7cd03177b5946c85a55c07",
+    ".claude/agents/unit-test-healer.md": "41fc7b0bb4cc2000d436a4e4750de24dee020f2822055e89ed9567bb8d389ea9",
+    ".claude/agents/unit-test-planner.md": "99f575702a047ec1fd00e4d94dc9710c5ed57335271f0664d8d8712bb886b212",
+    ".claude/hooks/README.md": "d5dc8d4f56b9ee46f70a7a6ab270a601f22f89e95bafc75962db6443d7781019",
+    ".claude/hooks/chain-team-phases.sh": "f8bdf63eb8931ef0e107495e1f575aa60ece01661d0b917e6b40c34be4cc9838",
+    ".claude/hooks/check-preset-update.mjs": "b6e91bf36e8cfcb1d2cb616ffca9e9658e7f3bbcf2ac1349118c249846d05034",
+    ".claude/hooks/examples/README.md": "813ca4fb187fc465a089a85d4838f65b324fe93269851dc6ae4662b856405df0",
+    ".claude/hooks/examples/format-edited.example.sh": "fd4df1d6c2a5673f963febd4f3f21ec8c42899645bdc53144d713c66b2affc76",
+    ".claude/hooks/examples/secret-guard.example.sh": "51cbc95c3a1b64dfc5b19901932b4e3a047ade9332451282f254bf5f8d45a58f",
+    ".claude/hooks/examples/test-on-save.example.sh": "ae185e383811e2f8f89ae5f631993705c06fc8cf7216cf8f0862a5b55c64ca2a",
+    ".claude/hooks/guard-shell-command.sh": "31e1451148c17aedbcc2e9f372e50f079624f2624fb93505ba74850543749c75",
+    ".claude/hooks/list-ai-local.mjs": "4acb5ba33401dcc6bae865b32ac4ff2f9bd89f02e15d7dfa9f953ed14334f930",
+    ".claude/MCP.md": "39d9b00b863aeb9913a7ad08384d5dde33270b0ff460d7d4016bfc18b4eb7e09",
+    "AGENTS.md": "3b6523dda6a914b7c42b3f3a2c79b6790f1c41597271b398a2d8b7192dc39fd1"
+  },
+  "mergedConfigs": {
+    ".claude/settings.json": {
+      "created": true,
+      "added": {
+        "keys": [
+          "$schema",
+          "permissions",
+          "permissions.deny",
+          "permissions.ask",
+          "hooks",
+          "hooks.PreToolUse",
+          "hooks.SubagentStop",
+          "hooks.SessionStart"
+        ],
+        "permissions": {
+          "deny": [
+            "Bash(git commit *)",
+            "Bash(git push *)",
+            "Bash(npx jest*)",
+            "Bash(git commit)",
+            "Bash(git push)"
+          ],
+          "ask": [
+            "Bash(bun *)",
+            "Bash(npm *)",
+            "Bash(npx *)",
+            "Bash(pnpm *)"
+          ]
+        },
+        "hooks": {
+          "PreToolUse": [
+            "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-shell-command.sh"
+          ],
+          "SubagentStop": [
+            "${CLAUDE_PROJECT_DIR}/.claude/hooks/chain-team-phases.sh"
+          ],
+          "SessionStart": [
+            "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-preset-update.mjs\" --format claude",
+            "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/list-ai-local.mjs\" --format claude"
+          ]
+        }
+      }
+    },
+    ".mcp.json": {
+      "created": true,
+      "serversKey": "mcpServers",
+      "shippedIds": [
+        "context7",
+        "playwright-test",
+        "chrome-devtools",
+        "figma"
+      ],
+      "added": {
+        "keys": [
+          "mcpServers"
+        ]
+      }
+    }
+  },
+  "managedDirectories": [
+    ".claude/rules",
+    ".claude/commands",
+    ".claude/skills",
+    ".claude/agents",
+    ".claude/hooks"
+  ],
+  "shippedMcpServerIds": [
+    "context7",
+    "playwright-test",
+    "chrome-devtools",
+    "figma"
+  ]
+}
