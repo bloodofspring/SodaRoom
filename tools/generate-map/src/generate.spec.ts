@@ -10,7 +10,10 @@ import {
   TILE_GRASS,
   TILE_SHELF,
   TILE_TREE,
+  EDGE_SAFE_TILES,
   TILE_WALL,
+  edgeDistanceTiles,
+  tileCenter,
   unreachableFloorTiles,
   type MapManifest,
   type ShelfRecord,
@@ -152,9 +155,36 @@ describe('generateWorld', () => {
       }
     }
     expect(shapes.some((shape) => shape.aspect >= 1.35 || shape.fill <= 0.68)).toBe(true)
+    let longestStraight = 0
+    for (let ty = 2; ty < 254; ty += 1) {
+      let run = 0
+      for (let tx = 2; tx < 254; tx += 1) {
+        const kind = world.collision[ty * 256 + tx] ?? TILE_WALL
+        const wild =
+          kind === TILE_FOREST || kind === TILE_TREE || kind === TILE_BUSH || kind === TILE_GRASS
+        const north = world.collision[(ty - 1) * 256 + tx] ?? TILE_WALL
+        const northWild =
+          north === TILE_FOREST || north === TILE_TREE || north === TILE_BUSH || north === TILE_GRASS
+        if (wild && !northWild) {
+          run += 1
+          longestStraight = Math.max(longestStraight, run)
+        } else {
+          run = 0
+        }
+      }
+    }
+    expect(longestStraight).toBeLessThan(12)
     expect(world.collision[world.manifest.spawnTy * 256 + world.manifest.spawnTx]).toBe(
       TILE_FLOOR,
     )
+    expect(
+      edgeDistanceTiles(
+        tileCenter(world.manifest.spawnTx),
+        tileCenter(world.manifest.spawnTy),
+        256,
+        256,
+      ),
+    ).toBeGreaterThanOrEqual(EDGE_SAFE_TILES)
     expect(
       unreachableFloorTiles(
         world.collision,

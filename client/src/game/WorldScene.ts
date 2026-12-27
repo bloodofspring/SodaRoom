@@ -9,6 +9,8 @@ import {
   TILE_SIZE,
   TILE_TREE,
   TILE_WALL,
+  edgeDarkness,
+  edgeDistanceTiles,
   shelfHeight,
   distanceTiles,
   isNearShelf,
@@ -27,6 +29,7 @@ import {
   bushFrame,
   paintWorldTile,
   stampEnvFrame,
+  stampShelfProp,
   treeFrame,
   type AtlasImage,
 } from './env-art.ts'
@@ -63,7 +66,8 @@ export class WorldScene extends Phaser.Scene {
   private tall = new Map<string, Phaser.GameObjects.Image>()
   private pendingBubbles = new Map<string, { text: string; until: number }>()
   private arrows!: Phaser.GameObjects.Graphics
-  private fog!: Phaser.GameObjects.Rectangle
+  private fog!: Phaser.GameObjects.Image
+  private fogCanvas: HTMLCanvasElement | null = null
   private edgeFog!: Phaser.GameObjects.Rectangle
   private fogAlpha = 0
   private edgeFogAlpha = 0
@@ -106,15 +110,22 @@ export class WorldScene extends Phaser.Scene {
     this.createAvatarTextures()
     this.createPropTextures()
     this.arrows = this.add.graphics().setDepth(20010)
+    this.fogCanvas = document.createElement('canvas')
+    this.fogCanvas.width = Math.max(1, Math.floor(this.scale.width))
+    this.fogCanvas.height = Math.max(1, Math.floor(this.scale.height))
+    if (this.textures.exists('forest-fog')) {
+      this.textures.remove('forest-fog')
+    }
+    this.textures.addCanvas('forest-fog', this.fogCanvas)
     this.fog = this.add
-      .rectangle(0, 0, this.scale.width, this.scale.height, 0x101612, 1)
+      .image(0, 0, 'forest-fog')
       .setOrigin(0, 0)
       .setScrollFactor(0)
       .setDepth(20000)
       .setAlpha(0)
       .setVisible(false)
     this.edgeFog = this.add
-      .rectangle(0, 0, this.scale.width, this.scale.height, 0x050608, 1)
+      .rectangle(0, 0, this.scale.width, this.scale.height, 0x000000, 1)
       .setOrigin(0, 0)
       .setScrollFactor(0)
       .setDepth(20002)
@@ -198,10 +209,20 @@ export class WorldScene extends Phaser.Scene {
     this.syncAvatars(delta)
     this.fadeTallProps()
     this.drawArrows()
-    this.syncForestFog(delta, local)
     if (local) {
       const view = this.views.get(this.localId)
-      this.followCamera(delta, view?.x ?? local.x, view?.y ?? local.y)
+      const px = view?.x ?? local.x
+      const py = view?.y ?? local.y
+      if (this.camReady && Math.hypot(px - this.camX, py - this.camY) > 96) {
+        this.camX = px
+        this.camY = py
+        this.cameras.main.centerOn(px, py)
+      } else {
+        this.followCamera(delta, px, py)
+      }
+    }
+    this.syncForestFog(delta, local)
+    if (local) {
       void this.mapLoader.ensureAround(worldToTile(local.x), worldToTile(local.y))
       if (this.pendingShelf && isNearShelf(local.x, local.y, this.pendingShelf)) {
         this.tryOpenShelf(this.pendingShelf)
@@ -234,35 +255,60 @@ export class WorldScene extends Phaser.Scene {
 
   private syncForestFog(delta: number, local: PlayerSnapshot | undefined) {
     const cam = this.cameras.main
-    if (this.fog.width !== cam.width || this.fog.height !== cam.height) {
-      this.fog.setSize(cam.width, cam.height)
+    if (
+      this.fogCanvas &&
+      (this.fogCanvas.width !== cam.width || this.fogCanvas.height !== cam.height)
+    ) {
+      const fogTexture = this.textures.get('forest-fog') as Phaser.Textures.CanvasTexture
+      fogTexture.setSize(Math.max(1, Math.floor(cam.width)), Math.max(1, Math.floor(cam.height)))
+      this.fogCanvas = fogTexture.getCanvas()
+      this.fog.setTexture('forest-fog')
+      this.fog.setDisplaySize(cam.width, cam.height)
     }
+    const canvas = this.fogCanvas
     if (this.edgeFog.width !== cam.width || this.edgeFog.height !== cam.height) {
       this.edgeFog.setSize(cam.width, cam.height)
     }
     const ease = 1 - Math.exp(-delta / 220)
-    const forestTarget = local && this.inForest(local.x, local.y) ? 0.28 : 0
+    const forestTarget = local && this.inForest(local.x, local.y) ? 1 : 0
     this.fogAlpha += (forestTarget - this.fogAlpha) * ease
-    if (this.fogAlpha < 0.01) {
-      this.fogAlpha = 0
+    if (this.fogAlpha < 0.01 || !canvas || !local) {
+      this.fogAlpha = this.fogAlpha < 0.01 ? 0 : this.fogAlpha
       this.fog.setVisible(false)
     } else {
+      const ctx = canvas.getContext('2d')
+      if (ctx) {
+        const view = this.views.get(this.localId)
+        const zoom = cam.zoom
+        const sx = ((view?.x ?? local.x) - cam.worldView.x) * zoom
+        const sy = ((view?.y ?? local.y) - cam.worldView.y) * zoom
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        const radius = Math.hypot(canvas.width, canvas.height) * 0.62
+        const gradient = ctx.createRadialGradient(sx, sy, 28, sx, sy, radius)
+        gradient.addColorStop(0, 'rgba(255,255,255,0)')
+        gradient.addColorStop(0.28, `rgba(250,252,254,${0.16 * this.fogAlpha})`)
+        gradient.addColorStop(0.58, `rgba(244,248,252,${0.4 * this.fogAlpha})`)
+        gradient.addColorStop(1, `rgba(236,242,246,${0.78 * this.fogAlpha})`)
+        ctx.fillStyle = gradient
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        const fogTexture = this.textures.get('forest-fog') as Phaser.Textures.CanvasTexture
+        fogTexture.refresh()
+      }
       this.fog.setVisible(true)
-      this.fog.setAlpha(this.fogAlpha)
+      this.fog.setAlpha(1)
     }
 
     const manifest = this.mapLoader.manifest
     let edgeTarget = 0
-    if (manifest) {
-      const view = cam.worldView
-      const worldW = manifest.width * TILE_SIZE
-      const worldH = manifest.height * TILE_SIZE
-      const dist = Math.min(view.x, view.y, worldW - view.right, worldH - view.bottom)
-      const fade = 10 * TILE_SIZE
-      const t = Math.max(0, Math.min(1, (fade - dist) / fade))
-      edgeTarget = t * t * (3 - 2 * t)
+    if (local && manifest) {
+      edgeTarget = edgeDarkness(
+        edgeDistanceTiles(local.x, local.y, manifest.width, manifest.height),
+      )
     }
     this.edgeFogAlpha += (edgeTarget - this.edgeFogAlpha) * ease
+    if (edgeTarget >= 0.96) {
+      this.edgeFogAlpha = 1
+    }
     if (this.edgeFogAlpha < 0.01) {
       this.edgeFogAlpha = 0
       this.edgeFog.setVisible(false)
@@ -482,6 +528,12 @@ export class WorldScene extends Phaser.Scene {
     stamp('prop-shelf-2', 'shelf-2')
     stamp('prop-shelf-3', 'shelf-3')
     stamp('prop-shelf-4', 'shelf-4')
+    for (const height of [1, 2, 3, 4] as const) {
+      const key = `prop-shelf-${height}-cap`
+      if (!this.textures.exists(key)) {
+        this.textures.addCanvas(key, stampShelfProp(atlas, `shelf-${height}`, true))
+      }
+    }
   }
 
   private syncTallProps() {
@@ -512,14 +564,20 @@ export class WorldScene extends Phaser.Scene {
             texture = forestBush ? `prop-${bushFrame(tx, ty)}` : ''
           } else if (kind === TILE_SHELF) {
             const shelf = this.shelfAt(tx, ty)
-            texture = `prop-shelf-${shelfHeight(shelf ?? { height: 1 })}`
+            const grid = this.mapLoader.grid
+            const capped = !grid || tileAt(grid, tx, ty - 1) !== TILE_SHELF
+            texture = `prop-shelf-${shelfHeight(shelf ?? { height: 1 })}${capped ? '-cap' : ''}`
           }
           if (!texture) {
             continue
           }
           const key = `${tx},${ty}`
           live.add(key)
-          if (this.tall.has(key)) {
+          const existing = this.tall.get(key)
+          if (existing) {
+            if (existing.texture.key !== texture) {
+              existing.setTexture(texture)
+            }
             continue
           }
           const image = this.add

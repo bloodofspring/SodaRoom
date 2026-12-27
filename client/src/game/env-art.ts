@@ -52,6 +52,37 @@ export const drawEnvFrame = (
   ctx.drawImage(atlas, sx, sy, sw, sh, dx, dy, dw ?? sw, dh ?? sh)
 }
 
+export const stampShelfProp = (atlas: AtlasImage, name: EnvFrameName, withCap: boolean) => {
+  const body = stampEnvFrame(atlas, name)
+  if (!withCap) {
+    return body
+  }
+  const capH = 10
+  const canvas = document.createElement('canvas')
+  canvas.width = body.width
+  canvas.height = body.height + capH
+  const ctx = canvas.getContext('2d')
+  if (!ctx) {
+    return body
+  }
+  ctx.imageSmoothingEnabled = false
+  ctx.fillStyle = '#4a301c'
+  ctx.fillRect(0, 0, canvas.width, capH)
+  ctx.fillStyle = '#6d4a2c'
+  ctx.fillRect(0, 1, canvas.width, 6)
+  ctx.fillStyle = '#8d6238'
+  ctx.fillRect(1, 2, canvas.width - 2, 4)
+  ctx.fillStyle = '#c4a06a'
+  ctx.fillRect(2, 3, canvas.width - 4, 1)
+  ctx.fillStyle = '#3a2416'
+  ctx.fillRect(0, 0, 1, capH)
+  ctx.fillRect(canvas.width - 1, 0, 1, capH)
+  ctx.fillStyle = '#24160e'
+  ctx.fillRect(0, capH - 2, canvas.width, 2)
+  ctx.drawImage(body, 0, capH)
+  return canvas
+}
+
 export const stampEnvFrame = (atlas: AtlasImage, name: EnvFrameName, scale = 1) => {
   const [, , sw, sh] = ENV_FRAMES[name]
   const canvas = document.createElement('canvas')

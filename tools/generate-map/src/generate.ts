@@ -1,6 +1,7 @@
 import {
   CHUNK_SIZE,
   DEFAULT_MAP_SEED,
+  EDGE_SAFE_TILES,
   TILE_BUSH,
   TILE_CARPET,
   TILE_FLOOR,
@@ -12,8 +13,10 @@ import {
   TILE_WALL,
   WORLD_TILES,
   chunkIndex,
+  edgeDistanceTiles,
   floodWalkable,
   isWalkableTile,
+  tileCenter,
   tileOffset,
   unreachableFloorTiles,
   type MapChunk,
@@ -394,7 +397,11 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
         if (tx <= 1 || ty <= 1 || tx >= width - 2 || ty >= height - 2) {
           continue
         }
-        if (!inForestShape(tx, ty, cx, cy, kind, rx, ry, rng() * 0.9)) {
+        const wobble =
+          Math.sin(tx * 0.21 + ty * 0.17 + i) * 2.1 +
+          Math.cos(tx * 0.13 - ty * 0.27 - i * 0.6) * 1.8 +
+          (rng() - 0.5) * 3.2
+        if (!inForestShape(tx, ty, cx, cy, kind, rx, ry, wobble)) {
           continue
         }
         const index = ty * width + tx
@@ -421,6 +428,92 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
       }
     }
     wellCenters.push({ tx: cx, ty: cy, span })
+  }
+
+  const wild = (kind: number) =>
+    kind === TILE_FOREST || kind === TILE_TREE || kind === TILE_BUSH || kind === TILE_GRASS
+  const growable = (kind: number) =>
+    kind === TILE_WALL || kind === TILE_FLOOR || kind === TILE_CARPET || kind === TILE_GRASS
+  const dirs = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ] as const
+  for (let pass = 0; pass < 5; pass += 1) {
+    const next = Uint8Array.from(tiles)
+    for (let ty = 2; ty < height - 2; ty += 1) {
+      for (let tx = 2; tx < width - 2; tx += 1) {
+        const index = ty * width + tx
+        const kind = tiles[index] ?? TILE_WALL
+        if (kind === TILE_SHELF || kind === TILE_TREE) {
+          continue
+        }
+        let near = 0
+        for (const [dx, dy] of dirs) {
+          if (wild(tiles[(ty + dy) * width + tx + dx] ?? TILE_WALL)) {
+            near += 1
+          }
+        }
+        const grit = rng()
+        if (wild(kind)) {
+          if (near <= 2 && grit < 0.42) {
+            next[index] = grit < 0.18 ? TILE_BUSH : TILE_GRASS
+          }
+          continue
+        }
+        if (!growable(kind)) {
+          continue
+        }
+        if (near >= 4 && grit < 0.7) {
+          next[index] = grit < 0.22 ? TILE_BUSH : TILE_FOREST
+        } else if (near >= 2 && grit < 0.38) {
+          next[index] = grit < 0.16 ? TILE_FOREST : grit < 0.28 ? TILE_BUSH : TILE_GRASS
+        } else if (near === 1 && grit < 0.2) {
+          next[index] = grit < 0.08 ? TILE_BUSH : TILE_GRASS
+        }
+      }
+    }
+    tiles.set(next)
+  }
+  for (let ty = 2; ty < height - 2; ty += 1) {
+    for (let tx = 2; tx < width - 2; tx += 1) {
+      const index = ty * width + tx
+      if ((tiles[index] ?? TILE_WALL) !== TILE_FOREST) {
+        continue
+      }
+      const fringe =
+        !wild(tiles[index - 1] ?? TILE_WALL) ||
+        !wild(tiles[index + 1] ?? TILE_WALL) ||
+        !wild(tiles[index - width] ?? TILE_WALL) ||
+        !wild(tiles[index + width] ?? TILE_WALL)
+      if (fringe && rng() < 0.46) {
+        tiles[index] = rng() < 0.62 ? TILE_BUSH : TILE_TREE
+      } else if (!fringe && rng() < 0.08) {
+        tiles[index] = TILE_TREE
+      }
+    }
+  }
+  for (let ty = 1; ty < height - 1; ty += 1) {
+    for (let tx = 1; tx < width - 1; tx += 1) {
+      const index = ty * width + tx
+      if ((tiles[index] ?? TILE_WALL) !== TILE_TREE) {
+        continue
+      }
+      const nearTreeWild = [
+        tiles[index - 1],
+        tiles[index + 1],
+        tiles[index - width],
+        tiles[index + width],
+      ].some((kind) => kind === TILE_FOREST || kind === TILE_TREE || kind === TILE_BUSH)
+      if (!nearTreeWild) {
+        tiles[index] = TILE_FOREST
+      }
+    }
   }
 
   const placeRack = (
@@ -695,6 +788,35 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
 
   if ((tiles[spawnTy * width + spawnTx] ?? TILE_WALL) === TILE_CARPET) {
     setTile(tiles, width, spawnTx, spawnTy, TILE_FLOOR)
+  }
+  const spawnDist = edgeDistanceTiles(
+    tileCenter(spawnTx),
+    tileCenter(spawnTy),
+    width,
+    height,
+  )
+  if (
+    (tiles[spawnTy * width + spawnTx] ?? TILE_WALL) !== TILE_FLOOR ||
+    spawnDist < EDGE_SAFE_TILES
+  ) {
+    let best = Number.POSITIVE_INFINITY
+    for (let ty = 1; ty < height - 1; ty += 1) {
+      for (let tx = 1; tx < width - 1; tx += 1) {
+        if ((tiles[ty * width + tx] ?? TILE_WALL) !== TILE_FLOOR) {
+          continue
+        }
+        const dist = Math.hypot(tx - spawnCenter.tx, ty - spawnCenter.ty)
+        if (
+          dist >= best ||
+          edgeDistanceTiles(tileCenter(tx), tileCenter(ty), width, height) < EDGE_SAFE_TILES
+        ) {
+          continue
+        }
+        best = dist
+        spawnTx = tx
+        spawnTy = ty
+      }
+    }
   }
 
   const shelves: ShelfRecord[] = []

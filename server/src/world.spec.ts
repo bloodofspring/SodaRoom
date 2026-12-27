@@ -7,11 +7,16 @@ import type { WebSocket } from 'ws'
 import {
   TICK_MS,
   BOOK_SAVE_COOLDOWN_MS,
+  EDGE_SAFE_TILES,
+  EDGE_WARP_TILES,
   TILE_FLOOR,
   TILE_WALL,
+  edgeDistanceTiles,
   findPath,
   isNearShelf,
+  isWalkableTile,
   nearestApproachTile,
+  tileAt,
   tileCenter,
   worldToTile,
   type ServerMessage,
@@ -133,6 +138,72 @@ describe('world', () => {
     expect(worldToTile(after?.x ?? 0)).toBe(stand.tx)
     expect(worldToTile(after?.y ?? 0)).toBe(stand.ty)
     expect(before).toBeTruthy()
+  })
+
+  it('warps inland after reaching the map edge', async () => {
+    await boot()
+    const socket = new FakeSocket()
+    world.attach(socket as unknown as WebSocket)
+    join(socket, 'Ada', browserA)
+    const start = lastOf(socket, 'welcome')
+    expect(start).toBeTruthy()
+    if (!start) {
+      return
+    }
+
+    let edge: { tx: number; ty: number } | null = null
+    let edgePath = Number.POSITIVE_INFINITY
+    for (let ty = 1; ty < map.grid.height - 1; ty += 1) {
+      for (let tx = 1; tx < map.grid.width - 1; tx += 1) {
+        if (!isWalkableTile(tileAt(map.grid, tx, ty))) {
+          continue
+        }
+        const dist = edgeDistanceTiles(
+          tileCenter(tx),
+          tileCenter(ty),
+          map.grid.width,
+          map.grid.height,
+        )
+        if (dist > EDGE_WARP_TILES) {
+          continue
+        }
+        const path = findPath(
+          map.grid,
+          map.manifest.spawnTx,
+          map.manifest.spawnTy,
+          tx,
+          ty,
+        )
+        if (path.length === 0 || path.length >= edgePath) {
+          continue
+        }
+        edge = { tx, ty }
+        edgePath = path.length
+      }
+    }
+    expect(edge).toBeTruthy()
+    if (!edge) {
+      return
+    }
+
+    socket.emit('message', JSON.stringify({ type: 'moveTo', tx: edge.tx, ty: edge.ty }))
+    const deadline = Date.now() + 25_000
+    let warped = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
+    while (Date.now() < deadline) {
+      warped = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
+      if (
+        warped &&
+        edgeDistanceTiles(warped.x, warped.y, map.grid.width, map.grid.height) >= EDGE_SAFE_TILES &&
+        Math.hypot(warped.x - start.x, warped.y - start.y) > 64
+      ) {
+        break
+      }
+      await wait(TICK_MS)
+    }
+    expect(warped).toBeTruthy()
+    expect(
+      edgeDistanceTiles(warped?.x ?? 0, warped?.y ?? 0, map.grid.width, map.grid.height),
+    ).toBeGreaterThanOrEqual(EDGE_SAFE_TILES)
   })
 
   it('moves diagonally when both axes are held', async () => {

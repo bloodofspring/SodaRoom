@@ -6,13 +6,18 @@ import {
   PLAYER_SPEED,
   TICK_MS,
   TILE_SIZE,
+  EDGE_SAFE_TILES,
+  EDGE_WARP_TILES,
   canOccupy,
+  edgeDistanceTiles,
   findPath,
   isNearShelf,
+  isWalkableTile,
   parseClientMessage,
   parseJsonMessage,
   shelfCapacity,
   shelfHeight,
+  tileAt,
   tileCenter,
   tryMove,
   worldToTile,
@@ -47,10 +52,31 @@ export class World {
   private readonly players = new Map<string, Player>()
   private timer: NodeJS.Timeout | null = null
 
+  private readonly warpTiles: Array<{ tx: number; ty: number }> = []
+
   constructor(
     private readonly map: LoadedMap,
     private readonly books: BooksStore,
-  ) {}
+  ) {
+    for (let ty = 1; ty < this.map.grid.height - 1; ty += 1) {
+      for (let tx = 1; tx < this.map.grid.width - 1; tx += 1) {
+        if (!isWalkableTile(tileAt(this.map.grid, tx, ty))) {
+          continue
+        }
+        if (
+          edgeDistanceTiles(
+            tileCenter(tx),
+            tileCenter(ty),
+            this.map.grid.width,
+            this.map.grid.height,
+          ) < EDGE_SAFE_TILES
+        ) {
+          continue
+        }
+        this.warpTiles.push({ tx, ty })
+      }
+    }
+  }
 
   start() {
     this.timer = setInterval(() => this.tick(), TICK_MS)
@@ -367,7 +393,31 @@ export class World {
       player.x = moved.x
       player.y = moved.y
     }
+    for (const player of this.players.values()) {
+      this.warpIfAtEdge(player)
+    }
     this.broadcast({ type: 'snapshot', players: this.snapshot() })
+  }
+
+  private warpIfAtEdge(player: Player) {
+    const dist = edgeDistanceTiles(
+      player.x,
+      player.y,
+      this.map.grid.width,
+      this.map.grid.height,
+    )
+    if (dist > EDGE_WARP_TILES || this.warpTiles.length === 0) {
+      return
+    }
+    const tile = this.warpTiles[Math.floor(Math.random() * this.warpTiles.length)]
+    if (!tile) {
+      return
+    }
+    player.x = tileCenter(tile.tx)
+    player.y = tileCenter(tile.ty)
+    player.path = []
+    player.dx = 0
+    player.dy = 0
   }
 
   private broadcast(message: ServerMessage) {
