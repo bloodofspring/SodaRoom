@@ -5,8 +5,14 @@ type Node = { tx: number; ty: number; g: number; f: number }
 
 const keyOf = (tx: number, ty: number) => `${tx},${ty}`
 
-const heuristic = (ax: number, ay: number, bx: number, by: number) =>
-  Math.abs(ax - bx) + Math.abs(ay - by)
+const heuristic = (ax: number, ay: number, bx: number, by: number) => {
+  const dx = Math.abs(ax - bx)
+  const dy = Math.abs(ay - by)
+  return Math.max(dx, dy) + (Math.SQRT2 - 1) * Math.min(dx, dy)
+}
+
+const walkable = (grid: CollisionGrid, tx: number, ty: number) =>
+  inBounds(tx, ty, grid.width, grid.height) && isWalkableTile(tileAt(grid, tx, ty))
 
 export const findPath = (
   grid: CollisionGrid,
@@ -15,10 +21,7 @@ export const findPath = (
   goalTx: number,
   goalTy: number,
 ): Array<{ tx: number; ty: number }> => {
-  if (!inBounds(goalTx, goalTy, grid.width, grid.height)) {
-    return []
-  }
-  if (!isWalkableTile(tileAt(grid, goalTx, goalTy))) {
+  if (!walkable(grid, goalTx, goalTy)) {
     return []
   }
   if (startTx === goalTx && startTy === goalTy) {
@@ -31,10 +34,14 @@ export const findPath = (
   const cameFrom = new Map<string, string>()
   const bestG = new Map<string, number>([[keyOf(startTx, startTy), 0]])
   const dirs = [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
+    [1, 0, 1],
+    [-1, 0, 1],
+    [0, 1, 1],
+    [0, -1, 1],
+    [1, 1, Math.SQRT2],
+    [1, -1, Math.SQRT2],
+    [-1, 1, Math.SQRT2],
+    [-1, -1, Math.SQRT2],
   ] as const
 
   while (open.length > 0) {
@@ -58,17 +65,17 @@ export const findPath = (
       return path.reverse()
     }
 
-    for (const [dx, dy] of dirs) {
+    for (const [dx, dy, cost] of dirs) {
       const nx = current.tx + dx
       const ny = current.ty + dy
-      if (!inBounds(nx, ny, grid.width, grid.height)) {
+      if (!walkable(grid, nx, ny)) {
         continue
       }
-      if (!isWalkableTile(tileAt(grid, nx, ny))) {
+      if (dx !== 0 && dy !== 0 && (!walkable(grid, current.tx + dx, current.ty) || !walkable(grid, current.tx, current.ty + dy))) {
         continue
       }
       const nextKey = keyOf(nx, ny)
-      const g = current.g + 1
+      const g = current.g + cost
       const known = bestG.get(nextKey)
       if (known !== undefined && g >= known) {
         continue

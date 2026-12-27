@@ -5,6 +5,7 @@ export default defineConfig({
     include: [
       'shared/src/**/*.spec.ts',
       'server/src/**/*.spec.ts',
+      'client/src/**/*.spec.ts',
       'tools/generate-map/src/**/*.spec.ts',
     ],
     testTimeout: 30_000,

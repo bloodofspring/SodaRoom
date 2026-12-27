@@ -39,9 +39,10 @@ const lockBrowserZoom = () => {
 
 const startGame = (
   onShelf: (shelf: ShelfRecord) => void,
+  onNewBook: (shelf: ShelfRecord) => void,
   onShelfPrompt: (shelf: ShelfRecord | null) => void,
 ) => {
-  const bootData = { mapLoader, net, onShelf, onShelfPrompt }
+  const bootData = { mapLoader, net, onShelf, onNewBook, onShelfPrompt }
   return new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game-root',
@@ -73,6 +74,7 @@ const boot = async () => {
     ui.enterWorld()
     game = startGame(
       (shelf) => ui.openShelf(shelf),
+      (shelf) => ui.newBook(shelf),
       (shelf) => ui.setShelfPrompt(shelf),
     )
     net.send({ type: 'join', name, browserId: getBrowserId() })

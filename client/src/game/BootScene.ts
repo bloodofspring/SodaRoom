@@ -8,6 +8,7 @@ export type WorldBootData = {
   mapLoader: MapLoader
   net: Net
   onShelf: (shelf: ShelfRecord) => void
+  onNewBook: (shelf: ShelfRecord) => void
   onShelfPrompt: (shelf: ShelfRecord | null) => void
 }
 

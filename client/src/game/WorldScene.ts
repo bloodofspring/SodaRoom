@@ -73,12 +73,16 @@ export class WorldScene extends Phaser.Scene {
   private edgeFogAlpha = 0
   private held = new Set<string>()
   private interactQueued = false
+  private newBookQueued = false
   private lastDir = { dx: 0, dy: 0 }
   private camX = 0
   private camY = 0
   private camReady = false
   private onShelf: ((shelf: ShelfRecord) => void) | null = null
+  private onNewBook: ((shelf: ShelfRecord) => void) | null = null
   private onShelfPrompt: ((shelf: ShelfRecord | null) => void) | null = null
+  private destMark!: Phaser.GameObjects.Graphics
+  private destTile: { tx: number; ty: number } | null = null
   private chatOpen = false
   private panelOpen = false
   private pendingShelf: ShelfRecord | null = null
@@ -96,11 +100,13 @@ export class WorldScene extends Phaser.Scene {
     mapLoader: MapLoader
     net: Net
     onShelf: (shelf: ShelfRecord) => void
+    onNewBook: (shelf: ShelfRecord) => void
     onShelfPrompt: (shelf: ShelfRecord | null) => void
   }) {
     this.mapLoader = data.mapLoader
     this.net = data.net
     this.onShelf = data.onShelf
+    this.onNewBook = data.onNewBook
     this.onShelfPrompt = data.onShelfPrompt
   }
 
@@ -110,6 +116,7 @@ export class WorldScene extends Phaser.Scene {
     this.createAvatarTextures()
     this.createPropTextures()
     this.arrows = this.add.graphics().setDepth(20010)
+    this.destMark = this.add.graphics().setDepth(19900)
     this.fogCanvas = document.createElement('canvas')
     this.fogCanvas.width = Math.max(1, Math.floor(this.scale.width))
     this.fogCanvas.height = Math.max(1, Math.floor(this.scale.height))
@@ -152,6 +159,7 @@ export class WorldScene extends Phaser.Scene {
         return
       }
       this.pendingShelf = null
+      this.markDest(tx, ty)
       this.net.send({ type: 'moveTo', tx, ty })
     })
 
@@ -188,6 +196,7 @@ export class WorldScene extends Phaser.Scene {
       if (next.dx !== this.lastDir.dx || next.dy !== this.lastDir.dy) {
         this.lastDir = next
         this.pendingShelf = null
+        this.clearDest()
         this.net.send({ type: 'move', dx: next.dx, dy: next.dy })
       }
     }
@@ -202,6 +211,15 @@ export class WorldScene extends Phaser.Scene {
         this.tryOpenShelf(nearby)
       }
     }
+    if (this.newBookQueued) {
+      this.newBookQueued = false
+      if (!this.panelOpen && nearby) {
+        this.tryNewBook(nearby)
+      }
+    }
+    if (local && this.destTile && worldToTile(local.x) === this.destTile.tx && worldToTile(local.y) === this.destTile.ty) {
+      this.clearDest()
+    }
 
     this.redrawChunks()
     this.syncTallProps()
@@ -209,6 +227,7 @@ export class WorldScene extends Phaser.Scene {
     this.syncAvatars(delta)
     this.fadeTallProps()
     this.drawArrows()
+    this.drawDestMark()
     if (local) {
       const view = this.views.get(this.localId)
       const px = view?.x ?? local.x
@@ -372,6 +391,9 @@ export class WorldScene extends Phaser.Scene {
       const panelOpen = panel instanceof HTMLElement && !panel.hidden
       if (key === 'f' && !panelOpen) {
         this.interactQueued = true
+      }
+      if (key === 'n' && !panelOpen) {
+        this.newBookQueued = true
       }
       return
     }
@@ -804,6 +826,7 @@ export class WorldScene extends Phaser.Scene {
     }
     const approach = nearestApproachTile(grid, shelf.tx, shelf.ty, local.x, local.y)
     if (approach) {
+      this.markDest(approach.tx, approach.ty)
       this.net.send({ type: 'moveTo', tx: approach.tx, ty: approach.ty })
     }
   }
@@ -814,5 +837,36 @@ export class WorldScene extends Phaser.Scene {
       return
     }
     this.onShelf?.(shelf)
+  }
+
+  private tryNewBook(shelf: ShelfRecord) {
+    const local = this.players.get(this.localId)
+    if (!local || !isNearShelf(local.x, local.y, shelf)) {
+      return
+    }
+    this.onNewBook?.(shelf)
+  }
+
+  private markDest(tx: number, ty: number) {
+    this.destTile = { tx, ty }
+  }
+
+  private clearDest() {
+    this.destTile = null
+    this.destMark.clear()
+  }
+
+  private drawDestMark() {
+    this.destMark.clear()
+    if (!this.destTile) {
+      return
+    }
+    const x = this.destTile.tx * TILE_SIZE + TILE_SIZE / 2
+    const y = this.destTile.ty * TILE_SIZE + TILE_SIZE / 2
+    const pulse = 7 + Math.round(Math.sin(this.time.now / 140) * 2)
+    this.destMark.lineStyle(2, 0xf0d36b, 0.95)
+    this.destMark.strokeRect(x - pulse, y - pulse, pulse * 2, pulse * 2)
+    this.destMark.lineBetween(x - 4, y, x + 4, y)
+    this.destMark.lineBetween(x, y - 4, x, y + 4)
   }
 }

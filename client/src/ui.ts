@@ -5,7 +5,7 @@ import {
   type ServerMessage,
   type ShelfRecord,
 } from '@sodoroom/shared'
-import { bookColor, bookWidth, layoutRowTilts } from './book-look.ts'
+import { bookColor, bookFootprint, bookPattern, bookWidth, layoutRowTilts } from './book-look.ts'
 import { copy } from './copy.ts'
 import { renderMarkdown } from './markdown.ts'
 import type { Net } from './net.ts'
@@ -80,18 +80,30 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     const box = panel()
     if (box instanceof HTMLElement) {
       box.hidden = true
+      box.classList.remove('panel-editor')
     }
     state.shelfId = null
   }
 
   const spine = (book: BookSummary, tilt: number) => {
     const width = bookWidth(book.id, book.chars)
+    const footprint = bookFootprint(width, tilt)
     const lean = tilt < 0 ? 'lean-left' : tilt > 0 ? 'lean-right' : ''
+    const title = escapeHtml(book.title)
     return `
-      <button class="spine ${lean}" data-read="${book.id}" style="--spine:${bookColor(book.id)};width:${width}px;transform:rotate(${tilt}deg)">
-        <span>${escapeHtml(book.title)}</span>
-      </button>
+      <div class="spine-slot" style="width:${footprint.slotWidth}px">
+        <button class="spine ${lean} pattern-${bookPattern(book.id)}" data-read="${book.id}" style="--spine:${bookColor(book.id)};width:${width}px;margin-left:${footprint.offsetX}px;transform:rotate(${tilt}deg)">
+          <i class="spine-pages"></i>
+          <span class="spine-title">${title}</span>
+          <span class="spine-tip">${title}</span>
+        </button>
+      </div>
     `
+  }
+
+  const shelfPlants = (rowIndex: number) => {
+    const vine = rowIndex % 2 === 0 ? '<i class="shelf-plant vine"></i>' : ''
+    return `<i class="shelf-plant pot"></i><i class="shelf-plant moss"></i>${vine}`
   }
 
   const showShelf = (shelfId: string, books: BookSummary[], height: number) => {
@@ -101,30 +113,31 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     if (!(box instanceof HTMLElement)) {
       return
     }
+    if (books.length === 0) {
+      box.hidden = true
+      toast(copy.emptyShelf)
+      return
+    }
     box.hidden = false
+    box.classList.remove('panel-editor')
     const rows = shelfRowCount(height)
     const perRow = SHELF_BOOKS_PER_ROW
     const rowHtml = Array.from({ length: rows }, (_, rowIndex) => {
       const items = books.slice(rowIndex * perRow, rowIndex * perRow + perRow)
+      const plants = shelfPlants(rowIndex)
       if (items.length === 0) {
-        return `<div class="shelf-row"></div>`
+        return `<div class="shelf-row">${plants}</div>`
       }
-      const tilts = layoutRowTilts(items.map((book) => book.id))
-      return `<div class="shelf-row">${items.map((book, index) => spine(book, tilts[index] ?? 0)).join('')}</div>`
+      const tilts = layoutRowTilts(items.map((book) => ({ id: book.id, width: bookWidth(book.id, book.chars) })))
+      return `<div class="shelf-row">${plants}${items.map((book, index) => spine(book, tilts[index] ?? 0)).join('')}</div>`
     }).join('')
     box.innerHTML = `
       <div class="shelf-case">
         <h2>${copy.shelfTitle}</h2>
-        ${books.length === 0 ? `<p>${copy.emptyShelf}</p>${rowHtml}` : rowHtml}
+        ${rowHtml}
         <p class="lock-note">${copy.locked}</p>
-        <div class="shelf-actions">
-          <button data-new="1">${copy.newBook}</button>
-          <button data-close="1">${copy.close}</button>
-        </div>
       </div>
     `
-    box.querySelector('[data-close]')?.addEventListener('click', closePanels)
-    box.querySelector('[data-new]')?.addEventListener('click', () => showEditor())
     box.querySelectorAll('[data-read]').forEach((button) => {
       button.addEventListener('click', () => {
         const bookId = button.getAttribute('data-read')
@@ -141,16 +154,15 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
       return
     }
     box.hidden = false
+    box.classList.remove('panel-editor')
     box.innerHTML = `
       <div class="reader">
         <h2>${escapeHtml(message.title)}</h2>
         <p>${escapeHtml(message.authorName)}</p>
         <div class="preview">${renderMarkdown(message.markdown)}</div>
         <p class="lock-note">${copy.locked}</p>
-        <button data-close="1">${copy.close}</button>
       </div>
     `
-    box.querySelector('[data-close]')?.addEventListener('click', closePanels)
   }
 
   const showEditor = () => {
@@ -159,29 +171,18 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
       return
     }
     box.hidden = false
+    box.classList.add('panel-editor')
     box.innerHTML = `
       <div class="editor">
-        <label>${copy.bookTitle}<input name="title" maxlength="80" /></label>
-        <label>${copy.bookBody}<textarea name="markdown"></textarea></label>
-        <div class="preview"></div>
-        <p class="lock-note">${copy.locked}</p>
+        <input name="title" maxlength="80" placeholder="${copy.bookTitle}" />
+        <textarea name="markdown" placeholder="${copy.bookBody}"></textarea>
         <div class="shelf-actions">
           <button data-save="1">${copy.sign}</button>
-          <button data-close="1">${copy.close}</button>
         </div>
       </div>
     `
     const titleInput = box.querySelector('input[name="title"]')
     const body = box.querySelector('textarea')
-    const preview = box.querySelector('.preview')
-    const refresh = () => {
-      if (preview && body instanceof HTMLTextAreaElement) {
-        preview.innerHTML = renderMarkdown(body.value)
-      }
-    }
-    body?.addEventListener('input', refresh)
-    refresh()
-    box.querySelector('[data-close]')?.addEventListener('click', closePanels)
     box.querySelector('[data-save]')?.addEventListener('click', () => {
       if (!(titleInput instanceof HTMLInputElement) || !(body instanceof HTMLTextAreaElement) || !state.shelfId) {
         return
@@ -198,6 +199,9 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
         markdown: body.value,
       })
     })
+    if (titleInput instanceof HTMLInputElement) {
+      titleInput.focus()
+    }
   }
 
   window.addEventListener('keydown', (event) => {
@@ -210,6 +214,13 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
         event.preventDefault()
         event.stopImmediatePropagation()
         closePanels()
+      }
+    }
+    if (event.key.toLowerCase() === 'n') {
+      const box = panel()
+      if (box instanceof HTMLElement && !box.hidden && state.shelfId && !isTyping(event)) {
+        event.preventDefault()
+        showEditor()
       }
     }
     if (event.key === 'Enter') {
@@ -263,7 +274,15 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
       }
     },
     openShelf: (shelf: ShelfRecord) => {
+      if ((state.shelfBooks[shelf.id] ?? 0) === 0) {
+        toast(copy.emptyShelf)
+        return
+      }
       net.send({ type: 'shelfOpen', shelfId: shelf.id })
+    },
+    newBook: (shelf: ShelfRecord) => {
+      state.shelfId = shelf.id
+      showEditor()
     },
     setShelfPrompt: (shelf: ShelfRecord | null) => {
       const prompt = shelfPrompt()

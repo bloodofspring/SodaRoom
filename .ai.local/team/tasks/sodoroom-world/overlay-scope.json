@@ -18,7 +18,12 @@
     "client/src/game/env-atlas.ts",
     "client/public/assets/env/atlas.png",
     "client/public/assets/env/CREDITS.md",
-    "tools/generate-map/src/templates.ts"
+    "tools/generate-map/src/templates.ts",
+    "client/src/ui.ts",
+    "shared/src/pathfinding.ts",
+    "client/src/book-look.ts",
+    ".ai.local/team/tasks/sodoroom-world/prompt-log.md",
+    "client/src/copy.ts"
   ],
   "chains": [
     {
@@ -131,6 +136,36 @@
     },
     {
       "for": "tools/generate-map/src/templates.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/ui.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/pathfinding.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/book-look.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/sodoroom-world/prompt-log.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/copy.ts",
       "overlays": [
         ".ai.local"
       ]

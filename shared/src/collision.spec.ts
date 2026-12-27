@@ -53,6 +53,35 @@ describe('pathfinding', () => {
     ])
   })
 
+  it('cuts a diagonal on open floor instead of walking the rim', () => {
+    const open = {
+      width: 5,
+      height: 5,
+      tiles: Array.from({ length: 25 }, (_, index) => {
+        const tx = index % 5
+        const ty = Math.floor(index / 5)
+        return tx === 0 || ty === 0 || tx === 4 || ty === 4 ? TILE_WALL : TILE_FLOOR
+      }),
+    }
+    expect(findPath(open, 1, 1, 3, 3)).toEqual([
+      { tx: 1, ty: 1 },
+      { tx: 2, ty: 2 },
+      { tx: 3, ty: 3 },
+    ])
+  })
+
+  it('does not cut a diagonal through a wall corner', () => {
+    expect(findPath(grid, 1, 1, 1, 2)).toEqual([
+      { tx: 1, ty: 1 },
+      { tx: 1, ty: 2 },
+    ])
+    expect(findPath(grid, 1, 2, 2, 1)).toEqual([
+      { tx: 1, ty: 2 },
+      { tx: 1, ty: 1 },
+      { tx: 2, ty: 1 },
+    ])
+  })
+
   it('returns empty for a wall goal', () => {
     expect(findPath(grid, 1, 1, 0, 0)).toEqual([])
   })
