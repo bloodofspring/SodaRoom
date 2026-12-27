@@ -1,0 +1,13 @@
+{
+  "name": "@sodoroom/generate-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/cli.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sodoroom/shared": "0.1.0"
+  }
+}

@@ -1,8 +1,0 @@
----
-description: Стили компонентов — consolidated into react-ui.mdc
-alwaysApply: false
----
-
-# Moved to react-ui.mdc
-
-Правила колокации стилей, имени **`Root`** и запрета импорта чужих `styles` — в **`react-ui.mdc`** § «Стили и дизайн‑токены». Правило подгружается автоматически при правках `app/src/ui/**`.

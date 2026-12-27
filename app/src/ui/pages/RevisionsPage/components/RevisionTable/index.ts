@@ -1,1 +1,0 @@
-export { RevisionTable } from './RevisionTable'

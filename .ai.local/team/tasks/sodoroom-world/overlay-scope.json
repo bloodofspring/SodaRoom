@@ -1,0 +1,94 @@
+{
+  "paths": [
+    ".",
+    "client",
+    "server",
+    "shared",
+    "tools",
+    "data",
+    "openspec",
+    "package.json",
+    "client/src/game/WorldScene.ts",
+    "shared/src/constants.ts",
+    "tools/generate-map/src/generate.ts",
+    "client/src/style.css"
+  ],
+  "chains": [
+    {
+      "for": ".",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "server",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "data",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "openspec",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "package.json",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/WorldScene.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/constants.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools/generate-map/src/generate.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/style.css",
+      "overlays": [
+        ".ai.local"
+      ]
+    }
+  ],
+  "read": [
+    ".ai.local/conventions.md",
+    ".ai.local/rules/task-levels.md"
+  ]
+}

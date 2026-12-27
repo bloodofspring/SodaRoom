@@ -1,0 +1,290 @@
+import {
+  SHELF_BOOKS_PER_ROW,
+  shelfRowCount,
+  type BookSummary,
+  type ServerMessage,
+  type ShelfRecord,
+} from '@sodoroom/shared'
+import { bookColor, bookWidth, layoutRowTilts } from './book-look.ts'
+import { copy } from './copy.ts'
+import { renderMarkdown } from './markdown.ts'
+import type { Net } from './net.ts'
+
+type UiState = {
+  shelfId: string | null
+  books: BookSummary[]
+}
+
+export const mountUi = (net: Net, onJoined: (name: string) => void) => {
+  const root = document.querySelector('#ui-root')
+  if (!(root instanceof HTMLElement)) {
+    throw new Error('ui root missing')
+  }
+
+  const state: UiState = { shelfId: null, books: [] }
+
+  const toast = (text: string) => {
+    root.querySelector('.toast')?.remove()
+    const node = document.createElement('div')
+    node.className = 'toast'
+    node.textContent = text
+    root.append(node)
+    window.setTimeout(() => node.remove(), 2200)
+  }
+
+  const renderGate = () => {
+    root.innerHTML = `
+      <div class="gate">
+        <form>
+          <h1>${copy.title}</h1>
+          <label>${copy.nameLabel}<input name="name" maxlength="24" placeholder="${copy.namePlaceholder}" /></label>
+          <button type="submit">${copy.enter}</button>
+        </form>
+      </div>
+    `
+    const form = root.querySelector('form')
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const input = form.querySelector('input')
+      const name = input?.value ?? ''
+      if (!name.trim()) {
+        toast(copy.nameError)
+        return
+      }
+      onJoined(name)
+    })
+  }
+
+  const renderPlay = () => {
+    root.innerHTML = `
+      <div class="hint">${copy.hint}</div>
+      <div class="shelf-prompt" hidden>${copy.shelfPrompt}</div>
+      <form class="chat-bar" hidden>
+        <input name="chat" maxlength="200" placeholder="${copy.chatPlaceholder}" />
+        <button type="submit">${copy.send}</button>
+      </form>
+      <div class="panel" hidden></div>
+    `
+  }
+
+  const chatForm = () => root.querySelector('.chat-bar')
+  const panel = () => root.querySelector('.panel')
+  const shelfPrompt = () => root.querySelector('.shelf-prompt')
+
+  const closePanels = () => {
+    const chat = chatForm()
+    if (chat instanceof HTMLFormElement) {
+      chat.hidden = true
+    }
+    const box = panel()
+    if (box instanceof HTMLElement) {
+      box.hidden = true
+    }
+    state.shelfId = null
+  }
+
+  const spine = (book: BookSummary, tilt: number) => {
+    const width = bookWidth(book.id, book.chars)
+    const lean = tilt < 0 ? 'lean-left' : tilt > 0 ? 'lean-right' : ''
+    return `
+      <button class="spine ${lean}" data-read="${book.id}" style="--spine:${bookColor(book.id)};width:${width}px;transform:rotate(${tilt}deg)">
+        <span>${escapeHtml(book.title)}</span>
+      </button>
+    `
+  }
+
+  const showShelf = (shelfId: string, books: BookSummary[], height: number) => {
+    state.shelfId = shelfId
+    state.books = books
+    const box = panel()
+    if (!(box instanceof HTMLElement)) {
+      return
+    }
+    box.hidden = false
+    const rows = shelfRowCount(height)
+    const perRow = SHELF_BOOKS_PER_ROW
+    const rowHtml = Array.from({ length: rows }, (_, rowIndex) => {
+      const items = books.slice(rowIndex * perRow, rowIndex * perRow + perRow)
+      if (items.length === 0) {
+        return `<div class="shelf-row"></div>`
+      }
+      const tilts = layoutRowTilts(items.map((book) => book.id))
+      return `<div class="shelf-row">${items.map((book, index) => spine(book, tilts[index] ?? 0)).join('')}</div>`
+    }).join('')
+    box.innerHTML = `
+      <div class="shelf-case">
+        <h2>${copy.shelfTitle}</h2>
+        ${books.length === 0 ? `<p>${copy.emptyShelf}</p>${rowHtml}` : rowHtml}
+        <p class="lock-note">${copy.locked}</p>
+        <div class="shelf-actions">
+          <button data-new="1">${copy.newBook}</button>
+          <button data-close="1">${copy.close}</button>
+        </div>
+      </div>
+    `
+    box.querySelector('[data-close]')?.addEventListener('click', closePanels)
+    box.querySelector('[data-new]')?.addEventListener('click', () => showEditor())
+    box.querySelectorAll('[data-read]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const bookId = button.getAttribute('data-read')
+        if (bookId && state.shelfId) {
+          net.send({ type: 'bookGet', shelfId: state.shelfId, bookId })
+        }
+      })
+    })
+  }
+
+  const showBook = (message: Extract<ServerMessage, { type: 'book' }>) => {
+    const box = panel()
+    if (!(box instanceof HTMLElement)) {
+      return
+    }
+    box.hidden = false
+    box.innerHTML = `
+      <div class="reader">
+        <h2>${escapeHtml(message.title)}</h2>
+        <p>${escapeHtml(message.authorName)}</p>
+        <div class="preview">${renderMarkdown(message.markdown)}</div>
+        <p class="lock-note">${copy.locked}</p>
+        <button data-close="1">${copy.close}</button>
+      </div>
+    `
+    box.querySelector('[data-close]')?.addEventListener('click', closePanels)
+  }
+
+  const showEditor = () => {
+    const box = panel()
+    if (!(box instanceof HTMLElement) || !state.shelfId) {
+      return
+    }
+    box.hidden = false
+    box.innerHTML = `
+      <div class="editor">
+        <label>${copy.bookTitle}<input name="title" maxlength="80" /></label>
+        <label>${copy.bookBody}<textarea name="markdown"></textarea></label>
+        <div class="preview"></div>
+        <p class="lock-note">${copy.locked}</p>
+        <div class="shelf-actions">
+          <button data-save="1">${copy.sign}</button>
+          <button data-close="1">${copy.close}</button>
+        </div>
+      </div>
+    `
+    const titleInput = box.querySelector('input[name="title"]')
+    const body = box.querySelector('textarea')
+    const preview = box.querySelector('.preview')
+    const refresh = () => {
+      if (preview && body instanceof HTMLTextAreaElement) {
+        preview.innerHTML = renderMarkdown(body.value)
+      }
+    }
+    body?.addEventListener('input', refresh)
+    refresh()
+    box.querySelector('[data-close]')?.addEventListener('click', closePanels)
+    box.querySelector('[data-save]')?.addEventListener('click', () => {
+      if (!(titleInput instanceof HTMLInputElement) || !(body instanceof HTMLTextAreaElement) || !state.shelfId) {
+        return
+      }
+      if (!titleInput.value.trim()) {
+        toast(copy.untitled)
+        return
+      }
+      net.send({
+        type: 'bookSave',
+        shelfId: state.shelfId,
+        bookId: null,
+        title: titleInput.value,
+        markdown: body.value,
+      })
+    })
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closePanels()
+    }
+    if (event.key.toLowerCase() === 'f') {
+      const box = panel()
+      if (box instanceof HTMLElement && !box.hidden && !isTyping(event)) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        closePanels()
+      }
+    }
+    if (event.key === 'Enter') {
+      const chat = chatForm()
+      if (chat instanceof HTMLFormElement && chat.hidden && !isTyping(event)) {
+        event.preventDefault()
+        chat.hidden = false
+        chat.querySelector('input')?.focus()
+      }
+    }
+  })
+
+  renderGate()
+
+  return {
+    enterWorld: () => {
+      renderPlay()
+      const chat = chatForm()
+      chat?.addEventListener('submit', (event) => {
+        event.preventDefault()
+        if (!(chat instanceof HTMLFormElement)) {
+          return
+        }
+        const input = chat.querySelector('input')
+        const text = input?.value ?? ''
+        if (text.trim()) {
+          net.send({ type: 'chat', text })
+        }
+        if (input) {
+          input.value = ''
+        }
+        chat.hidden = true
+      })
+    },
+    onServer: (message: ServerMessage) => {
+      if (message.type === 'error') {
+        toast(message.message)
+      }
+      if (message.type === 'shelf') {
+        showShelf(message.shelfId, message.books, message.height)
+      }
+      if (message.type === 'book') {
+        showBook(message)
+      }
+    },
+    openShelf: (shelf: ShelfRecord) => {
+      net.send({ type: 'shelfOpen', shelfId: shelf.id })
+    },
+    setShelfPrompt: (visible: boolean) => {
+      const prompt = shelfPrompt()
+      if (prompt instanceof HTMLElement) {
+        const box = panel()
+        const panelOpen = box instanceof HTMLElement && !box.hidden
+        prompt.hidden = !visible || panelOpen
+      }
+    },
+    isChatOpen: () => {
+      const chat = chatForm()
+      return chat instanceof HTMLFormElement && !chat.hidden
+    },
+    isPanelOpen: () => {
+      const box = panel()
+      return box instanceof HTMLElement && !box.hidden
+    },
+    toast,
+  }
+}
+
+const isTyping = (event: KeyboardEvent) => {
+  const target = event.target
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+}
+
+const escapeHtml = (value: string) =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')

@@ -1,1 +1,0 @@
-export { RestoreNotice } from './RestoreNotice'

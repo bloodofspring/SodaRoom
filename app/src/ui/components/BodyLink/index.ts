@@ -1,1 +1,0 @@
-export { BodyLink } from './BodyLink'

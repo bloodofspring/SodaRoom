@@ -1,0 +1,4922 @@
+[
+  {
+    "id": "shelf-1",
+    "tx": 137,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-2",
+    "tx": 138,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-3",
+    "tx": 139,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-4",
+    "tx": 140,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-5",
+    "tx": 141,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-6",
+    "tx": 143,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-7",
+    "tx": 144,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-8",
+    "tx": 145,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-9",
+    "tx": 146,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-10",
+    "tx": 147,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-11",
+    "tx": 148,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-12",
+    "tx": 149,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-13",
+    "tx": 150,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-14",
+    "tx": 152,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-15",
+    "tx": 153,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-16",
+    "tx": 154,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-17",
+    "tx": 155,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-18",
+    "tx": 156,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-19",
+    "tx": 157,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-20",
+    "tx": 172,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-21",
+    "tx": 173,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-22",
+    "tx": 174,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-23",
+    "tx": 175,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-24",
+    "tx": 176,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-25",
+    "tx": 177,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-26",
+    "tx": 178,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-27",
+    "tx": 180,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-28",
+    "tx": 181,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-29",
+    "tx": 182,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-30",
+    "tx": 183,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-31",
+    "tx": 184,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-32",
+    "tx": 185,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-33",
+    "tx": 186,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-34",
+    "tx": 188,
+    "ty": 9,
+    "height": 4
+  },
+  {
+    "id": "shelf-35",
+    "tx": 189,
+    "ty": 9,
+    "height": 4
+  },
+  {
+    "id": "shelf-36",
+    "tx": 190,
+    "ty": 9,
+    "height": 4
+  },
+  {
+    "id": "shelf-37",
+    "tx": 191,
+    "ty": 9,
+    "height": 4
+  },
+  {
+    "id": "shelf-38",
+    "tx": 192,
+    "ty": 9,
+    "height": 4
+  },
+  {
+    "id": "shelf-39",
+    "tx": 193,
+    "ty": 9,
+    "height": 4
+  },
+  {
+    "id": "shelf-40",
+    "tx": 208,
+    "ty": 9,
+    "height": 1
+  },
+  {
+    "id": "shelf-41",
+    "tx": 209,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-42",
+    "tx": 210,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-43",
+    "tx": 211,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-44",
+    "tx": 212,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-45",
+    "tx": 213,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-46",
+    "tx": 215,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-47",
+    "tx": 216,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-48",
+    "tx": 217,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-49",
+    "tx": 218,
+    "ty": 9,
+    "height": 3
+  },
+  {
+    "id": "shelf-50",
+    "tx": 220,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-51",
+    "tx": 221,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-52",
+    "tx": 222,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-53",
+    "tx": 223,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-54",
+    "tx": 224,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-55",
+    "tx": 225,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-56",
+    "tx": 226,
+    "ty": 9,
+    "height": 2
+  },
+  {
+    "id": "shelf-57",
+    "tx": 91,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-58",
+    "tx": 92,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-59",
+    "tx": 93,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-60",
+    "tx": 94,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-61",
+    "tx": 95,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-62",
+    "tx": 96,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-63",
+    "tx": 97,
+    "ty": 10,
+    "height": 3
+  },
+  {
+    "id": "shelf-64",
+    "tx": 47,
+    "ty": 14,
+    "height": 1
+  },
+  {
+    "id": "shelf-65",
+    "tx": 64,
+    "ty": 14,
+    "height": 1
+  },
+  {
+    "id": "shelf-66",
+    "tx": 94,
+    "ty": 16,
+    "height": 1
+  },
+  {
+    "id": "shelf-67",
+    "tx": 136,
+    "ty": 16,
+    "height": 3
+  },
+  {
+    "id": "shelf-68",
+    "tx": 137,
+    "ty": 16,
+    "height": 3
+  },
+  {
+    "id": "shelf-69",
+    "tx": 138,
+    "ty": 16,
+    "height": 3
+  },
+  {
+    "id": "shelf-70",
+    "tx": 139,
+    "ty": 16,
+    "height": 3
+  },
+  {
+    "id": "shelf-71",
+    "tx": 13,
+    "ty": 21,
+    "height": 1
+  },
+  {
+    "id": "shelf-72",
+    "tx": 18,
+    "ty": 21,
+    "height": 2
+  },
+  {
+    "id": "shelf-73",
+    "tx": 23,
+    "ty": 21,
+    "height": 1
+  },
+  {
+    "id": "shelf-74",
+    "tx": 28,
+    "ty": 21,
+    "height": 1
+  },
+  {
+    "id": "shelf-75",
+    "tx": 13,
+    "ty": 22,
+    "height": 2
+  },
+  {
+    "id": "shelf-76",
+    "tx": 13,
+    "ty": 23,
+    "height": 2
+  },
+  {
+    "id": "shelf-77",
+    "tx": 13,
+    "ty": 24,
+    "height": 2
+  },
+  {
+    "id": "shelf-78",
+    "tx": 78,
+    "ty": 24,
+    "height": 1
+  },
+  {
+    "id": "shelf-79",
+    "tx": 13,
+    "ty": 25,
+    "height": 1
+  },
+  {
+    "id": "shelf-80",
+    "tx": 28,
+    "ty": 25,
+    "height": 1
+  },
+  {
+    "id": "shelf-81",
+    "tx": 13,
+    "ty": 26,
+    "height": 2
+  },
+  {
+    "id": "shelf-82",
+    "tx": 93,
+    "ty": 26,
+    "height": 4
+  },
+  {
+    "id": "shelf-83",
+    "tx": 94,
+    "ty": 26,
+    "height": 4
+  },
+  {
+    "id": "shelf-84",
+    "tx": 95,
+    "ty": 26,
+    "height": 4
+  },
+  {
+    "id": "shelf-85",
+    "tx": 96,
+    "ty": 26,
+    "height": 4
+  },
+  {
+    "id": "shelf-86",
+    "tx": 13,
+    "ty": 28,
+    "height": 2
+  },
+  {
+    "id": "shelf-87",
+    "tx": 18,
+    "ty": 28,
+    "height": 2
+  },
+  {
+    "id": "shelf-88",
+    "tx": 23,
+    "ty": 28,
+    "height": 1
+  },
+  {
+    "id": "shelf-89",
+    "tx": 28,
+    "ty": 28,
+    "height": 2
+  },
+  {
+    "id": "shelf-90",
+    "tx": 40,
+    "ty": 29,
+    "height": 1
+  },
+  {
+    "id": "shelf-91",
+    "tx": 137,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-92",
+    "tx": 138,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-93",
+    "tx": 139,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-94",
+    "tx": 140,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-95",
+    "tx": 141,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-96",
+    "tx": 142,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-97",
+    "tx": 143,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-98",
+    "tx": 144,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-99",
+    "tx": 146,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-100",
+    "tx": 147,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-101",
+    "tx": 148,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-102",
+    "tx": 149,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-103",
+    "tx": 150,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-104",
+    "tx": 151,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-105",
+    "tx": 152,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-106",
+    "tx": 153,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-107",
+    "tx": 155,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-108",
+    "tx": 156,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-109",
+    "tx": 157,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-110",
+    "tx": 158,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-111",
+    "tx": 159,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-112",
+    "tx": 173,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-113",
+    "tx": 174,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-114",
+    "tx": 175,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-115",
+    "tx": 176,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-116",
+    "tx": 177,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-117",
+    "tx": 178,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-118",
+    "tx": 179,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-119",
+    "tx": 180,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-120",
+    "tx": 182,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-121",
+    "tx": 183,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-122",
+    "tx": 184,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-123",
+    "tx": 185,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-124",
+    "tx": 186,
+    "ty": 29,
+    "height": 4
+  },
+  {
+    "id": "shelf-125",
+    "tx": 188,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-126",
+    "tx": 189,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-127",
+    "tx": 190,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-128",
+    "tx": 191,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-129",
+    "tx": 192,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-130",
+    "tx": 193,
+    "ty": 29,
+    "height": 3
+  },
+  {
+    "id": "shelf-131",
+    "tx": 209,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-132",
+    "tx": 210,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-133",
+    "tx": 211,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-134",
+    "tx": 212,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-135",
+    "tx": 214,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-136",
+    "tx": 215,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-137",
+    "tx": 216,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-138",
+    "tx": 217,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-139",
+    "tx": 218,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-140",
+    "tx": 219,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-141",
+    "tx": 221,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-142",
+    "tx": 222,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-143",
+    "tx": 223,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-144",
+    "tx": 224,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-145",
+    "tx": 225,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-146",
+    "tx": 226,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-147",
+    "tx": 227,
+    "ty": 29,
+    "height": 2
+  },
+  {
+    "id": "shelf-148",
+    "tx": 96,
+    "ty": 32,
+    "height": 1
+  },
+  {
+    "id": "shelf-149",
+    "tx": 172,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-150",
+    "tx": 173,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-151",
+    "tx": 174,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-152",
+    "tx": 175,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-153",
+    "tx": 176,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-154",
+    "tx": 177,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-155",
+    "tx": 178,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-156",
+    "tx": 179,
+    "ty": 36,
+    "height": 1
+  },
+  {
+    "id": "shelf-157",
+    "tx": 34,
+    "ty": 42,
+    "height": 2
+  },
+  {
+    "id": "shelf-158",
+    "tx": 75,
+    "ty": 43,
+    "height": 2
+  },
+  {
+    "id": "shelf-159",
+    "tx": 92,
+    "ty": 43,
+    "height": 1
+  },
+  {
+    "id": "shelf-160",
+    "tx": 74,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-161",
+    "tx": 75,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-162",
+    "tx": 76,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-163",
+    "tx": 77,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-164",
+    "tx": 78,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-165",
+    "tx": 79,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-166",
+    "tx": 80,
+    "ty": 45,
+    "height": 3
+  },
+  {
+    "id": "shelf-167",
+    "tx": 136,
+    "ty": 49,
+    "height": 1
+  },
+  {
+    "id": "shelf-168",
+    "tx": 137,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-169",
+    "tx": 138,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-170",
+    "tx": 139,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-171",
+    "tx": 140,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-172",
+    "tx": 141,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-173",
+    "tx": 142,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-174",
+    "tx": 143,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-175",
+    "tx": 144,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-176",
+    "tx": 146,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-177",
+    "tx": 147,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-178",
+    "tx": 148,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-179",
+    "tx": 149,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-180",
+    "tx": 150,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-181",
+    "tx": 152,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-182",
+    "tx": 153,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-183",
+    "tx": 154,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-184",
+    "tx": 155,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-185",
+    "tx": 156,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-186",
+    "tx": 173,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-187",
+    "tx": 174,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-188",
+    "tx": 175,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-189",
+    "tx": 176,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-190",
+    "tx": 177,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-191",
+    "tx": 178,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-192",
+    "tx": 179,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-193",
+    "tx": 180,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-194",
+    "tx": 182,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-195",
+    "tx": 183,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-196",
+    "tx": 184,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-197",
+    "tx": 185,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-198",
+    "tx": 186,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-199",
+    "tx": 187,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-200",
+    "tx": 188,
+    "ty": 49,
+    "height": 2
+  },
+  {
+    "id": "shelf-201",
+    "tx": 190,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-202",
+    "tx": 191,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-203",
+    "tx": 192,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-204",
+    "tx": 193,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-205",
+    "tx": 209,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-206",
+    "tx": 210,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-207",
+    "tx": 211,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-208",
+    "tx": 212,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-209",
+    "tx": 213,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-210",
+    "tx": 215,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-211",
+    "tx": 216,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-212",
+    "tx": 217,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-213",
+    "tx": 218,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-214",
+    "tx": 219,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-215",
+    "tx": 220,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-216",
+    "tx": 221,
+    "ty": 49,
+    "height": 3
+  },
+  {
+    "id": "shelf-217",
+    "tx": 223,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-218",
+    "tx": 224,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-219",
+    "tx": 225,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-220",
+    "tx": 226,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-221",
+    "tx": 227,
+    "ty": 49,
+    "height": 4
+  },
+  {
+    "id": "shelf-222",
+    "tx": 171,
+    "ty": 50,
+    "height": 2
+  },
+  {
+    "id": "shelf-223",
+    "tx": 171,
+    "ty": 51,
+    "height": 2
+  },
+  {
+    "id": "shelf-224",
+    "tx": 171,
+    "ty": 52,
+    "height": 2
+  },
+  {
+    "id": "shelf-225",
+    "tx": 171,
+    "ty": 53,
+    "height": 2
+  },
+  {
+    "id": "shelf-226",
+    "tx": 75,
+    "ty": 54,
+    "height": 2
+  },
+  {
+    "id": "shelf-227",
+    "tx": 171,
+    "ty": 54,
+    "height": 2
+  },
+  {
+    "id": "shelf-228",
+    "tx": 171,
+    "ty": 55,
+    "height": 2
+  },
+  {
+    "id": "shelf-229",
+    "tx": 208,
+    "ty": 56,
+    "height": 3
+  },
+  {
+    "id": "shelf-230",
+    "tx": 209,
+    "ty": 56,
+    "height": 3
+  },
+  {
+    "id": "shelf-231",
+    "tx": 210,
+    "ty": 56,
+    "height": 3
+  },
+  {
+    "id": "shelf-232",
+    "tx": 211,
+    "ty": 56,
+    "height": 3
+  },
+  {
+    "id": "shelf-233",
+    "tx": 212,
+    "ty": 56,
+    "height": 3
+  },
+  {
+    "id": "shelf-234",
+    "tx": 38,
+    "ty": 60,
+    "height": 1
+  },
+  {
+    "id": "shelf-235",
+    "tx": 55,
+    "ty": 60,
+    "height": 1
+  },
+  {
+    "id": "shelf-236",
+    "tx": 11,
+    "ty": 65,
+    "height": 2
+  },
+  {
+    "id": "shelf-237",
+    "tx": 12,
+    "ty": 65,
+    "height": 2
+  },
+  {
+    "id": "shelf-238",
+    "tx": 13,
+    "ty": 65,
+    "height": 2
+  },
+  {
+    "id": "shelf-239",
+    "tx": 14,
+    "ty": 65,
+    "height": 1
+  },
+  {
+    "id": "shelf-240",
+    "tx": 15,
+    "ty": 65,
+    "height": 2
+  },
+  {
+    "id": "shelf-241",
+    "tx": 16,
+    "ty": 65,
+    "height": 2
+  },
+  {
+    "id": "shelf-242",
+    "tx": 137,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-243",
+    "tx": 138,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-244",
+    "tx": 139,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-245",
+    "tx": 140,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-246",
+    "tx": 141,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-247",
+    "tx": 142,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-248",
+    "tx": 143,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-249",
+    "tx": 144,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-250",
+    "tx": 146,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-251",
+    "tx": 147,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-252",
+    "tx": 148,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-253",
+    "tx": 149,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-254",
+    "tx": 150,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-255",
+    "tx": 151,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-256",
+    "tx": 153,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-257",
+    "tx": 154,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-258",
+    "tx": 155,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-259",
+    "tx": 156,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-260",
+    "tx": 157,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-261",
+    "tx": 158,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-262",
+    "tx": 159,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-263",
+    "tx": 172,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-264",
+    "tx": 173,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-265",
+    "tx": 174,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-266",
+    "tx": 175,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-267",
+    "tx": 176,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-268",
+    "tx": 177,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-269",
+    "tx": 178,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-270",
+    "tx": 179,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-271",
+    "tx": 180,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-272",
+    "tx": 181,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-273",
+    "tx": 182,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-274",
+    "tx": 183,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-275",
+    "tx": 184,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-276",
+    "tx": 186,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-277",
+    "tx": 187,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-278",
+    "tx": 188,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-279",
+    "tx": 189,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-280",
+    "tx": 191,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-281",
+    "tx": 192,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-282",
+    "tx": 193,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-283",
+    "tx": 194,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-284",
+    "tx": 195,
+    "ty": 69,
+    "height": 3
+  },
+  {
+    "id": "shelf-285",
+    "tx": 209,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-286",
+    "tx": 210,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-287",
+    "tx": 211,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-288",
+    "tx": 212,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-289",
+    "tx": 213,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-290",
+    "tx": 214,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-291",
+    "tx": 216,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-292",
+    "tx": 217,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-293",
+    "tx": 218,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-294",
+    "tx": 219,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-295",
+    "tx": 220,
+    "ty": 69,
+    "height": 2
+  },
+  {
+    "id": "shelf-296",
+    "tx": 222,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-297",
+    "tx": 223,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-298",
+    "tx": 224,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-299",
+    "tx": 225,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-300",
+    "tx": 226,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-301",
+    "tx": 227,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-302",
+    "tx": 228,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-303",
+    "tx": 229,
+    "ty": 69,
+    "height": 4
+  },
+  {
+    "id": "shelf-304",
+    "tx": 41,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-305",
+    "tx": 42,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-306",
+    "tx": 43,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-307",
+    "tx": 44,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-308",
+    "tx": 45,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-309",
+    "tx": 46,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-310",
+    "tx": 47,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-311",
+    "tx": 48,
+    "ty": 70,
+    "height": 3
+  },
+  {
+    "id": "shelf-312",
+    "tx": 160,
+    "ty": 70,
+    "height": 1
+  },
+  {
+    "id": "shelf-313",
+    "tx": 42,
+    "ty": 71,
+    "height": 2
+  },
+  {
+    "id": "shelf-314",
+    "tx": 59,
+    "ty": 71,
+    "height": 2
+  },
+  {
+    "id": "shelf-315",
+    "tx": 160,
+    "ty": 71,
+    "height": 1
+  },
+  {
+    "id": "shelf-316",
+    "tx": 160,
+    "ty": 72,
+    "height": 1
+  },
+  {
+    "id": "shelf-317",
+    "tx": 15,
+    "ty": 73,
+    "height": 2
+  },
+  {
+    "id": "shelf-318",
+    "tx": 20,
+    "ty": 73,
+    "height": 1
+  },
+  {
+    "id": "shelf-319",
+    "tx": 25,
+    "ty": 73,
+    "height": 1
+  },
+  {
+    "id": "shelf-320",
+    "tx": 30,
+    "ty": 73,
+    "height": 1
+  },
+  {
+    "id": "shelf-321",
+    "tx": 160,
+    "ty": 73,
+    "height": 1
+  },
+  {
+    "id": "shelf-322",
+    "tx": 30,
+    "ty": 74,
+    "height": 1
+  },
+  {
+    "id": "shelf-323",
+    "tx": 160,
+    "ty": 74,
+    "height": 1
+  },
+  {
+    "id": "shelf-324",
+    "tx": 30,
+    "ty": 75,
+    "height": 1
+  },
+  {
+    "id": "shelf-325",
+    "tx": 160,
+    "ty": 75,
+    "height": 1
+  },
+  {
+    "id": "shelf-326",
+    "tx": 30,
+    "ty": 76,
+    "height": 1
+  },
+  {
+    "id": "shelf-327",
+    "tx": 15,
+    "ty": 77,
+    "height": 2
+  },
+  {
+    "id": "shelf-328",
+    "tx": 30,
+    "ty": 77,
+    "height": 1
+  },
+  {
+    "id": "shelf-329",
+    "tx": 30,
+    "ty": 78,
+    "height": 1
+  },
+  {
+    "id": "shelf-330",
+    "tx": 30,
+    "ty": 79,
+    "height": 1
+  },
+  {
+    "id": "shelf-331",
+    "tx": 15,
+    "ty": 80,
+    "height": 2
+  },
+  {
+    "id": "shelf-332",
+    "tx": 20,
+    "ty": 80,
+    "height": 2
+  },
+  {
+    "id": "shelf-333",
+    "tx": 25,
+    "ty": 80,
+    "height": 1
+  },
+  {
+    "id": "shelf-334",
+    "tx": 30,
+    "ty": 80,
+    "height": 1
+  },
+  {
+    "id": "shelf-335",
+    "tx": 90,
+    "ty": 81,
+    "height": 2
+  },
+  {
+    "id": "shelf-336",
+    "tx": 54,
+    "ty": 88,
+    "height": 2
+  },
+  {
+    "id": "shelf-337",
+    "tx": 137,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-338",
+    "tx": 138,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-339",
+    "tx": 139,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-340",
+    "tx": 140,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-341",
+    "tx": 141,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-342",
+    "tx": 142,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-343",
+    "tx": 143,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-344",
+    "tx": 145,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-345",
+    "tx": 146,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-346",
+    "tx": 147,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-347",
+    "tx": 148,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-348",
+    "tx": 149,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-349",
+    "tx": 150,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-350",
+    "tx": 151,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-351",
+    "tx": 152,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-352",
+    "tx": 154,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-353",
+    "tx": 155,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-354",
+    "tx": 156,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-355",
+    "tx": 157,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-356",
+    "tx": 158,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-357",
+    "tx": 159,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-358",
+    "tx": 172,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-359",
+    "tx": 173,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-360",
+    "tx": 174,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-361",
+    "tx": 175,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-362",
+    "tx": 176,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-363",
+    "tx": 177,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-364",
+    "tx": 178,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-365",
+    "tx": 179,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-366",
+    "tx": 180,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-367",
+    "tx": 181,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-368",
+    "tx": 182,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-369",
+    "tx": 183,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-370",
+    "tx": 184,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-371",
+    "tx": 186,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-372",
+    "tx": 187,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-373",
+    "tx": 188,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-374",
+    "tx": 189,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-375",
+    "tx": 190,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-376",
+    "tx": 191,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-377",
+    "tx": 192,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-378",
+    "tx": 193,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-379",
+    "tx": 208,
+    "ty": 89,
+    "height": 2
+  },
+  {
+    "id": "shelf-380",
+    "tx": 209,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-381",
+    "tx": 210,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-382",
+    "tx": 211,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-383",
+    "tx": 212,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-384",
+    "tx": 213,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-385",
+    "tx": 214,
+    "ty": 89,
+    "height": 4
+  },
+  {
+    "id": "shelf-386",
+    "tx": 216,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-387",
+    "tx": 217,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-388",
+    "tx": 218,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-389",
+    "tx": 219,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-390",
+    "tx": 220,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-391",
+    "tx": 221,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-392",
+    "tx": 223,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-393",
+    "tx": 224,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-394",
+    "tx": 225,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-395",
+    "tx": 226,
+    "ty": 89,
+    "height": 3
+  },
+  {
+    "id": "shelf-396",
+    "tx": 111,
+    "ty": 91,
+    "height": 2
+  },
+  {
+    "id": "shelf-397",
+    "tx": 106,
+    "ty": 94,
+    "height": 1
+  },
+  {
+    "id": "shelf-398",
+    "tx": 107,
+    "ty": 94,
+    "height": 1
+  },
+  {
+    "id": "shelf-399",
+    "tx": 108,
+    "ty": 94,
+    "height": 1
+  },
+  {
+    "id": "shelf-400",
+    "tx": 109,
+    "ty": 94,
+    "height": 1
+  },
+  {
+    "id": "shelf-401",
+    "tx": 110,
+    "ty": 94,
+    "height": 1
+  },
+  {
+    "id": "shelf-402",
+    "tx": 111,
+    "ty": 94,
+    "height": 1
+  },
+  {
+    "id": "shelf-403",
+    "tx": 136,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-404",
+    "tx": 137,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-405",
+    "tx": 138,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-406",
+    "tx": 139,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-407",
+    "tx": 140,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-408",
+    "tx": 141,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-409",
+    "tx": 142,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-410",
+    "tx": 143,
+    "ty": 96,
+    "height": 4
+  },
+  {
+    "id": "shelf-411",
+    "tx": 62,
+    "ty": 105,
+    "height": 1
+  },
+  {
+    "id": "shelf-412",
+    "tx": 10,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-413",
+    "tx": 137,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-414",
+    "tx": 138,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-415",
+    "tx": 139,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-416",
+    "tx": 140,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-417",
+    "tx": 141,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-418",
+    "tx": 142,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-419",
+    "tx": 143,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-420",
+    "tx": 144,
+    "ty": 109,
+    "height": 3
+  },
+  {
+    "id": "shelf-421",
+    "tx": 146,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-422",
+    "tx": 147,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-423",
+    "tx": 148,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-424",
+    "tx": 149,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-425",
+    "tx": 150,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-426",
+    "tx": 151,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-427",
+    "tx": 153,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-428",
+    "tx": 154,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-429",
+    "tx": 155,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-430",
+    "tx": 156,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-431",
+    "tx": 157,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-432",
+    "tx": 158,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-433",
+    "tx": 159,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-434",
+    "tx": 173,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-435",
+    "tx": 174,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-436",
+    "tx": 175,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-437",
+    "tx": 176,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-438",
+    "tx": 177,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-439",
+    "tx": 178,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-440",
+    "tx": 180,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-441",
+    "tx": 181,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-442",
+    "tx": 182,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-443",
+    "tx": 183,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-444",
+    "tx": 184,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-445",
+    "tx": 185,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-446",
+    "tx": 187,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-447",
+    "tx": 188,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-448",
+    "tx": 189,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-449",
+    "tx": 190,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-450",
+    "tx": 191,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-451",
+    "tx": 192,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-452",
+    "tx": 193,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-453",
+    "tx": 208,
+    "ty": 109,
+    "height": 1
+  },
+  {
+    "id": "shelf-454",
+    "tx": 209,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-455",
+    "tx": 210,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-456",
+    "tx": 211,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-457",
+    "tx": 212,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-458",
+    "tx": 213,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-459",
+    "tx": 214,
+    "ty": 109,
+    "height": 2
+  },
+  {
+    "id": "shelf-460",
+    "tx": 216,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-461",
+    "tx": 217,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-462",
+    "tx": 218,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-463",
+    "tx": 219,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-464",
+    "tx": 220,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-465",
+    "tx": 221,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-466",
+    "tx": 222,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-467",
+    "tx": 224,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-468",
+    "tx": 225,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-469",
+    "tx": 226,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-470",
+    "tx": 227,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-471",
+    "tx": 228,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-472",
+    "tx": 229,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-473",
+    "tx": 230,
+    "ty": 109,
+    "height": 4
+  },
+  {
+    "id": "shelf-474",
+    "tx": 160,
+    "ty": 110,
+    "height": 3
+  },
+  {
+    "id": "shelf-475",
+    "tx": 160,
+    "ty": 111,
+    "height": 3
+  },
+  {
+    "id": "shelf-476",
+    "tx": 32,
+    "ty": 112,
+    "height": 2
+  },
+  {
+    "id": "shelf-477",
+    "tx": 66,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-478",
+    "tx": 67,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-479",
+    "tx": 68,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-480",
+    "tx": 69,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-481",
+    "tx": 70,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-482",
+    "tx": 71,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-483",
+    "tx": 72,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-484",
+    "tx": 73,
+    "ty": 112,
+    "height": 4
+  },
+  {
+    "id": "shelf-485",
+    "tx": 160,
+    "ty": 112,
+    "height": 3
+  },
+  {
+    "id": "shelf-486",
+    "tx": 160,
+    "ty": 113,
+    "height": 3
+  },
+  {
+    "id": "shelf-487",
+    "tx": 87,
+    "ty": 114,
+    "height": 1
+  },
+  {
+    "id": "shelf-488",
+    "tx": 104,
+    "ty": 114,
+    "height": 1
+  },
+  {
+    "id": "shelf-489",
+    "tx": 160,
+    "ty": 114,
+    "height": 3
+  },
+  {
+    "id": "shelf-490",
+    "tx": 71,
+    "ty": 115,
+    "height": 2
+  },
+  {
+    "id": "shelf-491",
+    "tx": 59,
+    "ty": 116,
+    "height": 4
+  },
+  {
+    "id": "shelf-492",
+    "tx": 59,
+    "ty": 117,
+    "height": 4
+  },
+  {
+    "id": "shelf-493",
+    "tx": 59,
+    "ty": 118,
+    "height": 4
+  },
+  {
+    "id": "shelf-494",
+    "tx": 59,
+    "ty": 119,
+    "height": 4
+  },
+  {
+    "id": "shelf-495",
+    "tx": 50,
+    "ty": 121,
+    "height": 2
+  },
+  {
+    "id": "shelf-496",
+    "tx": 173,
+    "ty": 131,
+    "height": 2
+  },
+  {
+    "id": "shelf-497",
+    "tx": 174,
+    "ty": 131,
+    "height": 2
+  },
+  {
+    "id": "shelf-498",
+    "tx": 175,
+    "ty": 131,
+    "height": 2
+  },
+  {
+    "id": "shelf-499",
+    "tx": 176,
+    "ty": 131,
+    "height": 2
+  },
+  {
+    "id": "shelf-500",
+    "tx": 178,
+    "ty": 131,
+    "height": 2
+  },
+  {
+    "id": "shelf-501",
+    "tx": 105,
+    "ty": 135,
+    "height": 2
+  },
+  {
+    "id": "shelf-502",
+    "tx": 178,
+    "ty": 135,
+    "height": 2
+  },
+  {
+    "id": "shelf-503",
+    "tx": 7,
+    "ty": 136,
+    "height": 1
+  },
+  {
+    "id": "shelf-504",
+    "tx": 31,
+    "ty": 136,
+    "height": 3
+  },
+  {
+    "id": "shelf-505",
+    "tx": 55,
+    "ty": 136,
+    "height": 1
+  },
+  {
+    "id": "shelf-506",
+    "tx": 92,
+    "ty": 136,
+    "height": 1
+  },
+  {
+    "id": "shelf-507",
+    "tx": 7,
+    "ty": 137,
+    "height": 1
+  },
+  {
+    "id": "shelf-508",
+    "tx": 31,
+    "ty": 137,
+    "height": 3
+  },
+  {
+    "id": "shelf-509",
+    "tx": 55,
+    "ty": 137,
+    "height": 1
+  },
+  {
+    "id": "shelf-510",
+    "tx": 92,
+    "ty": 137,
+    "height": 1
+  },
+  {
+    "id": "shelf-511",
+    "tx": 195,
+    "ty": 137,
+    "height": 2
+  },
+  {
+    "id": "shelf-512",
+    "tx": 7,
+    "ty": 138,
+    "height": 1
+  },
+  {
+    "id": "shelf-513",
+    "tx": 31,
+    "ty": 138,
+    "height": 3
+  },
+  {
+    "id": "shelf-514",
+    "tx": 55,
+    "ty": 138,
+    "height": 1
+  },
+  {
+    "id": "shelf-515",
+    "tx": 92,
+    "ty": 138,
+    "height": 1
+  },
+  {
+    "id": "shelf-516",
+    "tx": 195,
+    "ty": 138,
+    "height": 2
+  },
+  {
+    "id": "shelf-517",
+    "tx": 7,
+    "ty": 139,
+    "height": 1
+  },
+  {
+    "id": "shelf-518",
+    "tx": 31,
+    "ty": 139,
+    "height": 3
+  },
+  {
+    "id": "shelf-519",
+    "tx": 55,
+    "ty": 139,
+    "height": 1
+  },
+  {
+    "id": "shelf-520",
+    "tx": 92,
+    "ty": 139,
+    "height": 1
+  },
+  {
+    "id": "shelf-521",
+    "tx": 195,
+    "ty": 139,
+    "height": 2
+  },
+  {
+    "id": "shelf-522",
+    "tx": 7,
+    "ty": 140,
+    "height": 1
+  },
+  {
+    "id": "shelf-523",
+    "tx": 31,
+    "ty": 140,
+    "height": 3
+  },
+  {
+    "id": "shelf-524",
+    "tx": 55,
+    "ty": 140,
+    "height": 1
+  },
+  {
+    "id": "shelf-525",
+    "tx": 92,
+    "ty": 140,
+    "height": 1
+  },
+  {
+    "id": "shelf-526",
+    "tx": 195,
+    "ty": 140,
+    "height": 2
+  },
+  {
+    "id": "shelf-527",
+    "tx": 7,
+    "ty": 141,
+    "height": 1
+  },
+  {
+    "id": "shelf-528",
+    "tx": 55,
+    "ty": 141,
+    "height": 1
+  },
+  {
+    "id": "shelf-529",
+    "tx": 92,
+    "ty": 141,
+    "height": 1
+  },
+  {
+    "id": "shelf-530",
+    "tx": 195,
+    "ty": 141,
+    "height": 2
+  },
+  {
+    "id": "shelf-531",
+    "tx": 7,
+    "ty": 142,
+    "height": 1
+  },
+  {
+    "id": "shelf-532",
+    "tx": 55,
+    "ty": 142,
+    "height": 1
+  },
+  {
+    "id": "shelf-533",
+    "tx": 92,
+    "ty": 142,
+    "height": 1
+  },
+  {
+    "id": "shelf-534",
+    "tx": 199,
+    "ty": 142,
+    "height": 2
+  },
+  {
+    "id": "shelf-535",
+    "tx": 55,
+    "ty": 143,
+    "height": 1
+  },
+  {
+    "id": "shelf-536",
+    "tx": 92,
+    "ty": 143,
+    "height": 1
+  },
+  {
+    "id": "shelf-537",
+    "tx": 174,
+    "ty": 144,
+    "height": 2
+  },
+  {
+    "id": "shelf-538",
+    "tx": 175,
+    "ty": 144,
+    "height": 1
+  },
+  {
+    "id": "shelf-539",
+    "tx": 176,
+    "ty": 144,
+    "height": 1
+  },
+  {
+    "id": "shelf-540",
+    "tx": 177,
+    "ty": 144,
+    "height": 1
+  },
+  {
+    "id": "shelf-541",
+    "tx": 178,
+    "ty": 144,
+    "height": 1
+  },
+  {
+    "id": "shelf-542",
+    "tx": 179,
+    "ty": 144,
+    "height": 2
+  },
+  {
+    "id": "shelf-543",
+    "tx": 184,
+    "ty": 144,
+    "height": 2
+  },
+  {
+    "id": "shelf-544",
+    "tx": 189,
+    "ty": 144,
+    "height": 1
+  },
+  {
+    "id": "shelf-545",
+    "tx": 233,
+    "ty": 147,
+    "height": 1
+  },
+  {
+    "id": "shelf-546",
+    "tx": 174,
+    "ty": 148,
+    "height": 1
+  },
+  {
+    "id": "shelf-547",
+    "tx": 189,
+    "ty": 148,
+    "height": 2
+  },
+  {
+    "id": "shelf-548",
+    "tx": 174,
+    "ty": 151,
+    "height": 2
+  },
+  {
+    "id": "shelf-549",
+    "tx": 179,
+    "ty": 151,
+    "height": 1
+  },
+  {
+    "id": "shelf-550",
+    "tx": 184,
+    "ty": 151,
+    "height": 2
+  },
+  {
+    "id": "shelf-551",
+    "tx": 189,
+    "ty": 151,
+    "height": 1
+  },
+  {
+    "id": "shelf-552",
+    "tx": 143,
+    "ty": 153,
+    "height": 2
+  },
+  {
+    "id": "shelf-553",
+    "tx": 33,
+    "ty": 155,
+    "height": 1
+  },
+  {
+    "id": "shelf-554",
+    "tx": 56,
+    "ty": 155,
+    "height": 4
+  },
+  {
+    "id": "shelf-555",
+    "tx": 57,
+    "ty": 155,
+    "height": 2
+  },
+  {
+    "id": "shelf-556",
+    "tx": 58,
+    "ty": 155,
+    "height": 4
+  },
+  {
+    "id": "shelf-557",
+    "tx": 59,
+    "ty": 155,
+    "height": 4
+  },
+  {
+    "id": "shelf-558",
+    "tx": 60,
+    "ty": 155,
+    "height": 4
+  },
+  {
+    "id": "shelf-559",
+    "tx": 105,
+    "ty": 155,
+    "height": 1
+  },
+  {
+    "id": "shelf-560",
+    "tx": 31,
+    "ty": 156,
+    "height": 2
+  },
+  {
+    "id": "shelf-561",
+    "tx": 79,
+    "ty": 156,
+    "height": 3
+  },
+  {
+    "id": "shelf-562",
+    "tx": 116,
+    "ty": 156,
+    "height": 4
+  },
+  {
+    "id": "shelf-563",
+    "tx": 31,
+    "ty": 157,
+    "height": 2
+  },
+  {
+    "id": "shelf-564",
+    "tx": 79,
+    "ty": 157,
+    "height": 3
+  },
+  {
+    "id": "shelf-565",
+    "tx": 116,
+    "ty": 157,
+    "height": 4
+  },
+  {
+    "id": "shelf-566",
+    "tx": 31,
+    "ty": 158,
+    "height": 2
+  },
+  {
+    "id": "shelf-567",
+    "tx": 79,
+    "ty": 158,
+    "height": 3
+  },
+  {
+    "id": "shelf-568",
+    "tx": 116,
+    "ty": 158,
+    "height": 4
+  },
+  {
+    "id": "shelf-569",
+    "tx": 31,
+    "ty": 159,
+    "height": 2
+  },
+  {
+    "id": "shelf-570",
+    "tx": 79,
+    "ty": 159,
+    "height": 3
+  },
+  {
+    "id": "shelf-571",
+    "tx": 116,
+    "ty": 159,
+    "height": 4
+  },
+  {
+    "id": "shelf-572",
+    "tx": 31,
+    "ty": 160,
+    "height": 2
+  },
+  {
+    "id": "shelf-573",
+    "tx": 79,
+    "ty": 160,
+    "height": 3
+  },
+  {
+    "id": "shelf-574",
+    "tx": 116,
+    "ty": 160,
+    "height": 4
+  },
+  {
+    "id": "shelf-575",
+    "tx": 31,
+    "ty": 161,
+    "height": 2
+  },
+  {
+    "id": "shelf-576",
+    "tx": 116,
+    "ty": 161,
+    "height": 4
+  },
+  {
+    "id": "shelf-577",
+    "tx": 225,
+    "ty": 161,
+    "height": 1
+  },
+  {
+    "id": "shelf-578",
+    "tx": 31,
+    "ty": 162,
+    "height": 2
+  },
+  {
+    "id": "shelf-579",
+    "tx": 116,
+    "ty": 162,
+    "height": 4
+  },
+  {
+    "id": "shelf-580",
+    "tx": 153,
+    "ty": 162,
+    "height": 3
+  },
+  {
+    "id": "shelf-581",
+    "tx": 154,
+    "ty": 162,
+    "height": 3
+  },
+  {
+    "id": "shelf-582",
+    "tx": 155,
+    "ty": 162,
+    "height": 3
+  },
+  {
+    "id": "shelf-583",
+    "tx": 156,
+    "ty": 162,
+    "height": 3
+  },
+  {
+    "id": "shelf-584",
+    "tx": 181,
+    "ty": 162,
+    "height": 1
+  },
+  {
+    "id": "shelf-585",
+    "tx": 186,
+    "ty": 162,
+    "height": 1
+  },
+  {
+    "id": "shelf-586",
+    "tx": 191,
+    "ty": 162,
+    "height": 1
+  },
+  {
+    "id": "shelf-587",
+    "tx": 196,
+    "ty": 162,
+    "height": 2
+  },
+  {
+    "id": "shelf-588",
+    "tx": 116,
+    "ty": 163,
+    "height": 4
+  },
+  {
+    "id": "shelf-589",
+    "tx": 154,
+    "ty": 163,
+    "height": 1
+  },
+  {
+    "id": "shelf-590",
+    "tx": 171,
+    "ty": 163,
+    "height": 2
+  },
+  {
+    "id": "shelf-591",
+    "tx": 225,
+    "ty": 163,
+    "height": 1
+  },
+  {
+    "id": "shelf-592",
+    "tx": 8,
+    "ty": 164,
+    "height": 2
+  },
+  {
+    "id": "shelf-593",
+    "tx": 9,
+    "ty": 164,
+    "height": 2
+  },
+  {
+    "id": "shelf-594",
+    "tx": 10,
+    "ty": 164,
+    "height": 2
+  },
+  {
+    "id": "shelf-595",
+    "tx": 11,
+    "ty": 164,
+    "height": 2
+  },
+  {
+    "id": "shelf-596",
+    "tx": 12,
+    "ty": 164,
+    "height": 2
+  },
+  {
+    "id": "shelf-597",
+    "tx": 218,
+    "ty": 164,
+    "height": 1
+  },
+  {
+    "id": "shelf-598",
+    "tx": 225,
+    "ty": 164,
+    "height": 1
+  },
+  {
+    "id": "shelf-599",
+    "tx": 181,
+    "ty": 166,
+    "height": 2
+  },
+  {
+    "id": "shelf-600",
+    "tx": 196,
+    "ty": 166,
+    "height": 1
+  },
+  {
+    "id": "shelf-601",
+    "tx": 181,
+    "ty": 169,
+    "height": 1
+  },
+  {
+    "id": "shelf-602",
+    "tx": 186,
+    "ty": 169,
+    "height": 2
+  },
+  {
+    "id": "shelf-603",
+    "tx": 191,
+    "ty": 169,
+    "height": 1
+  },
+  {
+    "id": "shelf-604",
+    "tx": 196,
+    "ty": 169,
+    "height": 2
+  },
+  {
+    "id": "shelf-605",
+    "tx": 9,
+    "ty": 175,
+    "height": 2
+  },
+  {
+    "id": "shelf-606",
+    "tx": 33,
+    "ty": 175,
+    "height": 2
+  },
+  {
+    "id": "shelf-607",
+    "tx": 57,
+    "ty": 175,
+    "height": 2
+  },
+  {
+    "id": "shelf-608",
+    "tx": 81,
+    "ty": 175,
+    "height": 1
+  },
+  {
+    "id": "shelf-609",
+    "tx": 105,
+    "ty": 175,
+    "height": 1
+  },
+  {
+    "id": "shelf-610",
+    "tx": 170,
+    "ty": 175,
+    "height": 1
+  },
+  {
+    "id": "shelf-611",
+    "tx": 175,
+    "ty": 175,
+    "height": 2
+  },
+  {
+    "id": "shelf-612",
+    "tx": 180,
+    "ty": 175,
+    "height": 1
+  },
+  {
+    "id": "shelf-613",
+    "tx": 185,
+    "ty": 175,
+    "height": 2
+  },
+  {
+    "id": "shelf-614",
+    "tx": 7,
+    "ty": 176,
+    "height": 3
+  },
+  {
+    "id": "shelf-615",
+    "tx": 44,
+    "ty": 176,
+    "height": 2
+  },
+  {
+    "id": "shelf-616",
+    "tx": 68,
+    "ty": 176,
+    "height": 3
+  },
+  {
+    "id": "shelf-617",
+    "tx": 116,
+    "ty": 176,
+    "height": 3
+  },
+  {
+    "id": "shelf-618",
+    "tx": 7,
+    "ty": 177,
+    "height": 3
+  },
+  {
+    "id": "shelf-619",
+    "tx": 44,
+    "ty": 177,
+    "height": 2
+  },
+  {
+    "id": "shelf-620",
+    "tx": 68,
+    "ty": 177,
+    "height": 3
+  },
+  {
+    "id": "shelf-621",
+    "tx": 116,
+    "ty": 177,
+    "height": 3
+  },
+  {
+    "id": "shelf-622",
+    "tx": 199,
+    "ty": 177,
+    "height": 1
+  },
+  {
+    "id": "shelf-623",
+    "tx": 7,
+    "ty": 178,
+    "height": 3
+  },
+  {
+    "id": "shelf-624",
+    "tx": 44,
+    "ty": 178,
+    "height": 2
+  },
+  {
+    "id": "shelf-625",
+    "tx": 68,
+    "ty": 178,
+    "height": 3
+  },
+  {
+    "id": "shelf-626",
+    "tx": 116,
+    "ty": 178,
+    "height": 3
+  },
+  {
+    "id": "shelf-627",
+    "tx": 232,
+    "ty": 178,
+    "height": 1
+  },
+  {
+    "id": "shelf-628",
+    "tx": 233,
+    "ty": 178,
+    "height": 1
+  },
+  {
+    "id": "shelf-629",
+    "tx": 234,
+    "ty": 178,
+    "height": 1
+  },
+  {
+    "id": "shelf-630",
+    "tx": 235,
+    "ty": 178,
+    "height": 1
+  },
+  {
+    "id": "shelf-631",
+    "tx": 236,
+    "ty": 178,
+    "height": 1
+  },
+  {
+    "id": "shelf-632",
+    "tx": 237,
+    "ty": 178,
+    "height": 2
+  },
+  {
+    "id": "shelf-633",
+    "tx": 242,
+    "ty": 178,
+    "height": 2
+  },
+  {
+    "id": "shelf-634",
+    "tx": 247,
+    "ty": 178,
+    "height": 1
+  },
+  {
+    "id": "shelf-635",
+    "tx": 7,
+    "ty": 179,
+    "height": 3
+  },
+  {
+    "id": "shelf-636",
+    "tx": 44,
+    "ty": 179,
+    "height": 2
+  },
+  {
+    "id": "shelf-637",
+    "tx": 68,
+    "ty": 179,
+    "height": 3
+  },
+  {
+    "id": "shelf-638",
+    "tx": 116,
+    "ty": 179,
+    "height": 3
+  },
+  {
+    "id": "shelf-639",
+    "tx": 170,
+    "ty": 179,
+    "height": 1
+  },
+  {
+    "id": "shelf-640",
+    "tx": 185,
+    "ty": 179,
+    "height": 1
+  },
+  {
+    "id": "shelf-641",
+    "tx": 7,
+    "ty": 180,
+    "height": 3
+  },
+  {
+    "id": "shelf-642",
+    "tx": 44,
+    "ty": 180,
+    "height": 2
+  },
+  {
+    "id": "shelf-643",
+    "tx": 68,
+    "ty": 180,
+    "height": 3
+  },
+  {
+    "id": "shelf-644",
+    "tx": 116,
+    "ty": 180,
+    "height": 3
+  },
+  {
+    "id": "shelf-645",
+    "tx": 218,
+    "ty": 180,
+    "height": 1
+  },
+  {
+    "id": "shelf-646",
+    "tx": 44,
+    "ty": 181,
+    "height": 2
+  },
+  {
+    "id": "shelf-647",
+    "tx": 116,
+    "ty": 181,
+    "height": 3
+  },
+  {
+    "id": "shelf-648",
+    "tx": 116,
+    "ty": 182,
+    "height": 3
+  },
+  {
+    "id": "shelf-649",
+    "tx": 170,
+    "ty": 182,
+    "height": 2
+  },
+  {
+    "id": "shelf-650",
+    "tx": 175,
+    "ty": 182,
+    "height": 2
+  },
+  {
+    "id": "shelf-651",
+    "tx": 180,
+    "ty": 182,
+    "height": 1
+  },
+  {
+    "id": "shelf-652",
+    "tx": 185,
+    "ty": 182,
+    "height": 2
+  },
+  {
+    "id": "shelf-653",
+    "tx": 232,
+    "ty": 182,
+    "height": 2
+  },
+  {
+    "id": "shelf-654",
+    "tx": 247,
+    "ty": 182,
+    "height": 2
+  },
+  {
+    "id": "shelf-655",
+    "tx": 213,
+    "ty": 183,
+    "height": 3
+  },
+  {
+    "id": "shelf-656",
+    "tx": 214,
+    "ty": 183,
+    "height": 3
+  },
+  {
+    "id": "shelf-657",
+    "tx": 215,
+    "ty": 183,
+    "height": 3
+  },
+  {
+    "id": "shelf-658",
+    "tx": 216,
+    "ty": 183,
+    "height": 3
+  },
+  {
+    "id": "shelf-659",
+    "tx": 217,
+    "ty": 183,
+    "height": 3
+  },
+  {
+    "id": "shelf-660",
+    "tx": 218,
+    "ty": 183,
+    "height": 3
+  },
+  {
+    "id": "shelf-661",
+    "tx": 232,
+    "ty": 185,
+    "height": 1
+  },
+  {
+    "id": "shelf-662",
+    "tx": 237,
+    "ty": 185,
+    "height": 1
+  },
+  {
+    "id": "shelf-663",
+    "tx": 242,
+    "ty": 185,
+    "height": 2
+  },
+  {
+    "id": "shelf-664",
+    "tx": 247,
+    "ty": 185,
+    "height": 2
+  },
+  {
+    "id": "shelf-665",
+    "tx": 9,
+    "ty": 195,
+    "height": 2
+  },
+  {
+    "id": "shelf-666",
+    "tx": 32,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-667",
+    "tx": 33,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-668",
+    "tx": 34,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-669",
+    "tx": 35,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-670",
+    "tx": 36,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-671",
+    "tx": 37,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-672",
+    "tx": 38,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-673",
+    "tx": 57,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-674",
+    "tx": 81,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-675",
+    "tx": 104,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-676",
+    "tx": 105,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-677",
+    "tx": 106,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-678",
+    "tx": 107,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-679",
+    "tx": 168,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-680",
+    "tx": 197,
+    "ty": 195,
+    "height": 1
+  },
+  {
+    "id": "shelf-681",
+    "tx": 92,
+    "ty": 196,
+    "height": 3
+  },
+  {
+    "id": "shelf-682",
+    "tx": 92,
+    "ty": 197,
+    "height": 3
+  },
+  {
+    "id": "shelf-683",
+    "tx": 92,
+    "ty": 198,
+    "height": 3
+  },
+  {
+    "id": "shelf-684",
+    "tx": 137,
+    "ty": 198,
+    "height": 2
+  },
+  {
+    "id": "shelf-685",
+    "tx": 163,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-686",
+    "tx": 165,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-687",
+    "tx": 166,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-688",
+    "tx": 167,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-689",
+    "tx": 168,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-690",
+    "tx": 169,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-691",
+    "tx": 170,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-692",
+    "tx": 233,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-693",
+    "tx": 234,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-694",
+    "tx": 235,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-695",
+    "tx": 236,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-696",
+    "tx": 237,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-697",
+    "tx": 238,
+    "ty": 198,
+    "height": 4
+  },
+  {
+    "id": "shelf-698",
+    "tx": 92,
+    "ty": 199,
+    "height": 3
+  },
+  {
+    "id": "shelf-699",
+    "tx": 218,
+    "ty": 199,
+    "height": 2
+  },
+  {
+    "id": "shelf-700",
+    "tx": 92,
+    "ty": 200,
+    "height": 3
+  },
+  {
+    "id": "shelf-701",
+    "tx": 137,
+    "ty": 200,
+    "height": 2
+  },
+  {
+    "id": "shelf-702",
+    "tx": 92,
+    "ty": 201,
+    "height": 3
+  },
+  {
+    "id": "shelf-703",
+    "tx": 137,
+    "ty": 201,
+    "height": 2
+  },
+  {
+    "id": "shelf-704",
+    "tx": 143,
+    "ty": 201,
+    "height": 1
+  },
+  {
+    "id": "shelf-705",
+    "tx": 92,
+    "ty": 202,
+    "height": 3
+  },
+  {
+    "id": "shelf-706",
+    "tx": 92,
+    "ty": 203,
+    "height": 3
+  },
+  {
+    "id": "shelf-707",
+    "tx": 137,
+    "ty": 203,
+    "height": 2
+  },
+  {
+    "id": "shelf-708",
+    "tx": 13,
+    "ty": 204,
+    "height": 4
+  },
+  {
+    "id": "shelf-709",
+    "tx": 14,
+    "ty": 204,
+    "height": 4
+  },
+  {
+    "id": "shelf-710",
+    "tx": 56,
+    "ty": 204,
+    "height": 1
+  },
+  {
+    "id": "shelf-711",
+    "tx": 57,
+    "ty": 204,
+    "height": 1
+  },
+  {
+    "id": "shelf-712",
+    "tx": 58,
+    "ty": 204,
+    "height": 1
+  },
+  {
+    "id": "shelf-713",
+    "tx": 59,
+    "ty": 204,
+    "height": 1
+  },
+  {
+    "id": "shelf-714",
+    "tx": 60,
+    "ty": 204,
+    "height": 1
+  },
+  {
+    "id": "shelf-715",
+    "tx": 61,
+    "ty": 204,
+    "height": 1
+  },
+  {
+    "id": "shelf-716",
+    "tx": 236,
+    "ty": 204,
+    "height": 2
+  },
+  {
+    "id": "shelf-717",
+    "tx": 161,
+    "ty": 208,
+    "height": 1
+  },
+  {
+    "id": "shelf-718",
+    "tx": 156,
+    "ty": 211,
+    "height": 4
+  },
+  {
+    "id": "shelf-719",
+    "tx": 157,
+    "ty": 211,
+    "height": 4
+  },
+  {
+    "id": "shelf-720",
+    "tx": 158,
+    "ty": 211,
+    "height": 4
+  },
+  {
+    "id": "shelf-721",
+    "tx": 159,
+    "ty": 211,
+    "height": 4
+  },
+  {
+    "id": "shelf-722",
+    "tx": 160,
+    "ty": 211,
+    "height": 4
+  },
+  {
+    "id": "shelf-723",
+    "tx": 8,
+    "ty": 215,
+    "height": 2
+  },
+  {
+    "id": "shelf-724",
+    "tx": 9,
+    "ty": 215,
+    "height": 1
+  },
+  {
+    "id": "shelf-725",
+    "tx": 10,
+    "ty": 215,
+    "height": 2
+  },
+  {
+    "id": "shelf-726",
+    "tx": 11,
+    "ty": 215,
+    "height": 2
+  },
+  {
+    "id": "shelf-727",
+    "tx": 12,
+    "ty": 215,
+    "height": 2
+  },
+  {
+    "id": "shelf-728",
+    "tx": 33,
+    "ty": 215,
+    "height": 1
+  },
+  {
+    "id": "shelf-729",
+    "tx": 57,
+    "ty": 215,
+    "height": 1
+  },
+  {
+    "id": "shelf-730",
+    "tx": 81,
+    "ty": 215,
+    "height": 1
+  },
+  {
+    "id": "shelf-731",
+    "tx": 31,
+    "ty": 216,
+    "height": 1
+  },
+  {
+    "id": "shelf-732",
+    "tx": 79,
+    "ty": 216,
+    "height": 1
+  },
+  {
+    "id": "shelf-733",
+    "tx": 103,
+    "ty": 216,
+    "height": 4
+  },
+  {
+    "id": "shelf-734",
+    "tx": 31,
+    "ty": 217,
+    "height": 1
+  },
+  {
+    "id": "shelf-735",
+    "tx": 79,
+    "ty": 217,
+    "height": 1
+  },
+  {
+    "id": "shelf-736",
+    "tx": 103,
+    "ty": 217,
+    "height": 4
+  },
+  {
+    "id": "shelf-737",
+    "tx": 31,
+    "ty": 218,
+    "height": 1
+  },
+  {
+    "id": "shelf-738",
+    "tx": 79,
+    "ty": 218,
+    "height": 1
+  },
+  {
+    "id": "shelf-739",
+    "tx": 103,
+    "ty": 218,
+    "height": 4
+  },
+  {
+    "id": "shelf-740",
+    "tx": 31,
+    "ty": 219,
+    "height": 1
+  },
+  {
+    "id": "shelf-741",
+    "tx": 79,
+    "ty": 219,
+    "height": 1
+  },
+  {
+    "id": "shelf-742",
+    "tx": 103,
+    "ty": 219,
+    "height": 4
+  },
+  {
+    "id": "shelf-743",
+    "tx": 199,
+    "ty": 219,
+    "height": 4
+  },
+  {
+    "id": "shelf-744",
+    "tx": 79,
+    "ty": 220,
+    "height": 1
+  },
+  {
+    "id": "shelf-745",
+    "tx": 103,
+    "ty": 220,
+    "height": 4
+  },
+  {
+    "id": "shelf-746",
+    "tx": 199,
+    "ty": 220,
+    "height": 4
+  },
+  {
+    "id": "shelf-747",
+    "tx": 79,
+    "ty": 221,
+    "height": 1
+  },
+  {
+    "id": "shelf-748",
+    "tx": 103,
+    "ty": 221,
+    "height": 4
+  },
+  {
+    "id": "shelf-749",
+    "tx": 144,
+    "ty": 221,
+    "height": 1
+  },
+  {
+    "id": "shelf-750",
+    "tx": 149,
+    "ty": 221,
+    "height": 2
+  },
+  {
+    "id": "shelf-751",
+    "tx": 154,
+    "ty": 221,
+    "height": 2
+  },
+  {
+    "id": "shelf-752",
+    "tx": 159,
+    "ty": 221,
+    "height": 2
+  },
+  {
+    "id": "shelf-753",
+    "tx": 218,
+    "ty": 221,
+    "height": 2
+  },
+  {
+    "id": "shelf-754",
+    "tx": 219,
+    "ty": 221,
+    "height": 2
+  },
+  {
+    "id": "shelf-755",
+    "tx": 220,
+    "ty": 221,
+    "height": 2
+  },
+  {
+    "id": "shelf-756",
+    "tx": 221,
+    "ty": 221,
+    "height": 1
+  },
+  {
+    "id": "shelf-757",
+    "tx": 79,
+    "ty": 222,
+    "height": 1
+  },
+  {
+    "id": "shelf-758",
+    "tx": 159,
+    "ty": 222,
+    "height": 3
+  },
+  {
+    "id": "shelf-759",
+    "tx": 199,
+    "ty": 222,
+    "height": 4
+  },
+  {
+    "id": "shelf-760",
+    "tx": 159,
+    "ty": 223,
+    "height": 3
+  },
+  {
+    "id": "shelf-761",
+    "tx": 199,
+    "ty": 223,
+    "height": 4
+  },
+  {
+    "id": "shelf-762",
+    "tx": 62,
+    "ty": 224,
+    "height": 4
+  },
+  {
+    "id": "shelf-763",
+    "tx": 159,
+    "ty": 224,
+    "height": 3
+  },
+  {
+    "id": "shelf-764",
+    "tx": 190,
+    "ty": 224,
+    "height": 2
+  },
+  {
+    "id": "shelf-765",
+    "tx": 144,
+    "ty": 225,
+    "height": 1
+  },
+  {
+    "id": "shelf-766",
+    "tx": 159,
+    "ty": 225,
+    "height": 2
+  },
+  {
+    "id": "shelf-767",
+    "tx": 144,
+    "ty": 228,
+    "height": 2
+  },
+  {
+    "id": "shelf-768",
+    "tx": 149,
+    "ty": 228,
+    "height": 2
+  },
+  {
+    "id": "shelf-769",
+    "tx": 154,
+    "ty": 228,
+    "height": 1
+  },
+  {
+    "id": "shelf-770",
+    "tx": 159,
+    "ty": 228,
+    "height": 1
+  },
+  {
+    "id": "shelf-771",
+    "tx": 9,
+    "ty": 235,
+    "height": 2
+  },
+  {
+    "id": "shelf-772",
+    "tx": 33,
+    "ty": 235,
+    "height": 2
+  },
+  {
+    "id": "shelf-773",
+    "tx": 57,
+    "ty": 235,
+    "height": 1
+  },
+  {
+    "id": "shelf-774",
+    "tx": 81,
+    "ty": 235,
+    "height": 1
+  },
+  {
+    "id": "shelf-775",
+    "tx": 104,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-776",
+    "tx": 105,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-777",
+    "tx": 106,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-778",
+    "tx": 107,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-779",
+    "tx": 108,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-780",
+    "tx": 109,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-781",
+    "tx": 110,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-782",
+    "tx": 111,
+    "ty": 235,
+    "height": 3
+  },
+  {
+    "id": "shelf-783",
+    "tx": 238,
+    "ty": 235,
+    "height": 1
+  },
+  {
+    "id": "shelf-784",
+    "tx": 55,
+    "ty": 236,
+    "height": 4
+  },
+  {
+    "id": "shelf-785",
+    "tx": 55,
+    "ty": 237,
+    "height": 4
+  },
+  {
+    "id": "shelf-786",
+    "tx": 55,
+    "ty": 238,
+    "height": 4
+  },
+  {
+    "id": "shelf-787",
+    "tx": 171,
+    "ty": 238,
+    "height": 1
+  },
+  {
+    "id": "shelf-788",
+    "tx": 188,
+    "ty": 238,
+    "height": 1
+  },
+  {
+    "id": "shelf-789",
+    "tx": 233,
+    "ty": 238,
+    "height": 4
+  },
+  {
+    "id": "shelf-790",
+    "tx": 234,
+    "ty": 238,
+    "height": 4
+  },
+  {
+    "id": "shelf-791",
+    "tx": 235,
+    "ty": 238,
+    "height": 4
+  },
+  {
+    "id": "shelf-792",
+    "tx": 236,
+    "ty": 238,
+    "height": 4
+  },
+  {
+    "id": "shelf-793",
+    "tx": 55,
+    "ty": 239,
+    "height": 4
+  },
+  {
+    "id": "shelf-794",
+    "tx": 55,
+    "ty": 240,
+    "height": 4
+  },
+  {
+    "id": "shelf-795",
+    "tx": 8,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-796",
+    "tx": 9,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-797",
+    "tx": 10,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-798",
+    "tx": 11,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-799",
+    "tx": 12,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-800",
+    "tx": 13,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-801",
+    "tx": 32,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-802",
+    "tx": 33,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-803",
+    "tx": 34,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-804",
+    "tx": 35,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-805",
+    "tx": 36,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-806",
+    "tx": 37,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-807",
+    "tx": 38,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-808",
+    "tx": 39,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-809",
+    "tx": 80,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-810",
+    "tx": 81,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-811",
+    "tx": 82,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-812",
+    "tx": 83,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-813",
+    "tx": 84,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-814",
+    "tx": 85,
+    "ty": 244,
+    "height": 4
+  },
+  {
+    "id": "shelf-815",
+    "tx": 223,
+    "ty": 245,
+    "height": 2
+  },
+  {
+    "id": "shelf-816",
+    "tx": 223,
+    "ty": 246,
+    "height": 2
+  },
+  {
+    "id": "shelf-817",
+    "tx": 223,
+    "ty": 247,
+    "height": 2
+  },
+  {
+    "id": "shelf-818",
+    "tx": 223,
+    "ty": 248,
+    "height": 2
+  },
+  {
+    "id": "shelf-819",
+    "tx": 223,
+    "ty": 249,
+    "height": 2
+  },
+  {
+    "id": "shelf-820",
+    "tx": 227,
+    "ty": 250,
+    "height": 1
+  }
+]
