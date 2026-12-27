@@ -47,12 +47,14 @@ export type ServerMessage =
       x: number
       y: number
       map: Pick<MapManifest, 'width' | 'height' | 'tileSize' | 'chunkSize' | 'seed'>
+      shelfBooks: Record<string, number>
     }
   | { type: 'snapshot'; players: PlayerSnapshot[] }
   | { type: 'playerJoin'; player: PlayerSnapshot }
   | { type: 'playerLeave'; playerId: string }
   | { type: 'chat'; playerId: string; text: string; x: number; y: number }
   | { type: 'shelf'; shelfId: string; books: BookSummary[]; height: number }
+  | { type: 'shelfBooks'; shelfId: string; count: number }
   | {
       type: 'book'
       id: string
@@ -100,9 +102,6 @@ export const parseClientMessage = (raw: unknown): ClientMessage | null => {
       const dx = asDir(data.dx)
       const dy = asDir(data.dy)
       if (dx === null || dy === null) {
-        return null
-      }
-      if (dx !== 0 && dy !== 0) {
         return null
       }
       return { type: 'move', dx, dy }

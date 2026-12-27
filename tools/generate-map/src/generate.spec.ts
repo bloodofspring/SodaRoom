@@ -10,6 +10,7 @@ import {
   TILE_GRASS,
   TILE_SHELF,
   TILE_TREE,
+  TILE_WALL,
   unreachableFloorTiles,
   type MapManifest,
   type ShelfRecord,
@@ -57,6 +58,100 @@ describe('generateWorld', () => {
     })
     expect(hasRack).toBe(true)
     expect(world.collision.includes(TILE_SHELF)).toBe(true)
+    let dungeonWalk = 0
+    let carpets = 0
+    for (let ty = 1; ty < 255; ty += 1) {
+      for (let tx = 1; tx < 255; tx += 1) {
+        const kind = world.collision[ty * 256 + tx] ?? TILE_WALL
+        if (kind === TILE_CARPET) {
+          carpets += 1
+          dungeonWalk += 1
+          continue
+        }
+        if (kind === TILE_FLOOR || kind === TILE_GRASS) {
+          dungeonWalk += 1
+          continue
+        }
+        if (kind !== TILE_BUSH) {
+          continue
+        }
+        const forestBush = [
+          world.collision[ty * 256 + tx + 1],
+          world.collision[ty * 256 + tx - 1],
+          world.collision[(ty + 1) * 256 + tx],
+          world.collision[(ty - 1) * 256 + tx],
+        ].some((near) => near === TILE_FOREST)
+        if (!forestBush) {
+          dungeonWalk += 1
+        }
+      }
+    }
+    expect(carpets / dungeonWalk).toBeGreaterThan(0.4)
+    expect(carpets).toBeGreaterThan(world.shelves.length * 3)
+    const seen = new Uint8Array(256 * 256)
+    const shapes: Array<{ aspect: number; fill: number }> = []
+    for (let ty = 1; ty < 255; ty += 1) {
+      for (let tx = 1; tx < 255; tx += 1) {
+        const start = ty * 256 + tx
+        const startKind = world.collision[start]
+        if (
+          seen[start] ||
+          (startKind !== TILE_FOREST && startKind !== TILE_TREE && startKind !== TILE_BUSH)
+        ) {
+          continue
+        }
+        const stack = [{ tx, ty }]
+        seen[start] = 1
+        let minX = tx
+        let maxX = tx
+        let minY = ty
+        let maxY = ty
+        let area = 0
+        while (stack.length > 0) {
+          const cell = stack.pop()
+          if (!cell) {
+            continue
+          }
+          area += 1
+          minX = Math.min(minX, cell.tx)
+          maxX = Math.max(maxX, cell.tx)
+          minY = Math.min(minY, cell.ty)
+          maxY = Math.max(maxY, cell.ty)
+          for (const [dx, dy] of [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ] as const) {
+            const nx = cell.tx + dx
+            const ny = cell.ty + dy
+            if (nx < 1 || ny < 1 || nx > 254 || ny > 254) {
+              continue
+            }
+            const index = ny * 256 + nx
+            const kind = world.collision[index]
+            if (
+              seen[index] ||
+              (kind !== TILE_FOREST && kind !== TILE_TREE && kind !== TILE_BUSH)
+            ) {
+              continue
+            }
+            seen[index] = 1
+            stack.push({ tx: nx, ty: ny })
+          }
+        }
+        if (area < 20) {
+          continue
+        }
+        const boxW = maxX - minX + 1
+        const boxH = maxY - minY + 1
+        shapes.push({
+          aspect: Math.max(boxW, boxH) / Math.min(boxW, boxH),
+          fill: area / (boxW * boxH),
+        })
+      }
+    }
+    expect(shapes.some((shape) => shape.aspect >= 1.35 || shape.fill <= 0.68)).toBe(true)
     expect(world.collision[world.manifest.spawnTy * 256 + world.manifest.spawnTx]).toBe(
       TILE_FLOOR,
     )

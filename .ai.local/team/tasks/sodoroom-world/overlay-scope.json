@@ -11,7 +11,14 @@
     "client/src/game/WorldScene.ts",
     "shared/src/constants.ts",
     "tools/generate-map/src/generate.ts",
-    "client/src/style.css"
+    "client/src/style.css",
+    "client/src/game/BootScene.ts",
+    "client/src/main.ts",
+    "client/src/game/env-art.ts",
+    "client/src/game/env-atlas.ts",
+    "client/public/assets/env/atlas.png",
+    "client/public/assets/env/CREDITS.md",
+    "tools/generate-map/src/templates.ts"
   ],
   "chains": [
     {
@@ -82,6 +89,48 @@
     },
     {
       "for": "client/src/style.css",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/BootScene.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/main.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/env-art.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/env-atlas.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/public/assets/env/atlas.png",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/public/assets/env/CREDITS.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools/generate-map/src/templates.ts",
       "overlays": [
         ".ai.local"
       ]

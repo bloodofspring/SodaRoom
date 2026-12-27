@@ -46,6 +46,8 @@ describe('books store', () => {
     expect(store.listByShelf('shelf-1', browserA)[0]?.mine).toBe(true)
     expect(store.listByShelf('shelf-1', browserA)[0]?.chars).toBe(5)
     expect(store.listByShelf('shelf-1', browserB)[0]?.mine).toBe(false)
+    expect(store.countShelf('shelf-1')).toBe(1)
+    expect(store.counts()['shelf-1']).toBe(1)
     store.close()
   })
 })

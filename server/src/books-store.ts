@@ -18,6 +18,8 @@ export type BookRow = {
 
 export type BooksStore = {
   listByShelf: (shelfId: string, browserId: string) => BookSummary[]
+  counts: () => Record<string, number>
+  countShelf: (shelfId: string) => number
   get: (bookId: string) => BookRow | undefined
   save: (input: {
     shelfId: string
@@ -50,6 +52,8 @@ export const openBooksStore = (filePath = dbPath): BooksStore => {
     'SELECT id, title, author_name, author_browser_id, updated_at, length(markdown) AS chars FROM books WHERE shelf_id = ? ORDER BY updated_at DESC',
   )
   const getStmt = db.prepare('SELECT * FROM books WHERE id = ?')
+  const countsStmt = db.prepare('SELECT shelf_id, COUNT(*) AS n FROM books GROUP BY shelf_id')
+  const countShelfStmt = db.prepare('SELECT COUNT(*) AS n FROM books WHERE shelf_id = ?')
   const insertStmt = db.prepare(
     `INSERT INTO books (id, shelf_id, author_browser_id, author_name, title, markdown, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -72,6 +76,17 @@ export const openBooksStore = (filePath = dbPath): BooksStore => {
         mine: row.author_browser_id === browserId,
         chars: row.chars,
       }))
+    },
+    counts: () => {
+      const out: Record<string, number> = {}
+      for (const row of countsStmt.all() as Array<{ shelf_id: string; n: number }>) {
+        out[row.shelf_id] = row.n
+      }
+      return out
+    },
+    countShelf: (shelfId) => {
+      const row = countShelfStmt.get(shelfId) as { n: number } | undefined
+      return row?.n ?? 0
     },
     get: (bookId) => getStmt.get(bookId) as BookRow | undefined,
     save: ({ shelfId, bookId, browserId, authorName, title, markdown }) => {

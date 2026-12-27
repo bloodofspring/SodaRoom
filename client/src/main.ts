@@ -39,7 +39,7 @@ const lockBrowserZoom = () => {
 
 const startGame = (
   onShelf: (shelf: ShelfRecord) => void,
-  onShelfPrompt: (visible: boolean) => void,
+  onShelfPrompt: (shelf: ShelfRecord | null) => void,
 ) => {
   const bootData = { mapLoader, net, onShelf, onShelfPrompt }
   return new Phaser.Game({
@@ -47,7 +47,7 @@ const startGame = (
     parent: 'game-root',
     width: window.innerWidth,
     height: window.innerHeight,
-    backgroundColor: '#1a1420',
+    backgroundColor: '#000000',
     pixelArt: true,
     scale: {
       mode: Phaser.Scale.RESIZE,
@@ -73,7 +73,7 @@ const boot = async () => {
     ui.enterWorld()
     game = startGame(
       (shelf) => ui.openShelf(shelf),
-      (visible) => ui.setShelfPrompt(visible),
+      (shelf) => ui.setShelfPrompt(shelf),
     )
     net.send({ type: 'join', name, browserId: getBrowserId() })
     window.setInterval(() => {

@@ -4,9 +4,7 @@ import {
   CHAT_BUBBLE_MS,
   TILE_BUSH,
   TILE_CARPET,
-  TILE_FLOOR,
   TILE_FOREST,
-  TILE_GRASS,
   TILE_SHELF,
   TILE_SIZE,
   TILE_TREE,
@@ -24,6 +22,14 @@ import {
 } from '@sodoroom/shared'
 import type { MapLoader } from '../map-loader.ts'
 import type { Net } from '../net.ts'
+import { ENV_ATLAS_KEY, type EnvFrameName } from './env-atlas.ts'
+import {
+  bushFrame,
+  paintWorldTile,
+  stampEnvFrame,
+  treeFrame,
+  type AtlasImage,
+} from './env-art.ts'
 
 type AvatarView = {
   body: Phaser.GameObjects.Image
@@ -34,115 +40,17 @@ type AvatarView = {
   y: number
 }
 
-const CARPET_COLORS = ['#7a3040', '#2f4d6e', '#3f5a38', '#6a4a28', '#4a3a62']
+const CARPET_COLOR = '#7a3040'
 
-const carpetColor = (tx: number, ty: number, tileAtWorld: (x: number, y: number) => number) => {
-  let x = tx
-  let y = ty
-  while (tileAtWorld(x - 1, y) === TILE_CARPET) {
-    x -= 1
+const atlasImage = (scene: Phaser.Scene): AtlasImage | null => {
+  if (!scene.textures.exists(ENV_ATLAS_KEY)) {
+    return null
   }
-  while (tileAtWorld(x, y - 1) === TILE_CARPET) {
-    y -= 1
+  const source = scene.textures.get(ENV_ATLAS_KEY).getSourceImage()
+  if (source instanceof HTMLImageElement || source instanceof HTMLCanvasElement) {
+    return source
   }
-  return CARPET_COLORS[(x * 13 + y * 7) % CARPET_COLORS.length] ?? '#7a3040'
-}
-
-const paintMergedPatch = (
-  ctx: CanvasRenderingContext2D,
-  px: number,
-  py: number,
-  fill: string,
-  same: { n: boolean; e: boolean; s: boolean; w: boolean },
-  inset: number,
-  accent?: string,
-) => {
-  const insetN = same.n ? 0 : inset
-  const insetE = same.e ? 0 : inset
-  const insetS = same.s ? 0 : inset
-  const insetW = same.w ? 0 : inset
-  ctx.fillStyle = fill
-  ctx.fillRect(px + insetW, py + insetN, TILE_SIZE - insetW - insetE, TILE_SIZE - insetN - insetS)
-  if (accent) {
-    ctx.fillStyle = accent
-    ctx.fillRect(px + 10, py + 12, 3, 3)
-    ctx.fillRect(px + 18, py + 18, 2, 4)
-  }
-}
-
-const paintTile = (
-  ctx: CanvasRenderingContext2D,
-  kind: number,
-  px: number,
-  py: number,
-  forestGround: boolean,
-  carpet: string,
-  same: { n: boolean; e: boolean; s: boolean; w: boolean },
-) => {
-  const paintFloor = () => {
-    ctx.fillStyle = '#6a5a4a'
-    ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE)
-    ctx.fillStyle = '#5d4e40'
-    ctx.fillRect(px, py, TILE_SIZE, 1)
-    ctx.fillRect(px, py, 1, TILE_SIZE)
-  }
-  const paintForest = () => {
-    ctx.fillStyle = '#3d6b38'
-    ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE)
-    ctx.fillStyle = '#4a7d42'
-    ctx.fillRect(px + 6, py + 8, 4, 4)
-    ctx.fillRect(px + 20, py + 18, 5, 3)
-  }
-  if (kind === TILE_FLOOR) {
-    paintFloor()
-    return
-  }
-  if (kind === TILE_FOREST) {
-    paintForest()
-    return
-  }
-  if (kind === TILE_GRASS || (kind === TILE_BUSH && !forestGround)) {
-    paintFloor()
-    paintMergedPatch(
-      ctx,
-      px,
-      py,
-      kind === TILE_GRASS ? '#4d7a3c' : '#3f6e34',
-      same,
-      6,
-      kind === TILE_GRASS ? '#6a9a4e' : '#5c8a42',
-    )
-    return
-  }
-  if (kind === TILE_BUSH) {
-    paintForest()
-    return
-  }
-  if (kind === TILE_CARPET) {
-    paintFloor()
-    paintMergedPatch(ctx, px, py, carpet, same, 2)
-    return
-  }
-  if (kind === TILE_TREE) {
-    if (forestGround) {
-      paintForest()
-    } else {
-      paintFloor()
-    }
-    ctx.fillStyle = '#5a3a22'
-    ctx.fillRect(px + 14, py + 22, 4, 8)
-    return
-  }
-  if (kind === TILE_SHELF) {
-    paintFloor()
-    ctx.fillStyle = '#8a5a28'
-    ctx.fillRect(px + 2, py + 24, 28, 6)
-    return
-  }
-  ctx.fillStyle = '#2a2236'
-  ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE)
-  ctx.fillStyle = '#241c2e'
-  ctx.fillRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4)
+  return null
 }
 
 export class WorldScene extends Phaser.Scene {
@@ -155,11 +63,18 @@ export class WorldScene extends Phaser.Scene {
   private tall = new Map<string, Phaser.GameObjects.Image>()
   private pendingBubbles = new Map<string, { text: string; until: number }>()
   private arrows!: Phaser.GameObjects.Graphics
+  private fog!: Phaser.GameObjects.Rectangle
+  private edgeFog!: Phaser.GameObjects.Rectangle
+  private fogAlpha = 0
+  private edgeFogAlpha = 0
   private held = new Set<string>()
   private interactQueued = false
   private lastDir = { dx: 0, dy: 0 }
+  private camX = 0
+  private camY = 0
+  private camReady = false
   private onShelf: ((shelf: ShelfRecord) => void) | null = null
-  private onShelfPrompt: ((visible: boolean) => void) | null = null
+  private onShelfPrompt: ((shelf: ShelfRecord | null) => void) | null = null
   private chatOpen = false
   private panelOpen = false
   private pendingShelf: ShelfRecord | null = null
@@ -177,7 +92,7 @@ export class WorldScene extends Phaser.Scene {
     mapLoader: MapLoader
     net: Net
     onShelf: (shelf: ShelfRecord) => void
-    onShelfPrompt: (visible: boolean) => void
+    onShelfPrompt: (shelf: ShelfRecord | null) => void
   }) {
     this.mapLoader = data.mapLoader
     this.net = data.net
@@ -186,17 +101,31 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create() {
-    this.cameras.main.setBackgroundColor('#0c0a10')
+    this.cameras.main.setBackgroundColor('#000000')
     this.cameras.main.setZoom(CAMERA_ZOOM)
     this.createAvatarTextures()
     this.createPropTextures()
-    this.arrows = this.add.graphics().setDepth(20)
+    this.arrows = this.add.graphics().setDepth(20010)
+    this.fog = this.add
+      .rectangle(0, 0, this.scale.width, this.scale.height, 0x101612, 1)
+      .setOrigin(0, 0)
+      .setScrollFactor(0)
+      .setDepth(20000)
+      .setAlpha(0)
+      .setVisible(false)
+    this.edgeFog = this.add
+      .rectangle(0, 0, this.scale.width, this.scale.height, 0x050608, 1)
+      .setOrigin(0, 0)
+      .setScrollFactor(0)
+      .setDepth(20002)
+      .setAlpha(0)
+      .setVisible(false)
     window.addEventListener('keydown', this.onKeyDown)
     window.addEventListener('keyup', this.onKeyUp)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       window.removeEventListener('keydown', this.onKeyDown)
       window.removeEventListener('keyup', this.onKeyUp)
-      this.onShelfPrompt?.(false)
+      this.onShelfPrompt?.(null)
     })
 
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
@@ -243,7 +172,7 @@ export class WorldScene extends Phaser.Scene {
         (this.held.has('arrowdown') || this.held.has('s') ? 1 : 0)
       const next = {
         dx: dx === 0 ? 0 : dx > 0 ? 1 : -1,
-        dy: dx !== 0 ? 0 : dy === 0 ? 0 : dy > 0 ? 1 : -1,
+        dy: dy === 0 ? 0 : dy > 0 ? 1 : -1,
       }
       if (next.dx !== this.lastDir.dx || next.dy !== this.lastDir.dy) {
         this.lastDir = next
@@ -254,7 +183,7 @@ export class WorldScene extends Phaser.Scene {
 
     const local = this.players.get(this.localId)
     const nearby = local ? this.nearestShelf(local.x, local.y) : null
-    this.onShelfPrompt?.(Boolean(nearby) && !this.chatOpen && !this.panelOpen)
+    this.onShelfPrompt?.(nearby && !this.chatOpen && !this.panelOpen ? nearby : null)
 
     if (this.interactQueued) {
       this.interactQueued = false
@@ -269,8 +198,10 @@ export class WorldScene extends Phaser.Scene {
     this.syncAvatars(delta)
     this.fadeTallProps()
     this.drawArrows()
+    this.syncForestFog(delta, local)
     if (local) {
-      this.cameras.main.centerOn(local.x, local.y)
+      const view = this.views.get(this.localId)
+      this.followCamera(delta, view?.x ?? local.x, view?.y ?? local.y)
       void this.mapLoader.ensureAround(worldToTile(local.x), worldToTile(local.y))
       if (this.pendingShelf && isNearShelf(local.x, local.y, this.pendingShelf)) {
         this.tryOpenShelf(this.pendingShelf)
@@ -279,12 +210,116 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  private inForest(x: number, y: number) {
+    const grid = this.mapLoader.grid
+    if (!grid) {
+      return false
+    }
+    const tx = worldToTile(x)
+    const ty = worldToTile(y)
+    const kind = tileAt(grid, tx, ty)
+    if (kind === TILE_FOREST || kind === TILE_TREE) {
+      return true
+    }
+    if (kind !== TILE_BUSH) {
+      return false
+    }
+    return (
+      tileAt(grid, tx + 1, ty) === TILE_FOREST ||
+      tileAt(grid, tx - 1, ty) === TILE_FOREST ||
+      tileAt(grid, tx, ty + 1) === TILE_FOREST ||
+      tileAt(grid, tx, ty - 1) === TILE_FOREST
+    )
+  }
+
+  private syncForestFog(delta: number, local: PlayerSnapshot | undefined) {
+    const cam = this.cameras.main
+    if (this.fog.width !== cam.width || this.fog.height !== cam.height) {
+      this.fog.setSize(cam.width, cam.height)
+    }
+    if (this.edgeFog.width !== cam.width || this.edgeFog.height !== cam.height) {
+      this.edgeFog.setSize(cam.width, cam.height)
+    }
+    const ease = 1 - Math.exp(-delta / 220)
+    const forestTarget = local && this.inForest(local.x, local.y) ? 0.28 : 0
+    this.fogAlpha += (forestTarget - this.fogAlpha) * ease
+    if (this.fogAlpha < 0.01) {
+      this.fogAlpha = 0
+      this.fog.setVisible(false)
+    } else {
+      this.fog.setVisible(true)
+      this.fog.setAlpha(this.fogAlpha)
+    }
+
+    const manifest = this.mapLoader.manifest
+    let edgeTarget = 0
+    if (manifest) {
+      const view = cam.worldView
+      const worldW = manifest.width * TILE_SIZE
+      const worldH = manifest.height * TILE_SIZE
+      const dist = Math.min(view.x, view.y, worldW - view.right, worldH - view.bottom)
+      const fade = 10 * TILE_SIZE
+      const t = Math.max(0, Math.min(1, (fade - dist) / fade))
+      edgeTarget = t * t * (3 - 2 * t)
+    }
+    this.edgeFogAlpha += (edgeTarget - this.edgeFogAlpha) * ease
+    if (this.edgeFogAlpha < 0.01) {
+      this.edgeFogAlpha = 0
+      this.edgeFog.setVisible(false)
+      return
+    }
+    this.edgeFog.setVisible(true)
+    this.edgeFog.setAlpha(this.edgeFogAlpha)
+  }
+
+  private followCamera(delta: number, x: number, y: number) {
+    const cam = this.cameras.main
+    if (!this.camReady) {
+      cam.centerOn(x, y)
+      this.camX = x
+      this.camY = y
+      this.camReady = true
+      return
+    }
+    const halfW = 52
+    const halfH = 36
+    let targetX = this.camX
+    let targetY = this.camY
+    if (x < this.camX - halfW) {
+      targetX = x + halfW
+    } else if (x > this.camX + halfW) {
+      targetX = x - halfW
+    }
+    if (y < this.camY - halfH) {
+      targetY = y + halfH
+    } else if (y > this.camY + halfH) {
+      targetY = y - halfH
+    }
+    const dist = Math.hypot(targetX - this.camX, targetY - this.camY)
+    const ease = 1 - Math.exp(-delta / (90 + Math.min(dist, 80)))
+    this.camX += (targetX - this.camX) * ease
+    this.camY += (targetY - this.camY) * ease
+    cam.centerOn(this.camX, this.camY)
+  }
+
   private trackKey(event: KeyboardEvent, down: boolean) {
     const target = event.target
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
       return
     }
     const key = event.key.toLowerCase()
+    if (
+      key === 'arrowup' ||
+      key === 'arrowdown' ||
+      key === 'arrowleft' ||
+      key === 'arrowright' ||
+      key === 'w' ||
+      key === 'a' ||
+      key === 's' ||
+      key === 'd'
+    ) {
+      event.preventDefault()
+    }
     if (down) {
       this.held.add(key)
       const panel = document.querySelector('.panel')
@@ -366,6 +401,10 @@ export class WorldScene extends Phaser.Scene {
       }
       const textureKey = this.chunkTextureKey(chunk.cx, chunk.cy)
       if (!this.textures.exists(textureKey)) {
+        const atlas = atlasImage(this)
+        if (!atlas) {
+          continue
+        }
         const canvas = document.createElement('canvas')
         canvas.width = size * TILE_SIZE
         canvas.height = size * TILE_SIZE
@@ -373,6 +412,9 @@ export class WorldScene extends Phaser.Scene {
         if (!ctx) {
           continue
         }
+        ctx.imageSmoothingEnabled = false
+        ctx.fillStyle = '#000'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
         for (let ly = 0; ly < size; ly += 1) {
           for (let lx = 0; lx < size; lx += 1) {
             const kind = chunk.tiles[tileOffset(lx, ly, size)] ?? TILE_WALL
@@ -387,20 +429,17 @@ export class WorldScene extends Phaser.Scene {
               neighbor(tx - 1, ty) === TILE_FOREST ||
               neighbor(tx, ty + 1) === TILE_FOREST ||
               neighbor(tx, ty - 1) === TILE_FOREST
-            const same = {
-              n: neighbor(tx, ty - 1) === kind,
-              e: neighbor(tx + 1, ty) === kind,
-              s: neighbor(tx, ty + 1) === kind,
-              w: neighbor(tx - 1, ty) === kind,
-            }
-            paintTile(
+            paintWorldTile(
               ctx,
+              atlas,
               kind,
+              tx,
+              ty,
               lx * TILE_SIZE,
               ly * TILE_SIZE,
               forestGround,
-              kind === TILE_CARPET ? carpetColor(tx, ty, neighbor) : '',
-              same,
+              kind === TILE_CARPET ? CARPET_COLOR : '',
+              neighbor,
             )
           }
         }
@@ -421,44 +460,28 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private createPropTextures() {
-    const make = (key: string, w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) => {
+    const atlas = atlasImage(this)
+    if (!atlas) {
+      return
+    }
+    const stamp = (key: string, frame: EnvFrameName, scale = 1) => {
       if (this.textures.exists(key)) {
         return
       }
-      const canvas = document.createElement('canvas')
-      canvas.width = w
-      canvas.height = h
-      const ctx = canvas.getContext('2d')
-      if (!ctx) {
-        return
-      }
-      draw(ctx)
-      this.textures.addCanvas(key, canvas)
+      this.textures.addCanvas(key, stampEnvFrame(atlas, frame, scale))
     }
-    make('prop-tree', 32, 72, (ctx) => {
-      ctx.fillStyle = '#5a3a22'
-      ctx.fillRect(14, 44, 4, 28)
-      ctx.fillStyle = '#1f3d1c'
-      ctx.fillRect(4, 4, 24, 44)
-      ctx.fillStyle = '#2f6a2a'
-      ctx.fillRect(8, 12, 16, 28)
-    })
-    make('prop-bush', 32, 24, (ctx) => {
-      ctx.fillStyle = '#2f6a32'
-      ctx.fillRect(4, 8, 24, 14)
-      ctx.fillStyle = '#4c8a3e'
-      ctx.fillRect(8, 4, 16, 12)
-    })
-    for (let height = 1; height <= 4; height += 1) {
-      make(`prop-shelf-${height}`, 32, 20 + height * 16, (ctx) => {
-        ctx.fillStyle = '#6a4420'
-        ctx.fillRect(2, 0, 28, 20 + height * 16)
-        ctx.fillStyle = '#d4a054'
-        for (let row = 0; row < height * 2; row += 1) {
-          ctx.fillRect(6, 4 + row * 8, 20, 4)
-        }
-      })
-    }
+    stamp('prop-tree-0', 'tree-0', 2)
+    stamp('prop-tree-1', 'tree-1', 2)
+    stamp('prop-tree-2', 'tree-2', 2)
+    stamp('prop-tree-3', 'tree-3', 2)
+    stamp('prop-bush-0', 'bush-0')
+    stamp('prop-bush-1', 'bush-1')
+    stamp('prop-bush-2', 'bush-2')
+    stamp('prop-bush-3', 'bush-3')
+    stamp('prop-shelf-1', 'shelf-1')
+    stamp('prop-shelf-2', 'shelf-2')
+    stamp('prop-shelf-3', 'shelf-3')
+    stamp('prop-shelf-4', 'shelf-4')
   }
 
   private syncTallProps() {
@@ -477,7 +500,7 @@ export class WorldScene extends Phaser.Scene {
           const ty = chunk.cy * size + ly
           let texture = ''
           if (kind === TILE_TREE) {
-            texture = 'prop-tree'
+            texture = `prop-${treeFrame(tx, ty)}`
           } else if (kind === TILE_BUSH) {
             const grid = this.mapLoader.grid
             const forestBush =
@@ -486,7 +509,7 @@ export class WorldScene extends Phaser.Scene {
                 tileAt(grid, tx - 1, ty) === TILE_FOREST ||
                 tileAt(grid, tx, ty + 1) === TILE_FOREST ||
                 tileAt(grid, tx, ty - 1) === TILE_FOREST)
-            texture = forestBush ? 'prop-bush' : ''
+            texture = forestBush ? `prop-${bushFrame(tx, ty)}` : ''
           } else if (kind === TILE_SHELF) {
             const shelf = this.shelfAt(tx, ty)
             texture = `prop-shelf-${shelfHeight(shelf ?? { height: 1 })}`
@@ -532,7 +555,7 @@ export class WorldScene extends Phaser.Scene {
       return
     }
     for (const [key, image] of this.tall) {
-      if (image.texture.key === 'prop-bush') {
+      if (image.texture.key.startsWith('prop-bush')) {
         image.setAlpha(1)
         continue
       }
@@ -552,7 +575,8 @@ export class WorldScene extends Phaser.Scene {
     const now = this.time.now
     const camera = this.cameras.main
     const frame = Math.floor(now / 280) % 2
-    const follow = 1 - Math.exp(-delta / 80)
+    const follow = 1 - Math.exp(-delta / 70)
+    const localFollow = 1 - Math.exp(-delta / 42)
     for (const player of this.players.values()) {
       let view = this.views.get(player.id)
       const local = player.id === this.localId
@@ -596,12 +620,14 @@ export class WorldScene extends Phaser.Scene {
         view.bubbleUntil = pending.until
         this.pendingBubbles.delete(player.id)
       }
-      if (local) {
+      const snap = Math.hypot(player.x - view.x, player.y - view.y) > 72
+      const blend = local ? localFollow : follow
+      if (snap) {
         view.x = player.x
         view.y = player.y
       } else {
-        view.x += (player.x - view.x) * follow
-        view.y += (player.y - view.y) * follow
+        view.x += (player.x - view.x) * blend
+        view.y += (player.y - view.y) * blend
       }
       view.body.setTexture(`${local ? 'avatar-local' : 'avatar-remote'}-${frame}`)
       view.body.setPosition(view.x, view.y)

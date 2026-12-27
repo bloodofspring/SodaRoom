@@ -133,6 +133,7 @@ export class World {
         chunkSize: this.map.manifest.chunkSize,
         seed: this.map.manifest.seed,
       },
+      shelfBooks: this.books.counts(),
     })
     send(socket, { type: 'snapshot', players: this.snapshot() })
     this.broadcastExcept(id, {
@@ -312,6 +313,11 @@ export class World {
       canEdit: false,
     })
     this.openShelf(player, message.shelfId)
+    this.broadcast({
+      type: 'shelfBooks',
+      shelfId: message.shelfId,
+      count: this.books.countShelf(message.shelfId),
+    })
   }
 
   private tick() {
@@ -350,12 +356,13 @@ export class World {
       if (player.dx === 0 && player.dy === 0) {
         continue
       }
+      const length = Math.hypot(player.dx, player.dy) || 1
       const moved = tryMove(
         this.map.grid,
         player.x,
         player.y,
-        player.dx * step,
-        player.dy * step,
+        (player.dx / length) * step,
+        (player.dy / length) * step,
       )
       player.x = moved.x
       player.y = moved.y

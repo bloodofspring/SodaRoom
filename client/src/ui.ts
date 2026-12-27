@@ -13,6 +13,7 @@ import type { Net } from './net.ts'
 type UiState = {
   shelfId: string | null
   books: BookSummary[]
+  shelfBooks: Record<string, number>
 }
 
 export const mountUi = (net: Net, onJoined: (name: string) => void) => {
@@ -21,7 +22,7 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     throw new Error('ui root missing')
   }
 
-  const state: UiState = { shelfId: null, books: [] }
+  const state: UiState = { shelfId: null, books: [], shelfBooks: {} }
 
   const toast = (text: string) => {
     root.querySelector('.toast')?.remove()
@@ -58,7 +59,7 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
   const renderPlay = () => {
     root.innerHTML = `
       <div class="hint">${copy.hint}</div>
-      <div class="shelf-prompt" hidden>${copy.shelfPrompt}</div>
+      <div class="shelf-prompt" hidden></div>
       <form class="chat-bar" hidden>
         <input name="chat" maxlength="200" placeholder="${copy.chatPlaceholder}" />
         <button type="submit">${copy.send}</button>
@@ -247,7 +248,14 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
       if (message.type === 'error') {
         toast(message.message)
       }
+      if (message.type === 'welcome') {
+        state.shelfBooks = { ...message.shelfBooks }
+      }
+      if (message.type === 'shelfBooks') {
+        state.shelfBooks[message.shelfId] = message.count
+      }
       if (message.type === 'shelf') {
+        state.shelfBooks[message.shelfId] = message.books.length
         showShelf(message.shelfId, message.books, message.height)
       }
       if (message.type === 'book') {
@@ -257,12 +265,15 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     openShelf: (shelf: ShelfRecord) => {
       net.send({ type: 'shelfOpen', shelfId: shelf.id })
     },
-    setShelfPrompt: (visible: boolean) => {
+    setShelfPrompt: (shelf: ShelfRecord | null) => {
       const prompt = shelfPrompt()
       if (prompt instanceof HTMLElement) {
         const box = panel()
         const panelOpen = box instanceof HTMLElement && !box.hidden
-        prompt.hidden = !visible || panelOpen
+        prompt.hidden = !shelf || panelOpen
+        if (shelf) {
+          prompt.textContent = copy.shelfPrompt(state.shelfBooks[shelf.id] ?? 0)
+        }
       }
     },
     isChatOpen: () => {

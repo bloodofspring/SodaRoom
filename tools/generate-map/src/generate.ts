@@ -13,6 +13,7 @@ import {
   WORLD_TILES,
   chunkIndex,
   floodWalkable,
+  isWalkableTile,
   tileOffset,
   unreachableFloorTiles,
   type MapChunk,
@@ -226,6 +227,19 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
               }
               cursor += len + 1
             }
+            cursor = gx + 3
+            while (cursor + 4 < gx + hallW - 2) {
+              const len = randInt(rng, 4, 8)
+              const rackHeight = randInt(rng, 2, 4)
+              for (let i = 0; i < len && cursor + i < gx + hallW - 2; i += 1) {
+                const tx = cursor + i
+                if ((tiles[(gy + hallH - 2) * width + tx] ?? TILE_WALL) === TILE_FLOOR) {
+                  setTile(tiles, width, tx, gy + hallH - 2, TILE_SHELF)
+                  shelfHeights[(gy + hallH - 2) * width + tx] = rackHeight
+                }
+              }
+              cursor += len + 1
+            }
           }
         }
         for (let i = 1; i < centers.length; i += 1) {
@@ -317,21 +331,70 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
     drunkWalk(tiles, width, height, from.tx, from.ty, to.tx, to.ty, rng)
   }
 
-  const wells = 14
-  const wellCenters: Array<{ tx: number; ty: number }> = []
+  type ForestKind = 'circle' | 'ellipse' | 'blob' | 'capsule' | 'kidney' | 'rounded'
+  const forestKinds: ForestKind[] = ['circle', 'ellipse', 'blob', 'capsule', 'kidney', 'rounded']
+  const wells = 16
+  const wellCenters: Array<{ tx: number; ty: number; span: number }> = []
+  const inForestShape = (
+    tx: number,
+    ty: number,
+    cx: number,
+    cy: number,
+    kind: ForestKind,
+    rx: number,
+    ry: number,
+    extra: number,
+  ) => {
+    const dx = tx - cx
+    const dy = ty - cy
+    if (kind === 'circle') {
+      return Math.hypot(dx, dy) <= rx + extra
+    }
+    if (kind === 'ellipse') {
+      return (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1 + extra * 0.08
+    }
+    if (kind === 'capsule') {
+      const half = Math.max(rx, ry)
+      const alongX = rx >= ry
+      const px = alongX ? Math.max(-half, Math.min(half, dx)) : 0
+      const py = alongX ? 0 : Math.max(-half, Math.min(half, dy))
+      return Math.hypot(dx - px, dy - py) <= Math.min(rx, ry) + extra
+    }
+    if (kind === 'blob') {
+      const lobes = [
+        { x: cx, y: cy, r: rx },
+        { x: cx + Math.round(rx * 0.55), y: cy - Math.round(ry * 0.25), r: Math.max(3, ry - 1) },
+        { x: cx - Math.round(rx * 0.4), y: cy + Math.round(ry * 0.45), r: Math.max(3, rx - 2) },
+      ]
+      return lobes.some((lobe) => Math.hypot(tx - lobe.x, ty - lobe.y) <= lobe.r + extra)
+    }
+    if (kind === 'kidney') {
+      const inBody = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1 + extra * 0.08
+      const bite = Math.hypot(tx - (cx + Math.round(rx * 0.45)), ty - cy) < Math.max(3, ry * 0.7)
+      return inBody && !bite
+    }
+    const nx = Math.abs(dx) / rx
+    const ny = Math.abs(dy) / ry
+    const corner = Math.max(0, nx - 0.62) ** 2 + Math.max(0, ny - 0.62) ** 2
+    return nx <= 1 + extra * 0.05 && ny <= 1 + extra * 0.05 && corner <= 0.2
+  }
+
   for (let i = 0; i < wells; i += 1) {
-    const radius = randInt(rng, 6, 8)
-    const cx = randInt(rng, radius + 3, width - radius - 4)
-    const cy = randInt(rng, radius + 3, height - radius - 4)
-    if (wellCenters.some((well) => Math.hypot(well.tx - cx, well.ty - cy) < radius * 2 + 6)) {
+    const kind = forestKinds[i % forestKinds.length] ?? 'circle'
+    const rx = kind === 'ellipse' || kind === 'capsule' ? randInt(rng, 8, 13) : randInt(rng, 6, 10)
+    const ry = kind === 'ellipse' || kind === 'capsule' ? randInt(rng, 4, 7) : randInt(rng, 6, 10)
+    const span = Math.max(rx, ry) + (kind === 'blob' ? 4 : 1)
+    const cx = randInt(rng, span + 3, width - span - 4)
+    const cy = randInt(rng, span + 3, height - span - 4)
+    if (wellCenters.some((well) => Math.hypot(well.tx - cx, well.ty - cy) < well.span + span + 4)) {
       continue
     }
-    for (let ty = cy - radius; ty <= cy + radius; ty += 1) {
-      for (let tx = cx - radius; tx <= cx + radius; tx += 1) {
+    for (let ty = cy - span; ty <= cy + span; ty += 1) {
+      for (let tx = cx - span; tx <= cx + span; tx += 1) {
         if (tx <= 1 || ty <= 1 || tx >= width - 2 || ty >= height - 2) {
           continue
         }
-        if (Math.hypot(tx - cx, ty - cy) > radius + rng() * 0.8) {
+        if (!inForestShape(tx, ty, cx, cy, kind, rx, ry, rng() * 0.9)) {
           continue
         }
         const index = ty * width + tx
@@ -341,8 +404,8 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
         tiles[index] = TILE_FOREST
       }
     }
-    for (let ty = cy - radius; ty <= cy + radius; ty += 1) {
-      for (let tx = cx - radius; tx <= cx + radius; tx += 1) {
+    for (let ty = cy - span; ty <= cy + span; ty += 1) {
+      for (let tx = cx - span; tx <= cx + span; tx += 1) {
         const index = ty * width + tx
         if ((tiles[index] ?? TILE_WALL) !== TILE_FOREST) {
           continue
@@ -357,53 +420,56 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
         }
       }
     }
-    wellCenters.push({ tx: cx, ty: cy })
+    wellCenters.push({ tx: cx, ty: cy, span })
   }
 
-  for (const room of rooms) {
-    const len = randInt(rng, 4, 8)
-    const horizontal = rng() < 0.5
-    const rackHeight = randInt(rng, 1, 4)
-    if (horizontal && room.w >= len + 4) {
+  const placeRack = (
+    room: RoomBox,
+    horizontal: boolean,
+    tyOrTx: number,
+  ) => {
+    const span = horizontal ? room.w : room.h
+    if (span < 8) {
+      return
+    }
+    const len = randInt(rng, 5, Math.min(8, span - 3))
+    const rackHeight = randInt(rng, 2, 4)
+    if (horizontal) {
       const tx0 = room.x + 2
-      const ty = rng() < 0.5 ? room.y + 1 : room.y + room.h - 2
       for (let i = 0; i < len; i += 1) {
         const tx = tx0 + i
-        if ((tiles[ty * width + tx] ?? TILE_WALL) === TILE_FLOOR) {
-          setTile(tiles, width, tx, ty, TILE_SHELF)
-          shelfHeights[ty * width + tx] = rackHeight
+        if ((tiles[tyOrTx * width + tx] ?? TILE_WALL) === TILE_FLOOR) {
+          setTile(tiles, width, tx, tyOrTx, TILE_SHELF)
+          shelfHeights[tyOrTx * width + tx] = rackHeight
         }
       }
-    } else if (!horizontal && room.h >= len + 4) {
-      const ty0 = room.y + 2
-      const tx = rng() < 0.5 ? room.x + 1 : room.x + room.w - 2
-      for (let i = 0; i < len; i += 1) {
-        const ty = ty0 + i
-        if ((tiles[ty * width + tx] ?? TILE_WALL) === TILE_FLOOR) {
-          setTile(tiles, width, tx, ty, TILE_SHELF)
-          shelfHeights[ty * width + tx] = rackHeight
-        }
+      return
+    }
+    const ty0 = room.y + 2
+    for (let i = 0; i < len; i += 1) {
+      const ty = ty0 + i
+      if ((tiles[ty * width + tyOrTx] ?? TILE_WALL) === TILE_FLOOR) {
+        setTile(tiles, width, tyOrTx, ty, TILE_SHELF)
+        shelfHeights[ty * width + tyOrTx] = rackHeight
       }
     }
-    if (rng() < 0.55 && room.w >= 8 && room.h >= 7) {
-      const carpetW = randInt(rng, 2, Math.min(4, room.w - 5))
-      const carpetH = randInt(rng, 2, Math.min(4, room.h - 5))
-      const cx = randInt(rng, room.x + 2, room.x + room.w - carpetW - 2)
-      const cy = randInt(rng, room.y + 2, room.y + room.h - carpetH - 2)
-      let clear = true
-      for (let ty = cy; ty < cy + carpetH; ty += 1) {
-        for (let tx = cx; tx < cx + carpetW; tx += 1) {
-          if ((tiles[ty * width + tx] ?? TILE_WALL) !== TILE_FLOOR) {
-            clear = false
-          }
-        }
+  }
+
+  const spawnRoom = rooms[0]
+  for (const room of rooms) {
+    if (room === spawnRoom) {
+      continue
+    }
+    if (room.w >= 8) {
+      placeRack(room, true, room.y + 1)
+      if (room.h >= 10) {
+        placeRack(room, true, room.y + room.h - 2)
       }
-      if (clear) {
-        for (let ty = cy; ty < cy + carpetH; ty += 1) {
-          for (let tx = cx; tx < cx + carpetW; tx += 1) {
-            setTile(tiles, width, tx, ty, TILE_CARPET)
-          }
-        }
+    }
+    if (room.h >= 8) {
+      placeRack(room, false, room.x + 1)
+      if (room.w >= 10) {
+        placeRack(room, false, room.x + room.w - 2)
       }
     }
     if (rng() < 0.4) {
@@ -478,17 +544,157 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
     drunkWalk(tiles, width, height, from.tx, from.ty, well.tx, well.ty, rng)
   }
 
+  const punchShelfBottlenecks = () => {
+    let opened = 0
+    while (opened < 4000) {
+      const seen = floodWalkable(tiles, width, height, spawnTx, spawnTy)
+      let punched = false
+      for (let ty = 1; ty < height - 1 && !punched; ty += 1) {
+        for (let tx = 1; tx < width - 1; tx += 1) {
+          if ((tiles[ty * width + tx] ?? TILE_WALL) !== TILE_SHELF) {
+            continue
+          }
+          let touchesReachable = false
+          let touchesUnreachable = false
+          for (const [dx, dy] of [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ] as const) {
+            const nx = tx + dx
+            const ny = ty + dy
+            const kind = tiles[ny * width + nx] ?? TILE_WALL
+            if (!isWalkableTile(kind)) {
+              continue
+            }
+            if (seen[ny * width + nx]) {
+              touchesReachable = true
+            } else {
+              touchesUnreachable = true
+            }
+          }
+          if (touchesReachable && touchesUnreachable) {
+            setTile(tiles, width, tx, ty, TILE_FLOOR)
+            shelfHeights[ty * width + tx] = 0
+            punched = true
+            break
+          }
+        }
+      }
+      if (!punched) {
+        return
+      }
+      opened += 1
+    }
+  }
+
+  punchShelfBottlenecks()
+
   let leftover = unreachableFloorTiles(tiles, width, height, spawnTx, spawnTy)
   let safety = 0
+  const stuck = new Set<string>()
   while (leftover.length > 0 && safety < 800) {
-    const target = leftover[0]
+    const target =
+      leftover.find((tile) => !stuck.has(`${tile.tx},${tile.ty}`)) ?? leftover[0]
     if (!target) {
       break
     }
+    const before = leftover.length
     const from = nearestReachable(target.tx, target.ty)
     drunkWalk(tiles, width, height, from.tx, from.ty, target.tx, target.ty, rng)
     leftover = unreachableFloorTiles(tiles, width, height, spawnTx, spawnTy)
+    if (leftover.length >= before) {
+      stuck.add(`${target.tx},${target.ty}`)
+    }
     safety += 1
+  }
+
+  punchShelfBottlenecks()
+
+  const isForestBush = (tx: number, ty: number) =>
+    (tiles[ty * width + tx + 1] ?? TILE_WALL) === TILE_FOREST ||
+    (tiles[ty * width + tx - 1] ?? TILE_WALL) === TILE_FOREST ||
+    (tiles[(ty + 1) * width + tx] ?? TILE_WALL) === TILE_FOREST ||
+    (tiles[(ty - 1) * width + tx] ?? TILE_WALL) === TILE_FOREST
+
+  const dungeonCoverage = () => {
+    let walk = 0
+    let carpets = 0
+    for (let ty = 1; ty < height - 1; ty += 1) {
+      for (let tx = 1; tx < width - 1; tx += 1) {
+        const kind = tiles[ty * width + tx] ?? TILE_WALL
+        if (kind === TILE_CARPET) {
+          carpets += 1
+          walk += 1
+          continue
+        }
+        if (kind === TILE_FLOOR || kind === TILE_GRASS) {
+          walk += 1
+          continue
+        }
+        if (kind === TILE_BUSH && !isForestBush(tx, ty)) {
+          walk += 1
+        }
+      }
+    }
+    return { walk, carpets, ratio: walk === 0 ? 0 : carpets / walk }
+  }
+
+  for (const room of rooms) {
+    for (let ty = room.y + 1; ty < room.y + room.h - 1; ty += 1) {
+      for (let tx = room.x + 1; tx < room.x + room.w - 1; tx += 1) {
+        if ((tiles[ty * width + tx] ?? TILE_WALL) === TILE_FLOOR) {
+          setTile(tiles, width, tx, ty, TILE_CARPET)
+        }
+      }
+    }
+  }
+
+  let shelfTiles = 0
+  for (const kind of tiles) {
+    if (kind === TILE_SHELF) {
+      shelfTiles += 1
+    }
+  }
+
+  let cover = dungeonCoverage()
+  let carpetPasses = 0
+  while ((cover.ratio < 0.45 || cover.carpets < shelfTiles * 4) && carpetPasses < 24) {
+    carpetPasses += 1
+    let painted = 0
+    for (let ty = 1; ty < height - 1; ty += 1) {
+      for (let tx = 1; tx < width - 1; tx += 1) {
+        if ((tiles[ty * width + tx] ?? TILE_WALL) !== TILE_FLOOR) {
+          continue
+        }
+        const nearCarpet =
+          (tiles[ty * width + tx + 1] ?? TILE_WALL) === TILE_CARPET ||
+          (tiles[ty * width + tx - 1] ?? TILE_WALL) === TILE_CARPET ||
+          (tiles[(ty + 1) * width + tx] ?? TILE_WALL) === TILE_CARPET ||
+          (tiles[(ty - 1) * width + tx] ?? TILE_WALL) === TILE_CARPET
+        if (!nearCarpet) {
+          continue
+        }
+        setTile(tiles, width, tx, ty, TILE_CARPET)
+        painted += 1
+      }
+    }
+    if (painted === 0) {
+      for (let ty = 1; ty < height - 1; ty += 1) {
+        for (let tx = 1; tx < width - 1; tx += 1) {
+          if ((tiles[ty * width + tx] ?? TILE_WALL) === TILE_FLOOR) {
+            setTile(tiles, width, tx, ty, TILE_CARPET)
+          }
+        }
+      }
+      break
+    }
+    cover = dungeonCoverage()
+  }
+
+  if ((tiles[spawnTy * width + spawnTx] ?? TILE_WALL) === TILE_CARPET) {
+    setTile(tiles, width, spawnTx, spawnTy, TILE_FLOOR)
   }
 
   const shelves: ShelfRecord[] = []

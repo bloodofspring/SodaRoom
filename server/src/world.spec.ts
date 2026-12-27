@@ -9,6 +9,7 @@ import {
   BOOK_SAVE_COOLDOWN_MS,
   TILE_FLOOR,
   TILE_WALL,
+  findPath,
   isNearShelf,
   nearestApproachTile,
   tileCenter,
@@ -71,6 +72,7 @@ describe('world', () => {
     join(socket, 'Ada', browserA)
     const welcome = lastOf(socket, 'welcome')
     expect(welcome?.playerId).toBeTruthy()
+    expect(welcome?.shelfBooks).toEqual(expect.any(Object))
     expect(welcome?.x).toBe(tileCenter(map.manifest.spawnTx))
     expect(lastOf(socket, 'snapshot')?.players).toHaveLength(1)
   })
@@ -87,18 +89,24 @@ describe('world', () => {
     }
 
     let stand: { tx: number; ty: number; dx: number; dy: number } | null = null
+    let standPath = Number.POSITIVE_INFINITY
     const spawnTx = map.manifest.spawnTx
     const spawnTy = map.manifest.spawnTy
-    for (let radius = 0; radius < 24 && !stand; radius += 1) {
-      for (let ty = spawnTy - radius; ty <= spawnTy + radius && !stand; ty += 1) {
+    for (let radius = 0; radius < 24; radius += 1) {
+      for (let ty = spawnTy - radius; ty <= spawnTy + radius; ty += 1) {
         for (let tx = spawnTx - radius; tx <= spawnTx + radius; tx += 1) {
           if ((map.grid.tiles[ty * map.grid.width + tx] ?? TILE_WALL) !== TILE_FLOOR) {
             continue
           }
-          if ((map.grid.tiles[ty * map.grid.width + tx + 1] ?? TILE_WALL) === TILE_WALL) {
-            stand = { tx, ty, dx: 1, dy: 0 }
-            break
+          if ((map.grid.tiles[ty * map.grid.width + tx + 1] ?? TILE_WALL) !== TILE_WALL) {
+            continue
           }
+          const path = findPath(map.grid, spawnTx, spawnTy, tx, ty)
+          if (path.length === 0 || path.length >= standPath) {
+            continue
+          }
+          stand = { tx, ty, dx: 1, dy: 0 }
+          standPath = path.length
         }
       }
     }
@@ -125,6 +133,27 @@ describe('world', () => {
     expect(worldToTile(after?.x ?? 0)).toBe(stand.tx)
     expect(worldToTile(after?.y ?? 0)).toBe(stand.ty)
     expect(before).toBeTruthy()
+  })
+
+  it('moves diagonally when both axes are held', async () => {
+    await boot()
+    const socket = new FakeSocket()
+    world.attach(socket as unknown as WebSocket)
+    join(socket, 'Ada', browserA)
+    const start = lastOf(socket, 'welcome')
+    expect(start).toBeTruthy()
+    if (!start) {
+      return
+    }
+
+    socket.emit('message', JSON.stringify({ type: 'move', dx: 1, dy: 1 }))
+    await wait(TICK_MS * 8)
+    socket.emit('message', JSON.stringify({ type: 'move', dx: 0, dy: 0 }))
+    const after = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
+    expect(after).toBeTruthy()
+    expect((after?.x ?? start.x) !== start.x || (after?.y ?? start.y) !== start.y).toBe(true)
+    expect(Math.abs((after?.x ?? start.x) - start.x)).toBeGreaterThan(0)
+    expect(Math.abs((after?.y ?? start.y) - start.y)).toBeGreaterThan(0)
   })
 
   it('broadcasts chat payloads to other players', async () => {
@@ -169,18 +198,28 @@ describe('world', () => {
 
     const spawnX = tileCenter(map.manifest.spawnTx)
     const spawnY = tileCenter(map.manifest.spawnTy)
-    const shelf = [...map.shelves].sort(
-      (left, right) =>
-        Math.hypot(left.tx - map.manifest.spawnTx, left.ty - map.manifest.spawnTy) -
-        Math.hypot(right.tx - map.manifest.spawnTx, right.ty - map.manifest.spawnTy),
-    )[0]
+    const ranked = [...map.shelves]
+      .map((shelf) => ({
+        shelf,
+        dist: Math.hypot(shelf.tx - map.manifest.spawnTx, shelf.ty - map.manifest.spawnTy),
+      }))
+      .sort((left, right) => left.dist - right.dist)
+      .slice(0, 24)
+      .map(({ shelf }) => {
+        const approach = nearestApproachTile(map.grid, shelf.tx, shelf.ty, spawnX, spawnY)
+        const path = approach
+          ? findPath(map.grid, map.manifest.spawnTx, map.manifest.spawnTy, approach.tx, approach.ty)
+          : []
+        return { shelf, approach, pathLen: path.length }
+      })
+      .filter((entry) => entry.approach && entry.pathLen > 0)
+      .sort((left, right) => left.pathLen - right.pathLen)
+    const nearest = ranked[0]
+    const shelf = nearest?.shelf
+    const approach = nearest?.approach
     expect(shelf).toBeTruthy()
-    if (!shelf) {
-      return
-    }
-    const approach = nearestApproachTile(map.grid, shelf.tx, shelf.ty, spawnX, spawnY)
     expect(approach).toBeTruthy()
-    if (!approach) {
+    if (!shelf || !approach) {
       return
     }
 
@@ -220,6 +259,8 @@ describe('world', () => {
     )
     const saved = lastOf(ada, 'book')
     expect(saved?.title).toBe('Note')
+    expect(lastOf(ada, 'shelfBooks')?.count).toBeGreaterThan(0)
+    expect(lastOf(bob, 'shelfBooks')?.shelfId).toBe(shelf.id)
     if (!saved) {
       return
     }

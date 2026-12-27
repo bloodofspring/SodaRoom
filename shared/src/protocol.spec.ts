@@ -16,7 +16,7 @@ describe('parseClientMessage', () => {
     })
   })
 
-  it('rejects empty names and diagonal moves', () => {
+  it('rejects empty names and accepts diagonal moves', () => {
     expect(
       parseClientMessage({
         type: 'join',
@@ -24,7 +24,11 @@ describe('parseClientMessage', () => {
         browserId: '550e8400-e29b-41d4-a716-446655440000',
       }),
     ).toBeNull()
-    expect(parseClientMessage({ type: 'move', dx: 1, dy: 1 })).toBeNull()
+    expect(parseClientMessage({ type: 'move', dx: 1, dy: 1 })).toEqual({
+      type: 'move',
+      dx: 1,
+      dy: 1,
+    })
   })
 
   it('ignores unknown types', () => {
