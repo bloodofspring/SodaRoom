@@ -22,6 +22,7 @@ import {
   type ServerMessage,
   type ShelfRecord,
 } from '@sodoroom/shared'
+import { trimChatStack } from '../chat-stack.ts'
 import type { MapLoader } from '../map-loader.ts'
 import type { Net } from '../net.ts'
 import { ENV_ATLAS_KEY, type EnvFrameName } from './env-atlas.ts'
@@ -34,14 +35,28 @@ import {
   type AtlasImage,
 } from './env-art.ts'
 
+type ChatBubble = {
+  node: Phaser.GameObjects.Text
+  until: number
+  born: number
+}
+
+type PendingChat = {
+  text: string
+  until: number
+}
+
 type AvatarView = {
   body: Phaser.GameObjects.Image
   label: Phaser.GameObjects.Text
-  bubble: Phaser.GameObjects.Text
-  bubbleUntil: number
+  bubbles: ChatBubble[]
   x: number
   y: number
 }
+
+const BUBBLE_APPEAR_MS = 480
+const BUBBLE_RISE = 10
+const BUBBLE_GAP = 4
 
 const CARPET_COLOR = '#7a3040'
 
@@ -64,7 +79,7 @@ export class WorldScene extends Phaser.Scene {
   private views = new Map<string, AvatarView>()
   private tiles = new Map<string, Phaser.GameObjects.Image>()
   private tall = new Map<string, Phaser.GameObjects.Image>()
-  private pendingBubbles = new Map<string, { text: string; until: number }>()
+  private pendingBubbles = new Map<string, PendingChat[]>()
   private arrows!: Phaser.GameObjects.Graphics
   private fog!: Phaser.GameObjects.Image
   private fogCanvas: HTMLCanvasElement | null = null
@@ -415,14 +430,17 @@ export class WorldScene extends Phaser.Scene {
     }
     if (message.type === 'playerLeave') {
       this.players.delete(message.playerId)
+      this.pendingBubbles.delete(message.playerId)
       this.destroyView(message.playerId)
       return
     }
     if (message.type === 'chat') {
-      this.pendingBubbles.set(message.playerId, {
+      const queued = this.pendingBubbles.get(message.playerId) ?? []
+      queued.push({
         text: message.text,
-        until: this.time.now + CHAT_BUBBLE_MS,
+        until: Date.now() + CHAT_BUBBLE_MS,
       })
+      this.pendingBubbles.set(message.playerId, trimChatStack(queued))
     }
   }
 
@@ -676,19 +694,7 @@ export class WorldScene extends Phaser.Scene {
             })
             .setOrigin(0.5, 1)
             .setDepth(6),
-          bubble: this.add
-            .text(player.x, player.y - 44, '', {
-              fontFamily: 'Trebuchet MS, Segoe UI, sans-serif',
-              fontSize: '16px',
-              color: '#1a1420',
-              backgroundColor: '#f4efe4',
-              padding: { x: 8, y: 5 },
-              resolution: 2,
-              wordWrap: { width: 220 },
-            })
-            .setOrigin(0.5, 1)
-            .setDepth(7),
-          bubbleUntil: 0,
+          bubbles: [],
           x: player.x,
           y: player.y,
         }
@@ -696,8 +702,13 @@ export class WorldScene extends Phaser.Scene {
       }
       const pending = this.pendingBubbles.get(player.id)
       if (pending) {
-        view.bubble.setText(pending.text)
-        view.bubbleUntil = pending.until
+        const bubbleNow = Date.now()
+        for (const item of pending) {
+          if (item.until > bubbleNow) {
+            view.bubbles.push(this.spawnBubble(view, item, bubbleNow))
+          }
+        }
+        view.bubbles = this.trimBubbles(view.bubbles)
         this.pendingBubbles.delete(player.id)
       }
       const snap = Math.hypot(player.x - view.x, player.y - view.y) > 72
@@ -714,14 +725,12 @@ export class WorldScene extends Phaser.Scene {
       view.body.setDepth(view.y)
       view.label.setPosition(view.x, view.y - 22)
       view.label.setDepth(view.y + 1)
-      view.bubble.setPosition(view.x, view.y - 44)
-      view.bubble.setDepth(view.y + 2)
       const onScreen = camera.worldView.contains(view.x, view.y)
-      const showBubble = view.bubbleUntil > now && onScreen && view.bubble.text.length > 0
-      view.bubble.setVisible(showBubble)
+      this.layoutBubbles(view, Date.now(), onScreen)
     }
     for (const id of [...this.views.keys()]) {
       if (!this.players.has(id)) {
+        this.pendingBubbles.delete(id)
         this.destroyView(id)
       }
     }
@@ -783,8 +792,64 @@ export class WorldScene extends Phaser.Scene {
     }
     view.body.destroy()
     view.label.destroy()
-    view.bubble.destroy()
+    for (const bubble of view.bubbles) {
+      bubble.node.destroy()
+    }
     this.views.delete(id)
+  }
+
+  private spawnBubble(view: AvatarView, item: PendingChat, now: number): ChatBubble {
+    const node = this.add
+      .text(view.x, view.y - 44, item.text, {
+        fontFamily: 'Pixelify Sans, monospace',
+        fontSize: '16px',
+        color: '#f4efe4',
+        backgroundColor: 'rgba(8, 8, 12, 0.42)',
+        padding: { x: 8, y: 5 },
+        resolution: 2,
+        align: 'center',
+        wordWrap: { width: 220 },
+      })
+      .setOrigin(0.5, 1)
+      .setDepth(7)
+      .setAlpha(0)
+    return { node, until: item.until, born: now }
+  }
+
+  private trimBubbles(bubbles: ChatBubble[]) {
+    const kept = trimChatStack(bubbles)
+    for (const bubble of bubbles) {
+      if (!kept.includes(bubble)) {
+        bubble.node.destroy()
+      }
+    }
+    return kept
+  }
+
+  private layoutBubbles(view: AvatarView, now: number, onScreen: boolean) {
+    const live: ChatBubble[] = []
+    for (const bubble of view.bubbles) {
+      if (bubble.until > now) {
+        live.push(bubble)
+      } else {
+        bubble.node.destroy()
+      }
+    }
+    view.bubbles = live
+    let cursor = view.y - 44
+    for (let index = live.length - 1; index >= 0; index -= 1) {
+      const bubble = live[index]
+      if (!bubble) {
+        continue
+      }
+      const appear = Math.min(1, (now - bubble.born) / BUBBLE_APPEAR_MS)
+      const eased = appear * appear * (3 - 2 * appear)
+      bubble.node.setPosition(view.x, cursor - (1 - eased) * BUBBLE_RISE)
+      bubble.node.setAlpha(eased)
+      bubble.node.setDepth(view.y + 2)
+      bubble.node.setVisible(onScreen)
+      cursor -= bubble.node.height + BUBBLE_GAP
+    }
   }
 
   private shelfAt(tx: number, ty: number) {

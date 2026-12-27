@@ -27,10 +27,10 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
   const toast = (text: string) => {
     root.querySelector('.toast')?.remove()
     const node = document.createElement('div')
-    node.className = 'toast'
+    node.className = 'toast pop-in'
     node.textContent = text
     root.append(node)
-    window.setTimeout(() => node.remove(), 2200)
+    window.setTimeout(() => node.remove(), 4200)
   }
 
   const renderGate = () => {
@@ -71,12 +71,19 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
   const chatForm = () => root.querySelector('.chat-bar')
   const panel = () => root.querySelector('.panel')
   const shelfPrompt = () => root.querySelector('.shelf-prompt')
+  const setChatVisible = (visible: boolean) => {
+    const chat = chatForm()
+    const hint = root.querySelector('.hint')
+    if (chat instanceof HTMLFormElement) {
+      chat.hidden = !visible
+    }
+    if (hint instanceof HTMLElement) {
+      hint.hidden = visible
+    }
+  }
 
   const closePanels = () => {
-    const chat = chatForm()
-    if (chat instanceof HTMLFormElement) {
-      chat.hidden = true
-    }
+    setChatVisible(false)
     const box = panel()
     if (box instanceof HTMLElement) {
       box.hidden = true
@@ -227,7 +234,7 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
       const chat = chatForm()
       if (chat instanceof HTMLFormElement && chat.hidden && !isTyping(event)) {
         event.preventDefault()
-        chat.hidden = false
+        setChatVisible(true)
         chat.querySelector('input')?.focus()
       }
     }
@@ -252,7 +259,7 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
         if (input) {
           input.value = ''
         }
-        chat.hidden = true
+        setChatVisible(false)
       })
     },
     onServer: (message: ServerMessage) => {
@@ -289,9 +296,20 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
       if (prompt instanceof HTMLElement) {
         const box = panel()
         const panelOpen = box instanceof HTMLElement && !box.hidden
-        prompt.hidden = !shelf || panelOpen
-        if (shelf) {
-          prompt.textContent = copy.shelfPrompt(state.shelfBooks[shelf.id] ?? 0)
+        const visible = Boolean(shelf) && !panelOpen
+        const wasHidden = prompt.hidden
+        prompt.hidden = !visible
+        if (!visible || !shelf) {
+          prompt.classList.remove('pop-in')
+          return
+        }
+        const text = copy.shelfPrompt(state.shelfBooks[shelf.id] ?? 0)
+        const changed = prompt.textContent !== text
+        prompt.textContent = text
+        if (wasHidden || changed) {
+          prompt.classList.remove('pop-in')
+          void prompt.offsetWidth
+          prompt.classList.add('pop-in')
         }
       }
     },

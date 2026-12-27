@@ -4,6 +4,12 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Jacquard 24';
+  src: url('/fonts/jacquard-24.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   font-family: 'Pixelify Sans', monospace;
@@ -64,12 +70,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(8, 8, 12, 0.88);
+  background:
+    linear-gradient(rgba(8, 8, 12, 0.28), rgba(8, 8, 12, 0.46)),
+    url('/assets/gate-pond.jpg') center / cover no-repeat;
+  image-rendering: pixelated;
+}
+
+.gate h1 {
+  margin: 0 0 8px;
+  font-family: 'Jacquard 24', serif;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.9;
+  color: #f7f1ea;
+  text-shadow: 2px 2px 0 #000, 0 0 10px #000c;
 }
 
 .gate form,
 .panel,
-.chat-bar,
 .toast,
 .shelf-prompt {
   border: 4px solid #000;
@@ -77,9 +95,14 @@ body {
 }
 
 .gate form {
-  background: #1c1a24;
+  background: rgba(16, 14, 22, 0.48);
   padding: 16px;
   min-width: 280px;
+}
+
+.gate input {
+  background: rgba(8, 8, 12, 0.42);
+  border-color: rgba(210, 200, 230, 0.35);
 }
 
 .panel {
@@ -319,18 +342,31 @@ body {
 
 .chat-bar {
   position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   gap: 8px;
-  background: #1c1a24;
-  padding: 8px;
+  align-items: center;
+  background: rgba(8, 8, 12, 0.38);
+  padding: 6px 8px;
+}
+
+.chat-bar input {
+  margin: 0;
+  background: rgba(8, 8, 12, 0.34);
+  border: 2px solid rgba(230, 224, 240, 0.28);
+}
+
+.chat-bar button {
+  flex: 0 0 auto;
+  background: rgba(70, 58, 96, 0.55);
 }
 
 .chat-bar[hidden],
 .panel[hidden],
-.shelf-prompt[hidden] {
+.shelf-prompt[hidden],
+.hint[hidden] {
   display: none !important;
 }
 
@@ -350,9 +386,13 @@ body {
   left: 50%;
   bottom: 48px;
   transform: translateX(-50%);
-  background: #2a2418;
+  background: rgba(42, 36, 24, 0.62);
   color: #f0d36b;
   padding: 6px 10px;
+  max-width: min(86vw, 420px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .toast {
@@ -360,9 +400,31 @@ body {
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background: #4a2030;
+  background: rgba(74, 32, 48, 0.62);
   padding: 8px 12px;
   z-index: 20;
+  max-width: min(86vw, 420px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    filter: saturate(0.25);
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    filter: saturate(1);
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast.pop-in,
+.shelf-prompt.pop-in {
+  animation: pop-in 480ms ease-out both;
 }
 
 input,

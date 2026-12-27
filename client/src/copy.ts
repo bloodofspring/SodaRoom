@@ -11,7 +11,7 @@ const bookCountLabel = (count: number) => {
 }
 
 export const copy = {
-  title: 'SodaRoom',
+  title: 'Soda Room',
   nameLabel: 'Имя',
   namePlaceholder: 'Как вас называть',
   enter: 'Войти',
