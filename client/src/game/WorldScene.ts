@@ -58,8 +58,73 @@ type AvatarView = {
 const BUBBLE_APPEAR_MS = 480
 const BUBBLE_RISE = 10
 const BUBBLE_GAP = 4
+const AVATAR_SIZE = TILE_SIZE / 2
+const AVATAR_PAD = 4
+const AVATAR_TEX = AVATAR_SIZE + AVATAR_PAD * 2
+const AVATAR_FRAMES = 32
+const AVATAR_FRAME_MS = 36
+const AVATAR_ALPHA = 0.82
+const AVATAR_BOB = 1
+const AVATAR_BOB_MS = 2200
+const AVATAR_LABEL_GAP = 12
 
 const CARPET_COLOR = '#7a3040'
+
+const squareDepth = (x: number, y: number, cx: number, cy: number, angle: number) => {
+  const dx = x - cx
+  const dy = y - cy
+  const c = Math.cos(-angle)
+  const s = Math.sin(-angle)
+  return Math.max(Math.abs(dx * c - dy * s), Math.abs(dx * s + dy * c))
+}
+
+const paintAvatarDeity = (
+  ctx: CanvasRenderingContext2D,
+  outline: string,
+  frame: number,
+) => {
+  const center = (AVATAR_TEX - 1) / 2
+  const turn = (frame / AVATAR_FRAMES) * Math.PI * 2
+  const shimmer = 0.78 + 0.22 * (0.5 + 0.5 * Math.sin(turn * 6))
+  const half = AVATAR_SIZE / 2 - 2.1
+  const stroke = 1.15
+  for (let y = 0; y < AVATAR_TEX; y += 1) {
+    for (let x = 0; x < AVATAR_TEX; x += 1) {
+      const px = x + 0.5
+      const py = y + 0.5
+      const first = squareDepth(px, py, center, center, turn)
+      const other = squareDepth(px, py, center, center, turn + Math.PI / 4)
+      const inFirst = first <= half
+      const inSecond = other <= half
+      if (!inFirst && !inSecond) {
+        continue
+      }
+      const edge =
+        (inFirst && first > half - stroke) || (inSecond && other > half - stroke)
+      ctx.globalAlpha = inFirst ? 1 : shimmer
+      ctx.fillStyle = edge ? outline : '#0b0b10'
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+  ctx.globalAlpha = 1
+  const sparks = [
+    [Math.cos(turn * 1.7), Math.sin(turn * 1.7), 0],
+    [Math.cos(turn * 1.7 + 2.2), Math.sin(turn * 1.7 + 2.2), 1],
+    [Math.cos(-turn * 1.3 + 0.8), Math.sin(-turn * 1.3 + 0.8), 2],
+  ] as const
+  for (const [sx, sy, slot] of sparks) {
+    if ((Math.floor((frame * 16) / AVATAR_FRAMES) + slot) % 3 === 0) {
+      continue
+    }
+    const px = Math.round(center + sx * (half + 3))
+    const py = Math.round(center + sy * (half + 3))
+    if (px < 0 || py < 0 || px >= AVATAR_TEX || py >= AVATAR_TEX) {
+      continue
+    }
+    ctx.fillStyle = outline
+    ctx.fillRect(px, py, 1, 1)
+  }
+}
 
 const atlasImage = (scene: Phaser.Scene): AtlasImage | null => {
   if (!scene.textures.exists(ENV_ATLAS_KEY)) {
@@ -461,28 +526,23 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private createAvatarTextures() {
-    for (const [key, fill] of [
-      ['avatar-local', '#d8c48a'],
-      ['avatar-remote', '#7aa2d6'],
+    for (const [key, outline] of [
+      ['avatar-local', '#f4efe4'],
+      ['avatar-remote', '#c5daf4'],
     ] as const) {
-      for (const frame of [0, 1]) {
+      for (let frame = 0; frame < AVATAR_FRAMES; frame += 1) {
         const textureKey = `${key}-${frame}`
         if (this.textures.exists(textureKey)) {
-          continue
+          this.textures.remove(textureKey)
         }
         const canvas = document.createElement('canvas')
-        canvas.width = TILE_SIZE
-        canvas.height = TILE_SIZE
+        canvas.width = AVATAR_TEX
+        canvas.height = AVATAR_TEX
         const ctx = canvas.getContext('2d')
         if (!ctx) {
           continue
         }
-        ctx.fillStyle = fill
-        const squash = frame === 0 ? 0 : 2
-        ctx.fillRect(6, 8 + squash, 20, 20 - squash)
-        ctx.fillStyle = '#1a1420'
-        ctx.fillRect(10, 14 + squash, 4, 4)
-        ctx.fillRect(18, 14 + squash, 4, 4)
+        paintAvatarDeity(ctx, outline, frame)
         this.textures.addCanvas(textureKey, canvas)
       }
     }
@@ -688,7 +748,7 @@ export class WorldScene extends Phaser.Scene {
   private syncAvatars(delta: number) {
     const now = this.time.now
     const camera = this.cameras.main
-    const frame = Math.floor(now / 280) % 2
+    const frame = Math.floor(now / AVATAR_FRAME_MS) % AVATAR_FRAMES
     const follow = 1 - Math.exp(-delta / 70)
     const localFollow = 1 - Math.exp(-delta / 42)
     for (const player of this.players.values()) {
@@ -698,9 +758,10 @@ export class WorldScene extends Phaser.Scene {
         view = {
           body: this.add
             .image(player.x, player.y, `${local ? 'avatar-local' : 'avatar-remote'}-${frame}`)
+            .setAlpha(AVATAR_ALPHA)
             .setDepth(5),
           label: this.add
-            .text(player.x, player.y - 22, player.name, {
+            .text(player.x, player.y - AVATAR_LABEL_GAP, player.name, {
               fontFamily: 'Trebuchet MS, Segoe UI, sans-serif',
               fontSize: '16px',
               color: '#fff8ea',
@@ -736,10 +797,12 @@ export class WorldScene extends Phaser.Scene {
         view.x += (player.x - view.x) * blend
         view.y += (player.y - view.y) * blend
       }
+      const bob = Math.sin((now / AVATAR_BOB_MS) * Math.PI * 2) * AVATAR_BOB
       view.body.setTexture(`${local ? 'avatar-local' : 'avatar-remote'}-${frame}`)
-      view.body.setPosition(view.x, view.y)
+      view.body.setAlpha(AVATAR_ALPHA)
+      view.body.setPosition(view.x, view.y + bob)
       view.body.setDepth(view.y)
-      view.label.setPosition(view.x, view.y - 22)
+      view.label.setPosition(view.x, view.y - AVATAR_LABEL_GAP + bob)
       view.label.setDepth(view.y + 1)
       const onScreen = camera.worldView.contains(view.x, view.y)
       this.layoutBubbles(view, Date.now(), onScreen)
