@@ -8,6 +8,6 @@ export default defineConfig({
       'client/src/**/*.spec.ts',
       'tools/generate-map/src/**/*.spec.ts',
     ],
-    testTimeout: 30_000,
+    testTimeout: 240_000,
   },
 })

@@ -25,7 +25,15 @@
     ".ai.local/team/tasks/sodoroom-world/prompt-log.md",
     "client/src/copy.ts",
     "shared/src/collision.spec.ts",
-    "server/src/world.ts"
+    "server/src/world.ts",
+    "client/src",
+    "client/index.html",
+    "tools/generate-map",
+    "shared/src",
+    "server/src",
+    "client/src/map-loader.ts",
+    "shared/src/spawn.ts",
+    "data/map/manifest.json"
   ],
   "chains": [
     {
@@ -180,6 +188,54 @@
     },
     {
       "for": "server/src/world.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/index.html",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools/generate-map",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "server/src",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/map-loader.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/spawn.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "data/map/manifest.json",
       "overlays": [
         ".ai.local"
       ]

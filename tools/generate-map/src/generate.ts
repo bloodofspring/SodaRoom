@@ -156,6 +156,8 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
   const centers: Array<{ tx: number; ty: number }> = []
   const styles: RegionStyle[] = ['structured', 'chaotic', 'cheesy', 'halls']
   const regionSize = 128
+  const regionsX = Math.floor(width / regionSize)
+  const regionsY = Math.floor(height / regionSize)
   const styleOrder = [...styles]
   for (let i = styleOrder.length - 1; i > 0; i -= 1) {
     const j = randInt(rng, 0, i)
@@ -175,9 +177,9 @@ export const generateWorld = (seed = DEFAULT_MAP_SEED): GeneratedWorld => {
     })
   }
 
-  for (let ry = 0; ry < 2; ry += 1) {
-    for (let rx = 0; rx < 2; rx += 1) {
-      const style = styleOrder[(ry * 2 + rx) % styleOrder.length] ?? 'chaotic'
+  for (let ry = 0; ry < regionsY; ry += 1) {
+    for (let rx = 0; rx < regionsX; rx += 1) {
+      const style = styleOrder[(ry * regionsX + rx) % styleOrder.length] ?? 'chaotic'
       const originX = rx * regionSize
       const originY = ry * regionSize
       if (style === 'structured') {

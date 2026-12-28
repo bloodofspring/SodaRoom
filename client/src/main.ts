@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import { sanitizeName, type ShelfRecord } from '@sodoroom/shared'
+import { sanitizeName, worldToTile, type ShelfRecord } from '@sodoroom/shared'
 import { BootScene } from './game/BootScene.ts'
 import { WorldScene } from './game/WorldScene.ts'
 import { getBrowserId } from './identity.ts'
@@ -71,13 +71,16 @@ const boot = async () => {
       return
     }
     await net.connect()
+    const welcomed = net.waitWelcome()
+    net.send({ type: 'join', name, browserId: getBrowserId() })
+    const welcome = await welcomed
+    await mapLoader.ensureAround(worldToTile(welcome.x), worldToTile(welcome.y))
     ui.enterWorld()
     game = startGame(
       (shelf) => ui.openShelf(shelf),
       (shelf) => ui.newBook(shelf),
       (shelf) => ui.setShelfPrompt(shelf),
     )
-    net.send({ type: 'join', name, browserId: getBrowserId() })
     window.setInterval(() => {
       const scene = game?.scene.getScene('world')
       if (scene instanceof WorldScene) {

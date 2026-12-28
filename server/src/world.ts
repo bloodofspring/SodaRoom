@@ -14,6 +14,7 @@ import {
   isNearShelf,
   isWalkableTile,
   nearestReachableStandTile,
+  pickSpawnTile,
   parseClientMessage,
   parseJsonMessage,
   shelfCapacity,
@@ -132,8 +133,12 @@ export class World {
 
   private join(socket: WebSocket, message: Extract<ClientMessage, { type: 'join' }>) {
     const id = randomUUID()
-    const x = tileCenter(this.map.manifest.spawnTx)
-    const y = tileCenter(this.map.manifest.spawnTy)
+    const spawn = pickSpawnTile(
+      this.map.grid,
+      [...this.players.values()].map((player) => ({ x: player.x, y: player.y })),
+    )
+    const x = tileCenter(spawn.tx)
+    const y = tileCenter(spawn.ty)
     const player: Player = {
       id,
       name: message.name,

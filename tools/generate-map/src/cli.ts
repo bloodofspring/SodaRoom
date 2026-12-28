@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DEFAULT_MAP_SEED } from '@sodoroom/shared'
@@ -12,6 +12,7 @@ const seed = seedArg ? Number(seedArg) : DEFAULT_MAP_SEED
 
 const world = generateWorld(Number.isFinite(seed) ? seed : DEFAULT_MAP_SEED)
 
+await rm(path.join(outDir, 'chunks'), { recursive: true, force: true })
 await mkdir(path.join(outDir, 'chunks'), { recursive: true })
 await writeFile(path.join(outDir, 'manifest.json'), `${JSON.stringify(world.manifest, null, 2)}\n`)
 await writeFile(path.join(outDir, 'shelves.json'), `${JSON.stringify(world.shelves, null, 2)}\n`)

@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
+  DEFAULT_MAP_SEED,
   TILE_BUSH,
   TILE_CARPET,
   TILE_FLOOR,
@@ -24,8 +25,9 @@ const mapDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..
 
 describe('generateWorld', () => {
   it('builds a connected walkable world with shelves for a fixed seed', () => {
-    const world = generateWorld(20261227)
-    expect(world.manifest.width).toBe(256)
+    const world = generateWorld(DEFAULT_MAP_SEED)
+    expect(world.manifest.width).toBe(512)
+    expect(world.manifest.height).toBe(512)
     expect(world.shelves.length).toBeGreaterThan(0)
     expect(world.collision.includes(TILE_FOREST)).toBe(true)
     expect(world.collision.includes(TILE_TREE)).toBe(true)
@@ -33,16 +35,16 @@ describe('generateWorld', () => {
     expect(world.collision.includes(TILE_CARPET)).toBe(true)
     expect(world.collision.includes(TILE_GRASS)).toBe(true)
     expect(world.manifest.tileSize).toBe(32)
-    for (let ty = 1; ty < 255; ty += 1) {
-      for (let tx = 1; tx < 255; tx += 1) {
-        if (world.collision[ty * 256 + tx] !== TILE_TREE) {
+    for (let ty = 1; ty < world.manifest.height - 1; ty += 1) {
+      for (let tx = 1; tx < world.manifest.width - 1; tx += 1) {
+        if (world.collision[ty * world.manifest.width + tx] !== TILE_TREE) {
           continue
         }
         const nearWild = [
-          world.collision[ty * 256 + tx + 1],
-          world.collision[ty * 256 + tx - 1],
-          world.collision[(ty + 1) * 256 + tx],
-          world.collision[(ty - 1) * 256 + tx],
+          world.collision[ty * world.manifest.width + tx + 1],
+          world.collision[ty * world.manifest.width + tx - 1],
+          world.collision[(ty + 1) * world.manifest.width + tx],
+          world.collision[(ty - 1) * world.manifest.width + tx],
         ].some((kind) => kind === TILE_FOREST || kind === TILE_TREE || kind === TILE_BUSH)
         expect(nearWild).toBe(true)
       }
@@ -63,9 +65,9 @@ describe('generateWorld', () => {
     expect(world.collision.includes(TILE_SHELF)).toBe(true)
     let dungeonWalk = 0
     let carpets = 0
-    for (let ty = 1; ty < 255; ty += 1) {
-      for (let tx = 1; tx < 255; tx += 1) {
-        const kind = world.collision[ty * 256 + tx] ?? TILE_WALL
+    for (let ty = 1; ty < world.manifest.height - 1; ty += 1) {
+      for (let tx = 1; tx < world.manifest.width - 1; tx += 1) {
+        const kind = world.collision[ty * world.manifest.width + tx] ?? TILE_WALL
         if (kind === TILE_CARPET) {
           carpets += 1
           dungeonWalk += 1
@@ -79,10 +81,10 @@ describe('generateWorld', () => {
           continue
         }
         const forestBush = [
-          world.collision[ty * 256 + tx + 1],
-          world.collision[ty * 256 + tx - 1],
-          world.collision[(ty + 1) * 256 + tx],
-          world.collision[(ty - 1) * 256 + tx],
+          world.collision[ty * world.manifest.width + tx + 1],
+          world.collision[ty * world.manifest.width + tx - 1],
+          world.collision[(ty + 1) * world.manifest.width + tx],
+          world.collision[(ty - 1) * world.manifest.width + tx],
         ].some((near) => near === TILE_FOREST)
         if (!forestBush) {
           dungeonWalk += 1
@@ -91,11 +93,11 @@ describe('generateWorld', () => {
     }
     expect(carpets / dungeonWalk).toBeGreaterThan(0.4)
     expect(carpets).toBeGreaterThan(world.shelves.length * 3)
-    const seen = new Uint8Array(256 * 256)
+    const seen = new Uint8Array(world.manifest.width * world.manifest.height)
     const shapes: Array<{ aspect: number; fill: number }> = []
-    for (let ty = 1; ty < 255; ty += 1) {
-      for (let tx = 1; tx < 255; tx += 1) {
-        const start = ty * 256 + tx
+    for (let ty = 1; ty < world.manifest.height - 1; ty += 1) {
+      for (let tx = 1; tx < world.manifest.width - 1; tx += 1) {
+        const start = ty * world.manifest.width + tx
         const startKind = world.collision[start]
         if (
           seen[start] ||
@@ -128,10 +130,10 @@ describe('generateWorld', () => {
           ] as const) {
             const nx = cell.tx + dx
             const ny = cell.ty + dy
-            if (nx < 1 || ny < 1 || nx > 254 || ny > 254) {
+            if (nx < 1 || ny < 1 || nx > world.manifest.width - 2 || ny > world.manifest.height - 2) {
               continue
             }
-            const index = ny * 256 + nx
+            const index = ny * world.manifest.width + nx
             const kind = world.collision[index]
             if (
               seen[index] ||
@@ -156,13 +158,13 @@ describe('generateWorld', () => {
     }
     expect(shapes.some((shape) => shape.aspect >= 1.35 || shape.fill <= 0.68)).toBe(true)
     let longestStraight = 0
-    for (let ty = 2; ty < 254; ty += 1) {
+    for (let ty = 2; ty < world.manifest.height - 2; ty += 1) {
       let run = 0
-      for (let tx = 2; tx < 254; tx += 1) {
-        const kind = world.collision[ty * 256 + tx] ?? TILE_WALL
+      for (let tx = 2; tx < world.manifest.width - 2; tx += 1) {
+        const kind = world.collision[ty * world.manifest.width + tx] ?? TILE_WALL
         const wild =
           kind === TILE_FOREST || kind === TILE_TREE || kind === TILE_BUSH || kind === TILE_GRASS
-        const north = world.collision[(ty - 1) * 256 + tx] ?? TILE_WALL
+        const north = world.collision[(ty - 1) * world.manifest.width + tx] ?? TILE_WALL
         const northWild =
           north === TILE_FOREST || north === TILE_TREE || north === TILE_BUSH || north === TILE_GRASS
         if (wild && !northWild) {
@@ -174,22 +176,22 @@ describe('generateWorld', () => {
       }
     }
     expect(longestStraight).toBeLessThan(12)
-    expect(world.collision[world.manifest.spawnTy * 256 + world.manifest.spawnTx]).toBe(
+    expect(world.collision[world.manifest.spawnTy * world.manifest.width + world.manifest.spawnTx]).toBe(
       TILE_FLOOR,
     )
     expect(
       edgeDistanceTiles(
         tileCenter(world.manifest.spawnTx),
         tileCenter(world.manifest.spawnTy),
-        256,
-        256,
+        world.manifest.width,
+        world.manifest.height,
       ),
     ).toBeGreaterThanOrEqual(EDGE_SAFE_TILES)
     expect(
       unreachableFloorTiles(
         world.collision,
-        256,
-        256,
+        world.manifest.width,
+        world.manifest.height,
         world.manifest.spawnTx,
         world.manifest.spawnTy,
       ),
@@ -204,7 +206,7 @@ describe('generateWorld', () => {
   })
 
   it('matches the committed manifest and shelf count', () => {
-    const world = generateWorld(20261227)
+    const world = generateWorld(DEFAULT_MAP_SEED)
     const manifest = JSON.parse(
       readFileSync(path.join(mapDir, 'manifest.json'), 'utf8'),
     ) as MapManifest

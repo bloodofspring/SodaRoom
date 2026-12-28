@@ -40,6 +40,17 @@ export class Net {
     return () => this.handlers.delete(handler)
   }
 
+  waitWelcome() {
+    return new Promise<Extract<ServerMessage, { type: 'welcome' }>>((resolve) => {
+      const off = this.on((message) => {
+        if (message.type === 'welcome') {
+          off()
+          resolve(message)
+        }
+      })
+    })
+  }
+
   send(message: ClientMessage) {
     this.socket?.send(JSON.stringify(message))
   }

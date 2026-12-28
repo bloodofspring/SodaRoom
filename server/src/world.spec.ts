@@ -9,8 +9,11 @@ import {
   BOOK_SAVE_COOLDOWN_MS,
   EDGE_SAFE_TILES,
   EDGE_WARP_TILES,
+  PLAYER_SPEED,
   TILE_FLOOR,
+  TILE_SIZE,
   TILE_WALL,
+  canOccupy,
   edgeDistanceTiles,
   findPath,
   isNearShelf,
@@ -78,8 +81,33 @@ describe('world', () => {
     const welcome = lastOf(socket, 'welcome')
     expect(welcome?.playerId).toBeTruthy()
     expect(welcome?.shelfBooks).toEqual(expect.any(Object))
-    expect(welcome?.x).toBe(tileCenter(map.manifest.spawnTx))
+    expect(welcome).toBeTruthy()
+    if (!welcome) {
+      return
+    }
+    const spawnTx = worldToTile(welcome.x)
+    const spawnTy = worldToTile(welcome.y)
+    expect(isWalkableTile(tileAt(map.grid, spawnTx, spawnTy))).toBe(true)
+    expect(canOccupy(map.grid, welcome.x, welcome.y)).toBe(true)
+    expect(
+      edgeDistanceTiles(welcome.x, welcome.y, map.grid.width, map.grid.height),
+    ).toBeGreaterThanOrEqual(EDGE_SAFE_TILES)
     expect(lastOf(socket, 'snapshot')?.players).toHaveLength(1)
+  })
+
+  it('spawns two players on different tiles', async () => {
+    await boot()
+    const ada = new FakeSocket()
+    const bob = new FakeSocket()
+    world.attach(ada as unknown as WebSocket)
+    world.attach(bob as unknown as WebSocket)
+    join(ada, 'Ada', browserA)
+    join(bob, 'Bob', browserB)
+    const adaWelcome = lastOf(ada, 'welcome')
+    const bobWelcome = lastOf(bob, 'welcome')
+    expect(adaWelcome).toBeTruthy()
+    expect(bobWelcome).toBeTruthy()
+    expect([adaWelcome?.x, adaWelcome?.y]).not.toEqual([bobWelcome?.x, bobWelcome?.y])
   })
 
   it('rejects walking into a wall', async () => {
@@ -95,8 +123,8 @@ describe('world', () => {
 
     let stand: { tx: number; ty: number; dx: number; dy: number } | null = null
     let standPath = Number.POSITIVE_INFINITY
-    const spawnTx = map.manifest.spawnTx
-    const spawnTy = map.manifest.spawnTy
+    const spawnTx = worldToTile(start.x)
+    const spawnTy = worldToTile(start.y)
     for (let radius = 0; radius < 24; radius += 1) {
       for (let ty = spawnTy - radius; ty <= spawnTy + radius; ty += 1) {
         for (let tx = spawnTx - radius; tx <= spawnTx + radius; tx += 1) {
@@ -169,8 +197,8 @@ describe('world', () => {
         }
         const path = findPath(
           map.grid,
-          map.manifest.spawnTx,
-          map.manifest.spawnTy,
+          worldToTile(start.x),
+          worldToTile(start.y),
           tx,
           ty,
         )
@@ -187,7 +215,7 @@ describe('world', () => {
     }
 
     socket.emit('message', JSON.stringify({ type: 'moveTo', tx: edge.tx, ty: edge.ty }))
-    const deadline = Date.now() + 25_000
+    const deadline = Date.now() + 80_000
     let warped = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
     while (Date.now() < deadline) {
       warped = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
@@ -217,14 +245,71 @@ describe('world', () => {
       return
     }
 
-    socket.emit('message', JSON.stringify({ type: 'move', dx: 1, dy: 1 }))
+    const diagonals: Array<{ dx: number; dy: number }> = [
+      { dx: 1, dy: 1 },
+      { dx: 1, dy: -1 },
+      { dx: -1, dy: 1 },
+      { dx: -1, dy: -1 },
+    ]
+    let stand: { tx: number; ty: number; dx: number; dy: number } | null = null
+    let standPath = Number.POSITIVE_INFINITY
+    const spawnTx = worldToTile(start.x)
+    const spawnTy = worldToTile(start.y)
+    for (let radius = 0; radius < 32; radius += 1) {
+      for (let ty = spawnTy - radius; ty <= spawnTy + radius; ty += 1) {
+        for (let tx = spawnTx - radius; tx <= spawnTx + radius; tx += 1) {
+          if (!isWalkableTile(tileAt(map.grid, tx, ty))) {
+            continue
+          }
+          const open = diagonals.find(({ dx, dy }) => {
+            const x = tileCenter(tx)
+            const y = tileCenter(ty)
+            return (
+              canOccupy(map.grid, x + dx * 12, y) &&
+              canOccupy(map.grid, x, y + dy * 12) &&
+              canOccupy(map.grid, x + dx * 12, y + dy * 12)
+            )
+          })
+          if (!open) {
+            continue
+          }
+          const path = findPath(map.grid, spawnTx, spawnTy, tx, ty)
+          if ((path.length === 0 && (tx !== spawnTx || ty !== spawnTy)) || path.length >= standPath) {
+            continue
+          }
+          stand = { tx, ty, dx: open.dx, dy: open.dy }
+          standPath = path.length
+        }
+      }
+    }
+    expect(stand).toBeTruthy()
+    if (!stand) {
+      return
+    }
+
+    socket.emit('message', JSON.stringify({ type: 'moveTo', tx: stand.tx, ty: stand.ty }))
+    const arriveBy = Date.now() + 40_000
+    while (Date.now() < arriveBy) {
+      const self = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
+      if (self && worldToTile(self.x) === stand.tx && worldToTile(self.y) === stand.ty) {
+        break
+      }
+      await wait(TICK_MS)
+    }
+
+    const before = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
+    expect(before).toBeTruthy()
+    if (!before) {
+      return
+    }
+    socket.emit('message', JSON.stringify({ type: 'move', dx: stand.dx, dy: stand.dy }))
     await wait(TICK_MS * 8)
     socket.emit('message', JSON.stringify({ type: 'move', dx: 0, dy: 0 }))
     const after = lastOf(socket, 'snapshot')?.players.find((player) => player.id === start.playerId)
     expect(after).toBeTruthy()
-    expect((after?.x ?? start.x) !== start.x || (after?.y ?? start.y) !== start.y).toBe(true)
-    expect(Math.abs((after?.x ?? start.x) - start.x)).toBeGreaterThan(0)
-    expect(Math.abs((after?.y ?? start.y) - start.y)).toBeGreaterThan(0)
+    expect((after?.x ?? before.x) !== before.x || (after?.y ?? before.y) !== before.y).toBe(true)
+    expect(Math.abs((after?.x ?? before.x) - before.x)).toBeGreaterThan(0)
+    expect(Math.abs((after?.y ?? before.y) - before.y)).toBeGreaterThan(0)
   })
 
   it('broadcasts chat payloads to other players', async () => {
@@ -267,19 +352,26 @@ describe('world', () => {
     join(ada, 'Ada', browserA)
     join(bob, 'Bob', browserB)
 
-    const spawnX = tileCenter(map.manifest.spawnTx)
-    const spawnY = tileCenter(map.manifest.spawnTy)
+    const adaStart = lastOf(ada, 'welcome')
+    expect(adaStart).toBeTruthy()
+    if (!adaStart) {
+      return
+    }
+    const spawnX = adaStart.x
+    const spawnY = adaStart.y
+    const spawnTx = worldToTile(spawnX)
+    const spawnTy = worldToTile(spawnY)
     const ranked = [...map.shelves]
       .map((shelf) => ({
         shelf,
-        dist: Math.hypot(shelf.tx - map.manifest.spawnTx, shelf.ty - map.manifest.spawnTy),
+        dist: Math.hypot(shelf.tx - spawnTx, shelf.ty - spawnTy),
       }))
       .sort((left, right) => left.dist - right.dist)
       .slice(0, 24)
       .map(({ shelf }) => {
         const approach = nearestApproachTile(map.grid, shelf.tx, shelf.ty, spawnX, spawnY)
         const path = approach
-          ? findPath(map.grid, map.manifest.spawnTx, map.manifest.spawnTy, approach.tx, approach.ty)
+          ? findPath(map.grid, spawnTx, spawnTy, approach.tx, approach.ty)
           : []
         return { shelf, approach, pathLen: path.length }
       })
@@ -297,12 +389,30 @@ describe('world', () => {
     ada.emit('message', JSON.stringify({ type: 'moveTo', tx: approach.tx, ty: approach.ty }))
     bob.emit('message', JSON.stringify({ type: 'moveTo', tx: approach.tx, ty: approach.ty }))
 
-    const deadline = Date.now() + 12_000
+    const bobStart = lastOf(bob, 'welcome')
+    const bobPath = bobStart
+      ? findPath(
+          map.grid,
+          worldToTile(bobStart.x),
+          worldToTile(bobStart.y),
+          approach.tx,
+          approach.ty,
+        )
+      : []
+    const travelTiles = Math.max(nearest.pathLen, bobPath.length)
+    const travelMs = Math.ceil((travelTiles * TILE_SIZE) / PLAYER_SPEED) * 1000
+    const deadline = Date.now() + Math.max(100_000, travelMs * 2 + 20_000)
+    let adaPos = lastOf(ada, 'snapshot')?.players.find(
+      (player) => player.id === lastOf(ada, 'welcome')?.playerId,
+    )
+    let bobPos = lastOf(bob, 'snapshot')?.players.find(
+      (player) => player.id === lastOf(bob, 'welcome')?.playerId,
+    )
     while (Date.now() < deadline) {
-      const adaPos = lastOf(ada, 'snapshot')?.players.find(
+      adaPos = lastOf(ada, 'snapshot')?.players.find(
         (player) => player.id === lastOf(ada, 'welcome')?.playerId,
       )
-      const bobPos = lastOf(bob, 'snapshot')?.players.find(
+      bobPos = lastOf(bob, 'snapshot')?.players.find(
         (player) => player.id === lastOf(bob, 'welcome')?.playerId,
       )
       if (
@@ -315,6 +425,8 @@ describe('world', () => {
       }
       await wait(TICK_MS)
     }
+    expect(adaPos && isNearShelf(adaPos.x, adaPos.y, shelf)).toBe(true)
+    expect(bobPos && isNearShelf(bobPos.x, bobPos.y, shelf)).toBe(true)
 
     ada.emit('message', JSON.stringify({ type: 'shelfOpen', shelfId: shelf.id }))
     expect(lastOf(ada, 'shelf')?.shelfId).toBe(shelf.id)

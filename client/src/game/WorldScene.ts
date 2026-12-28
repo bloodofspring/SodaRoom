@@ -499,6 +499,7 @@ export class WorldScene extends Phaser.Scene {
   private onNet(message: ServerMessage) {
     if (message.type === 'welcome') {
       this.localId = message.playerId
+      void this.mapLoader.ensureAround(worldToTile(message.x), worldToTile(message.y))
       return
     }
     if (message.type === 'snapshot') {
@@ -880,8 +881,8 @@ export class WorldScene extends Phaser.Scene {
   private spawnBubble(view: AvatarView, item: PendingChat, now: number): ChatBubble {
     const node = this.add
       .text(view.x, view.y - 44, item.text, {
-        fontFamily: 'Pixelify Sans, monospace',
-        fontSize: '16px',
+        fontFamily: '"Press Start 2P", monospace',
+        fontSize: '8px',
         color: '#f4efe4',
         backgroundColor: 'rgba(8, 8, 12, 0.42)',
         padding: { x: 8, y: 5 },

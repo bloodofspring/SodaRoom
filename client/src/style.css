@@ -1,6 +1,6 @@
 @font-face {
-  font-family: 'Pixelify Sans';
-  src: url('/fonts/pixelify-sans.ttf') format('truetype');
+  font-family: 'Press Start 2P';
+  src: url('/fonts/press-start-2p.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -12,9 +12,11 @@
 
 :root {
   color-scheme: dark;
-  font-family: 'Pixelify Sans', monospace;
+  font-family: 'Press Start 2P', monospace;
   font-size: 16px;
+  line-height: 1.5;
   image-rendering: pixelated;
+  -webkit-font-smoothing: none;
 }
 
 * {
@@ -301,7 +303,7 @@ body {
   transform: rotate(180deg);
   max-height: 150px;
   overflow: hidden;
-  font-size: 11px;
+  font-size: 8px;
   letter-spacing: 0.18em;
   color: #cbb89222;
   text-shadow: 1px 0 #0003, 0 1px #fff1, -1px 1px #0002;
@@ -317,7 +319,7 @@ body {
   padding: 4px 6px;
   background: transparent;
   color: #f4efe4;
-  font-size: 14px;
+  font-size: 8px;
   letter-spacing: 0;
   white-space: nowrap;
   text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000;
@@ -337,7 +339,7 @@ body {
 
 .lock-note {
   color: #cbb;
-  font-size: 13px;
+  font-size: 8px;
 }
 
 .chat-bar {
@@ -374,11 +376,13 @@ body {
 .shelf-prompt {
   position: absolute;
   left: 12px;
-  font-size: 14px;
+  font-size: 8px;
+  line-height: 1.6;
   color: #cbb;
 }
 
 .hint {
+  right: 12px;
   bottom: 12px;
 }
 
@@ -392,7 +396,8 @@ body {
   max-width: min(86vw, 420px);
   white-space: normal;
   text-align: center;
-  line-height: 1.25;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .toast {
@@ -406,7 +411,7 @@ body {
   max-width: min(86vw, 420px);
   white-space: normal;
   text-align: center;
-  line-height: 1.25;
+  line-height: 1.5;
 }
 
 @keyframes pop-in {

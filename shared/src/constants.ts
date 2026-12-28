@@ -1,6 +1,6 @@
 export const TILE_SIZE = 32
 export const CHUNK_SIZE = 32
-export const WORLD_TILES = 256
+export const WORLD_TILES = 512
 export const TICK_HZ = 15
 export const TICK_MS = 1000 / TICK_HZ
 export const PLAYER_SPEED = 144
@@ -26,4 +26,4 @@ export const TILE_CARPET = 6
 export const TILE_GRASS = 7
 export const CAMERA_ZOOM = 1.5
 export const SHELF_BOOKS_PER_ROW = 6
-export const DEFAULT_MAP_SEED = 20261227
+export const DEFAULT_MAP_SEED = 20261228
