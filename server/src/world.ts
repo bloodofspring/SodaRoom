@@ -13,6 +13,7 @@ import {
   findPath,
   isNearShelf,
   isWalkableTile,
+  nearestReachableStandTile,
   parseClientMessage,
   parseJsonMessage,
   shelfCapacity,
@@ -208,13 +209,16 @@ export class World {
   }
 
   private setPath(player: Player, tx: number, ty: number) {
-    const path = findPath(
-      this.map.grid,
-      worldToTile(player.x),
-      worldToTile(player.y),
-      tx,
-      ty,
-    )
+    const startTx = worldToTile(player.x)
+    const startTy = worldToTile(player.y)
+    const stand = nearestReachableStandTile(this.map.grid, startTx, startTy, tx, ty)
+    if (!stand) {
+      player.path = []
+      player.dx = 0
+      player.dy = 0
+      return
+    }
+    const path = findPath(this.map.grid, startTx, startTy, stand.tx, stand.ty)
     player.path = path.slice(1)
     player.dx = 0
     player.dy = 0

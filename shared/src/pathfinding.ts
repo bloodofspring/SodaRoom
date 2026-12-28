@@ -14,6 +14,79 @@ const heuristic = (ax: number, ay: number, bx: number, by: number) => {
 const walkable = (grid: CollisionGrid, tx: number, ty: number) =>
   inBounds(tx, ty, grid.width, grid.height) && isWalkableTile(tileAt(grid, tx, ty))
 
+const STEP_DIRS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [1, 1],
+  [1, -1],
+  [-1, 1],
+  [-1, -1],
+] as const
+
+const canStep = (grid: CollisionGrid, tx: number, ty: number, dx: number, dy: number) => {
+  const nx = tx + dx
+  const ny = ty + dy
+  if (!walkable(grid, nx, ny)) {
+    return false
+  }
+  if (dx !== 0 && dy !== 0 && (!walkable(grid, tx + dx, ty) || !walkable(grid, tx, ty + dy))) {
+    return false
+  }
+  return true
+}
+
+export const nearestReachableStandTile = (
+  grid: CollisionGrid,
+  startTx: number,
+  startTy: number,
+  goalTx: number,
+  goalTy: number,
+): { tx: number; ty: number } | null => {
+  if (!walkable(grid, startTx, startTy)) {
+    return null
+  }
+
+  const seen = new Set<string>([keyOf(startTx, startTy)])
+  const queue: Array<{ tx: number; ty: number }> = [{ tx: startTx, ty: startTy }]
+  let best = { tx: startTx, ty: startTy }
+  let bestDist = (startTx - goalTx) ** 2 + (startTy - goalTy) ** 2
+
+  while (queue.length > 0) {
+    const current = queue.shift()
+    if (!current) {
+      break
+    }
+    if (current.tx === goalTx && current.ty === goalTy) {
+      return current
+    }
+    const dist = (current.tx - goalTx) ** 2 + (current.ty - goalTy) ** 2
+    if (
+      dist < bestDist ||
+      (dist === bestDist && (current.ty < best.ty || (current.ty === best.ty && current.tx < best.tx)))
+    ) {
+      best = current
+      bestDist = dist
+    }
+    for (const [dx, dy] of STEP_DIRS) {
+      if (!canStep(grid, current.tx, current.ty, dx, dy)) {
+        continue
+      }
+      const nx = current.tx + dx
+      const ny = current.ty + dy
+      const key = keyOf(nx, ny)
+      if (seen.has(key)) {
+        continue
+      }
+      seen.add(key)
+      queue.push({ tx: nx, ty: ny })
+    }
+  }
+
+  return best
+}
+
 export const findPath = (
   grid: CollisionGrid,
   startTx: number,

@@ -23,7 +23,9 @@
     "shared/src/pathfinding.ts",
     "client/src/book-look.ts",
     ".ai.local/team/tasks/sodoroom-world/prompt-log.md",
-    "client/src/copy.ts"
+    "client/src/copy.ts",
+    "shared/src/collision.spec.ts",
+    "server/src/world.ts"
   ],
   "chains": [
     {
@@ -166,6 +168,18 @@
     },
     {
       "for": "client/src/copy.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/collision.spec.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "server/src/world.ts",
       "overlays": [
         ".ai.local"
       ]

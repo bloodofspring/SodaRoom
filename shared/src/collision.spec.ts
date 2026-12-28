@@ -11,7 +11,7 @@ import {
 } from './constants.ts'
 import { isWalkableTile } from './map.ts'
 import { canOccupy, nearestApproachTile, tileCenter, tryMove } from './collision.ts'
-import { findPath } from './pathfinding.ts'
+import { findPath, nearestReachableStandTile } from './pathfinding.ts'
 import { isNearShelf } from './books.ts'
 import { chunkIndex } from './map.ts'
 import { unreachableFloorTiles } from './connectivity.ts'
@@ -88,6 +88,17 @@ describe('pathfinding', () => {
 
   it('picks a walkable neighbour beside a blocked tile', () => {
     expect(nearestApproachTile(grid, 2, 2, tileCenter(1), tileCenter(1))).toEqual({ tx: 1, ty: 1 })
+  })
+
+  it('keeps a reachable walkable destination', () => {
+    expect(nearestReachableStandTile(grid, 1, 1, 2, 1)).toEqual({ tx: 2, ty: 1 })
+  })
+
+  it('snaps a wall or out-of-bounds click to the nearest reachable stand tile', () => {
+    expect(nearestReachableStandTile(grid, 1, 1, 0, 0)).toEqual({ tx: 1, ty: 1 })
+    expect(nearestReachableStandTile(grid, 1, 1, 2, 2)).toEqual({ tx: 2, ty: 1 })
+    expect(nearestReachableStandTile(grid, 1, 1, -3, 1)).toEqual({ tx: 1, ty: 1 })
+    expect(nearestReachableStandTile(grid, 1, 1, 8, 1)).toEqual({ tx: 2, ty: 1 })
   })
 })
 

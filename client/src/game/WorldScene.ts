@@ -15,6 +15,7 @@ import {
   distanceTiles,
   isNearShelf,
   nearestApproachTile,
+  nearestReachableStandTile,
   tileAt,
   tileOffset,
   worldToTile,
@@ -174,8 +175,23 @@ export class WorldScene extends Phaser.Scene {
         return
       }
       this.pendingShelf = null
-      this.markDest(tx, ty)
-      this.net.send({ type: 'moveTo', tx, ty })
+      const grid = this.mapLoader.grid
+      const local = this.players.get(this.localId)
+      if (!grid || !local) {
+        return
+      }
+      const stand = nearestReachableStandTile(
+        grid,
+        worldToTile(local.x),
+        worldToTile(local.y),
+        tx,
+        ty,
+      )
+      if (!stand) {
+        return
+      }
+      this.markDest(stand.tx, stand.ty)
+      this.net.send({ type: 'moveTo', tx: stand.tx, ty: stand.ty })
     })
 
     this.net.on((message) => this.onNet(message))
