@@ -9,6 +9,7 @@ import { bookColor, bookFootprint, bookPattern, bookWidth, layoutRowTilts } from
 import { copy } from './copy.ts'
 import { renderMarkdown } from './markdown.ts'
 import type { Net } from './net.ts'
+import { SHELF_PROMPT_ACTIONS, runShelfAction } from './shelf-actions.ts'
 
 type UiState = {
   shelfId: string | null
@@ -23,11 +24,14 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
   }
 
   const state: UiState = { shelfId: null, books: [], shelfBooks: {} }
+  let nearbyShelf: ShelfRecord | null = null
 
   const toast = (text: string) => {
     root.querySelector('.toast')?.remove()
     const node = document.createElement('div')
     node.className = 'toast pop-in'
+    node.setAttribute('role', 'status')
+    node.setAttribute('aria-live', 'polite')
     node.textContent = text
     root.append(node)
     window.setTimeout(() => node.remove(), 4200)
@@ -57,20 +61,52 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
   }
 
   const renderPlay = () => {
+    nearbyShelf = null
+    const countSample = copy.shelfCount(0)
+    const promptSample = copy.shelfPrompt(0)
+    const keysText = promptSample.slice(0, promptSample.length - countSample.length)
+    const actions = SHELF_PROMPT_ACTIONS.map(
+      (item) =>
+        `<button type="button" class="shelf-touch-button" data-shelf-action="${item.action}" aria-label="${item.ariaLabel}">${item.label}</button>`,
+    ).join('')
     root.innerHTML = `
       <div class="hint">${copy.hint}</div>
-      <div class="shelf-prompt" hidden></div>
+      <div class="shelf-prompt" hidden>
+        <span class="shelf-prompt-plate"><span class="shelf-prompt-keys">${keysText}</span><span class="shelf-prompt-count"></span></span>
+        <span class="shelf-touch-actions">${actions}</span>
+      </div>
       <form class="chat-bar" hidden>
         <input name="chat" maxlength="200" placeholder="${copy.chatPlaceholder}" />
         <button type="submit">${copy.send}</button>
       </form>
       <div class="panel" hidden></div>
     `
+    root.querySelectorAll<HTMLButtonElement>('[data-shelf-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const entry = SHELF_PROMPT_ACTIONS.find((item) => item.action === button.dataset.shelfAction)
+        if (!entry) {
+          return
+        }
+        runShelfAction(
+          entry.action,
+          { shelf: nearbyShelf, blocked: isPanelOpen() || isChatOpen() },
+          { openShelf, newBook },
+        )
+      })
+    })
   }
 
   const chatForm = () => root.querySelector('.chat-bar')
   const panel = () => root.querySelector('.panel')
   const shelfPrompt = () => root.querySelector('.shelf-prompt')
+  const isChatOpen = () => {
+    const chat = chatForm()
+    return chat instanceof HTMLFormElement && !chat.hidden
+  }
+  const isPanelOpen = () => {
+    const box = panel()
+    return box instanceof HTMLElement && !box.hidden
+  }
   const setChatVisible = (visible: boolean) => {
     const chat = chatForm()
     const hint = root.querySelector('.hint')
@@ -140,11 +176,15 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     }).join('')
     box.innerHTML = `
       <div class="shelf-case">
-        <h2>${copy.shelfTitle}</h2>
+        <h2 tabindex="-1">${copy.shelfTitle}</h2>
         ${rowHtml}
         <p class="lock-note">${copy.locked}</p>
       </div>
     `
+    const heading = box.querySelector('h2')
+    if (heading instanceof HTMLElement) {
+      heading.focus({ preventScroll: true })
+    }
     box.querySelectorAll('[data-read]').forEach((button) => {
       button.addEventListener('click', () => {
         const bookId = button.getAttribute('data-read')
@@ -211,6 +251,19 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     }
   }
 
+  const openShelf = (shelf: ShelfRecord) => {
+    if ((state.shelfBooks[shelf.id] ?? 0) === 0) {
+      toast(copy.emptyShelf)
+      return
+    }
+    net.send({ type: 'shelfOpen', shelfId: shelf.id })
+  }
+
+  const newBook = (shelf: ShelfRecord) => {
+    state.shelfId = shelf.id
+    showEditor()
+  }
+
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closePanels()
@@ -232,7 +285,7 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
     }
     if (event.key === 'Enter') {
       const chat = chatForm()
-      if (chat instanceof HTMLFormElement && chat.hidden && !isTyping(event)) {
+      if (chat instanceof HTMLFormElement && chat.hidden && !isTyping(event) && !isInteractive(event)) {
         event.preventDefault()
         setChatVisible(true)
         chat.querySelector('input')?.focus()
@@ -280,32 +333,27 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
         showBook(message)
       }
     },
-    openShelf: (shelf: ShelfRecord) => {
-      if ((state.shelfBooks[shelf.id] ?? 0) === 0) {
-        toast(copy.emptyShelf)
-        return
-      }
-      net.send({ type: 'shelfOpen', shelfId: shelf.id })
-    },
-    newBook: (shelf: ShelfRecord) => {
-      state.shelfId = shelf.id
-      showEditor()
-    },
+    openShelf,
+    newBook,
     setShelfPrompt: (shelf: ShelfRecord | null) => {
       const prompt = shelfPrompt()
       if (prompt instanceof HTMLElement) {
         const box = panel()
         const panelOpen = box instanceof HTMLElement && !box.hidden
         const visible = Boolean(shelf) && !panelOpen
+        nearbyShelf = visible ? shelf : null
         const wasHidden = prompt.hidden
         prompt.hidden = !visible
         if (!visible || !shelf) {
           prompt.classList.remove('pop-in')
           return
         }
-        const text = copy.shelfPrompt(state.shelfBooks[shelf.id] ?? 0)
-        const changed = prompt.textContent !== text
-        prompt.textContent = text
+        const countNode = prompt.querySelector('.shelf-prompt-count')
+        const text = copy.shelfCount(state.shelfBooks[shelf.id] ?? 0)
+        const changed = !(countNode instanceof HTMLElement) || countNode.textContent !== text
+        if (countNode instanceof HTMLElement) {
+          countNode.textContent = text
+        }
         if (wasHidden || changed) {
           prompt.classList.remove('pop-in')
           void prompt.offsetWidth
@@ -313,14 +361,8 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
         }
       }
     },
-    isChatOpen: () => {
-      const chat = chatForm()
-      return chat instanceof HTMLFormElement && !chat.hidden
-    },
-    isPanelOpen: () => {
-      const box = panel()
-      return box instanceof HTMLElement && !box.hidden
-    },
+    isChatOpen,
+    isPanelOpen,
     toast,
   }
 }
@@ -328,6 +370,11 @@ export const mountUi = (net: Net, onJoined: (name: string) => void) => {
 const isTyping = (event: KeyboardEvent) => {
   const target = event.target
   return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+}
+
+const isInteractive = (event: KeyboardEvent) => {
+  const target = event.target
+  return target instanceof Element && target.closest('button, a[href], select, input, textarea, [role="button"]') !== null
 }
 
 const escapeHtml = (value: string) =>

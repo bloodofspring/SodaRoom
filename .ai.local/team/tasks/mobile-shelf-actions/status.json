@@ -1,0 +1,19 @@
+{
+  "slug": "mobile-shelf-actions",
+  "intent": "feature",
+  "pipelineIndex": 5,
+  "currentAgent": null,
+  "state": "completed",
+  "metricsRunId": "mobile-shelf-actions-1798714479857-99e1b988b93f28",
+  "activeAttempts": {},
+  "phase": "done",
+  "awaitingHumanGate": false,
+  "parallelCompleted": [],
+  "updatedAt": "2026-12-31T11:15:43.298Z",
+  "lastCompletedAttempt": {
+    "attemptId": "mobile-shelf-actions-1798714479857-99e1b988b93f28:step-4:code-reviewer:attempt-1",
+    "completedAt": "2026-12-31T11:15:43.298Z"
+  },
+  "retryAfterFix": null,
+  "retryAfterFixStepIndex": null
+}

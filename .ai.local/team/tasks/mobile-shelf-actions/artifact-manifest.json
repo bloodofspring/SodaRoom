@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "slug": "mobile-shelf-actions",
+  "updatedAt": "2026-12-31T11:15:33.616Z",
+  "artifacts": [
+    {
+      "id": "routing",
+      "producer": "task-router",
+      "status": "completed",
+      "authoritativePaths": [
+        "pipeline.json",
+        "archive/2026-12-31/routing-notes.md"
+      ],
+      "acceptanceCriteriaIds": [],
+      "taskIds": [],
+      "receipt": {
+        "outcome": "completed",
+        "summary": "Router: intent feature, profile standard, L1, autonomy auto, linear pipeline task-analyst -> feature-developer -> build-verifier -> accessibility-reviewer -> code-reviewer",
+        "evidencePaths": [
+          ".ai.local/team/tasks/mobile-shelf-actions/goal.md"
+        ]
+      },
+      "timestamps": {
+        "createdAt": "2026-12-31T10:52:18.027Z",
+        "updatedAt": "2026-12-31T10:52:18.027Z",
+        "completedAt": "2026-12-31T10:52:18.027Z"
+      }
+    },
+    {
+      "id": "analysis",
+      "producer": "task-analyst",
+      "status": "completed",
+      "authoritativePaths": [
+        "brief.md",
+        "decomposition.md",
+        "archive/2026-12-31/ux-design.md"
+      ],
+      "acceptanceCriteriaIds": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "taskIds": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "receipt": {
+        "outcome": "completed",
+        "summary": "DoR sufficient: brief + ux-design (PASS_WITH_NOTES) + decomposition T1-T3; touch buttons via CSS (hover:none)+(pointer:coarse), count-only plate on touch, UI-side dispatch to ui.openShelf/ui.newBook through runShelfAction; clamp(8px,2.4vw,12px) plate; 5 client/src files; decisions D-12..D-19",
+        "evidencePaths": [
+          ".ai.local/team/tasks/mobile-shelf-actions/goal.md",
+          ".ai.local/team/tasks/mobile-shelf-actions/decisions.md"
+        ]
+      },
+      "timestamps": {
+        "createdAt": "2026-12-31T10:54:33.455Z",
+        "updatedAt": "2026-12-31T10:54:33.455Z",
+        "completedAt": "2026-12-31T10:54:33.455Z"
+      }
+    },
+    {
+      "id": "implementation",
+      "producer": "feature-developer",
+      "status": "completed",
+      "authoritativePaths": [
+        "implementation.md"
+      ],
+      "acceptanceCriteriaIds": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "taskIds": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "receipt": {
+        "outcome": "completed",
+        "summary": "Attempt-2 a11y fix round: H-1 Enter skips interactive targets, M-1 label-in-name copy, M-2 toast role=status/aria-live, M-3 focus shelf heading, L-1 reduced-motion; M-4 deferred; D-24..D-29; yarn lint and yarn test green (47 tests, 7 in shelf-actions.spec.ts)",
+        "evidencePaths": [
+          "client/src/ui.ts",
+          "client/src/copy.ts",
+          "client/src/style.css",
+          "client/src/shelf-actions.ts",
+          "client/src/shelf-actions.spec.ts"
+        ],
+        "attemptId": "mobile-shelf-actions-1798714479857-99e1b988b93f28:step-1:feature-developer:attempt-2"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-31T10:57:15.127Z",
+        "updatedAt": "2026-12-31T11:09:37.399Z",
+        "completedAt": "2026-12-31T11:09:37.399Z"
+      }
+    },
+    {
+      "id": "validation",
+      "producer": "build-verifier",
+      "status": "completed",
+      "authoritativePaths": [
+        "archive/2026-12-31/validation-report.md"
+      ],
+      "acceptanceCriteriaIds": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "taskIds": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "receipt": {
+        "outcome": "completed",
+        "summary": "Validation PASS: root yarn lint exit 0 (eslint + 4 workspaces tsc --noEmit), yarn test exit 0 (10 files / 46 tests incl. 6 new in client/src/shelf-actions.spec.ts); diff = 5 declared client/src files, WorldScene/main/server/shared untouched; AC-1..AC-12 verified (static CSS/DOM where no browser harness)",
+        "evidencePaths": [
+          "validation-report.md"
+        ],
+        "attemptId": "mobile-shelf-actions-1798714479857-99e1b988b93f28:step-2:build-verifier:attempt-1"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-31T11:04:00.722Z",
+        "updatedAt": "2026-12-31T11:04:00.722Z",
+        "completedAt": "2026-12-31T11:04:00.722Z"
+      }
+    },
+    {
+      "id": "a11y-review",
+      "producer": "accessibility-reviewer",
+      "status": "completed",
+      "authoritativePaths": [
+        "archive/2026-12-31/a11y-review.md"
+      ],
+      "acceptanceCriteriaIds": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "taskIds": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "receipt": {
+        "outcome": "completed",
+        "summary": "PASS_WITH_NOTES (attempt-2 re-review): H-1 Enter skips interactive targets (isInteractive guard ui.ts:286-293,375-378), M-1 label-in-name copy (copy.ts:34 + spec), M-2 toast role=status/aria-live (ui.ts:29-38), M-3 shelf heading focus (ui.ts:177-187), L-1 reduced-motion (style.css:485-490) all verified; keyboard F/N, Escape, Enter-to-chat on body/canvas, editor focus, desktop text unchanged; M-4 deferred as out-of-scope follow-up (D-29); yarn lint exit 0, yarn test 10 files / 47 tests green.",
+        "evidencePaths": [
+          "client/src/ui.ts",
+          "client/src/copy.ts",
+          "client/src/style.css",
+          "client/src/shelf-actions.ts",
+          "client/src/shelf-actions.spec.ts"
+        ],
+        "attemptId": "mobile-shelf-actions-1798714479857-99e1b988b93f28:step-3:accessibility-reviewer:attempt-2"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-31T11:06:16.138Z",
+        "updatedAt": "2026-12-31T11:12:04.629Z",
+        "completedAt": "2026-12-31T11:12:04.629Z"
+      }
+    },
+    {
+      "id": "review",
+      "producer": "code-reviewer",
+      "status": "completed",
+      "authoritativePaths": [
+        "archive/2026-12-31/review.md"
+      ],
+      "acceptanceCriteriaIds": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "taskIds": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "receipt": {
+        "outcome": "completed",
+        "summary": "APPROVED_WITH_NOTES: touch buttons dispatch via runShelfAction to the same ui.openShelf/ui.newBook wired to WorldScene onShelf/onNewBook with click-time panel/chat guard; desktop plate text byte-identical by derivation, buttons display:none off coarse-pointer query, keyboard F/N/Escape and WorldScene/main.ts untouched; a11y fix round D-24..D-29 verified; AC-1..AC-12 PASS; 4 nit findings (N-1 CSS hygiene, N-2 duplicated panel predicate, N-3 non-exhaustive dispatch, N-4 untested desktop-text derivation) no production round; fresh yarn lint exit 0, yarn test 10 files/47 tests exit 0",
+        "evidencePaths": [
+          ".ai.local/team/tasks/mobile-shelf-actions/review.md"
+        ],
+        "attemptId": "mobile-shelf-actions-1798714479857-99e1b988b93f28:step-4:code-reviewer:attempt-1"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-31T11:15:33.615Z",
+        "updatedAt": "2026-12-31T11:15:33.615Z",
+        "completedAt": "2026-12-31T11:15:33.615Z"
+      }
+    }
+  ]
+}
