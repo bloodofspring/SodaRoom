@@ -27,6 +27,11 @@ export const copy = {
   locked: 'После подписания книгу нельзя править',
   tooFar: 'Подойдите ближе к полке',
   shelfPrompt: (count: number) => `F — посмотреть · N — книга · ${bookCountLabel(count)}`,
+  shelfCount: (count: number) => bookCountLabel(count),
+  shelfActionView: 'Смотреть',
+  shelfActionNew: 'Книга',
+  shelfActionViewLabel: 'Посмотреть книги на полке',
+  shelfActionNewLabel: 'Книга — создать новую книгу',
   untitled: 'Нельзя создать безымянную книгу',
   hint: 'WASD или клик — идти, Enter — чат, F — полка или закрыть, N — новая книга',
 } as const

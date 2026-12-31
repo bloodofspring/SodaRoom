@@ -1,0 +1,93 @@
+{
+  "slug": "mobile-shelf-actions",
+  "intent": "feature",
+  "specMode": "consume",
+  "profile": "standard",
+  "autonomy": {
+    "mode": "auto",
+    "answerPolicy": "recommended",
+    "stopOn": [
+      "destructive",
+      "auth-payments-pii-compliance",
+      "public-contract-without-source-of-truth",
+      "missing-external-source",
+      "goal-change-or-scope-expansion",
+      "conflicting-acceptance-criteria",
+      "repeated-gate-failure"
+    ],
+    "maxRetriesPerGate": 2
+  },
+  "routingDecision": {
+    "complexity": "moderate",
+    "riskFlags": [
+      "behavior-regression",
+      "broad-test-surface"
+    ],
+    "routingReasons": [
+      "Repo reality verified: yarn-workspaces monorepo (client/, server/, shared/), not a Next.js app/ tree. Target is the Vite + Phaser + vanilla TS client; the preset Next.js layer rules and app/ commands do not apply — build-verifier must run the repo scripts from the root (yarn lint:js + type-check via yarn lint, yarn test).",
+      "Task level L1 (2-10 files, one subsystem client/): UI overlay client/src/ui.ts, styling client/src/style.css, copy client/src/copy.ts, plus possible wiring in client/src/game/WorldScene.ts and client/src/main.ts. No data-flow/boundary change, no compliance/analytics/SSR surface, well under 10 files → no OpenSpec change.",
+      "Profile standard: bounded feature with explicit AC (goal.md), but the touch buttons need a small cross-module contract (ui.ts shelf prompt → new action callbacks through main.ts into WorldScene interactQueued/newBookQueued), so an analyst brief + decomposition is kept and reviewer is kept.",
+      "Required-signal UX AC: the AC enumerate device states and visibility states (near shelf / panel open / keyboard-less device). task-analyst must load the ux-design skill in synthesize mode (no extra pipeline step, default analyst model).",
+      "behavior-regression flag: keyboard F/N handling (WorldScene keydown → interactQueued/newBookQueued) and the desktop hint text must stay identical; the mobile buttons must reuse the same queue paths rather than fork logic.",
+      "No Figma URL, no figma.com reference, no mockup artifact in repo, and client/src/ui.ts is not an app/src/ui/** component catalog → mockup-reviewer skipped; post-implementation AC/visual conformance is covered by accessibility-reviewer and code-reviewer.",
+      "accessibility-reviewer added after build-verifier: new on-screen tap targets, dynamic visibility, ARIA labels/live-region copy and contrast on coarse-pointer viewports.",
+      "No solution-architect (single client package, wiring is local and reversible), no api-contract-reviewer (server protocol untouched), no security-reviewer (no auth/secrets/DOM injection), no tech-writer (no docs requested).",
+      "qa-tester / e2e skipped: no e2e harness in this repo (vitest unit specs colocated at client/src/*.spec.ts); test coverage is assigned to feature-developer with scope unit-in-dev.",
+      "Autonomy auto: human gates suppressed; quality gates kept (task-analyst, build-verifier, accessibility-reviewer, code-reviewer)."
+    ],
+    "estimatedWorkPackages": 2,
+    "openDecisionCount": 0
+  },
+  "summary": "Touch-device shelf actions (F/N buttons) on the shelf prompt plate, with viewport-scaled, smaller shelf info plate",
+  "steps": [
+    {
+      "agent": "task-analyst",
+      "label": "Clarify requirements, write brief + decomposition (load ux-design skill; repo is Vite+Phaser client, not app/)"
+    },
+    {
+      "agent": "feature-developer",
+      "label": "Implement touch shelf buttons + responsive plate, add vitest specs",
+      "scope": "unit-in-dev"
+    },
+    {
+      "agent": "build-verifier",
+      "label": "Validation gate: yarn lint (eslint + type-check) and yarn test from repo root"
+    },
+    {
+      "agent": "accessibility-reviewer",
+      "label": "A11y review of mobile shelf action buttons and responsive prompt"
+    },
+    {
+      "agent": "code-reviewer",
+      "label": "Code review"
+    }
+  ],
+  "humanGates": [],
+  "autoChain": true,
+  "skipped": [
+    {
+      "agent": "mockup-reviewer",
+      "reason": "No figma.com URL and no mockup/design file in repo to review; client/src/ui.ts is not an app/src/ui/** component catalog. Design direction is specified in-prompt; post-implementation AC fidelity is covered by accessibility-reviewer + code-reviewer."
+    },
+    {
+      "agent": "solution-architect",
+      "reason": "Single client package; wiring stays inside existing ui.ts/main.ts/WorldScene.ts callbacks and is reversible. No boundary or public contract change."
+    },
+    {
+      "agent": "api-contract-reviewer",
+      "reason": "Server protocol (shared/ + server/) is unchanged — non-goal in goal.md."
+    },
+    {
+      "agent": "security-reviewer",
+      "reason": "No auth, secrets, forms submitted to external origin, or new DOM injection surface; copy text is static constants."
+    },
+    {
+      "agent": "qa-tester",
+      "reason": "No e2e harness in repo (no Playwright config); vitest unit specs are owned by feature-developer with scope unit-in-dev."
+    },
+    {
+      "agent": "tech-writer",
+      "reason": "No documentation or changelog requested."
+    }
+  ]
+}

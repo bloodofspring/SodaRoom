@@ -1,0 +1,66 @@
+{
+  "paths": [
+    "client/src/ui.ts",
+    "client/src/style.css",
+    "client/src/copy.ts",
+    "client/src/game/WorldScene.ts",
+    "client/src/main.ts",
+    "client/src/shelf-actions.ts",
+    "client/src/shelf-actions.spec.ts",
+    ".ai.local/team/tasks/mobile-shelf-actions/a11y-review.md"
+  ],
+  "chains": [
+    {
+      "for": "client/src/ui.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/style.css",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/copy.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/WorldScene.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/main.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/shelf-actions.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/shelf-actions.spec.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/mobile-shelf-actions/a11y-review.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    }
+  ],
+  "read": [
+    ".ai.local/conventions.md",
+    ".ai.local/rules/task-levels.md"
+  ]
+}

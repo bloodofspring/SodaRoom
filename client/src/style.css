@@ -61,8 +61,12 @@ body {
 .gate,
 .chat-bar,
 .toast,
-.hint,
-.shelf-prompt {
+.hint {
+  pointer-events: auto;
+}
+
+.shelf-prompt-plate,
+.shelf-touch-actions {
   pointer-events: auto;
 }
 
@@ -91,7 +95,7 @@ body {
 .gate form,
 .panel,
 .toast,
-.shelf-prompt {
+.shelf-prompt-plate {
   border: 4px solid #000;
   box-shadow: 0 0 0 4px #6d5a8d;
 }
@@ -372,32 +376,78 @@ body {
   display: none !important;
 }
 
-.hint,
-.shelf-prompt {
+.hint {
   position: absolute;
   left: 12px;
+  right: 12px;
+  bottom: 12px;
   font-size: 8px;
   line-height: 1.6;
   color: #cbb;
 }
 
-.hint {
-  right: 12px;
-  bottom: 12px;
-}
-
 .shelf-prompt {
+  position: absolute;
   left: 50%;
   bottom: 48px;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(4px, 1.5vw, 8px);
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.shelf-prompt-plate {
+  pointer-events: auto;
   background: rgba(42, 36, 24, 0.62);
   color: #f0d36b;
-  padding: 6px 10px;
+  padding: clamp(4px, 1.4vw, 8px) clamp(6px, 2vw, 12px);
   max-width: min(86vw, 420px);
   white-space: normal;
   text-align: center;
-  font-size: 16px;
+  font-size: clamp(8px, 2.4vw, 12px);
   line-height: 1.5;
+}
+
+.shelf-prompt-keys {
+  display: inline;
+}
+
+.shelf-touch-actions {
+  display: none;
+}
+
+.shelf-touch-button {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 4px solid #000;
+  font-size: clamp(8px, 2.2vw, 10px);
+  line-height: 1.4;
+  padding: 8px 10px;
+  image-rendering: pixelated;
+}
+
+.shelf-touch-button:focus-visible {
+  outline: 2px solid #f0d36b;
+  outline-offset: 3px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .shelf-prompt-keys {
+    display: none;
+  }
+
+  .shelf-touch-actions {
+    display: inline-flex;
+    gap: clamp(4px, 1.5vw, 8px);
+  }
 }
 
 .toast {
@@ -430,6 +480,13 @@ body {
 .toast.pop-in,
 .shelf-prompt.pop-in {
   animation: pop-in 480ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast.pop-in,
+  .shelf-prompt.pop-in {
+    animation: none;
+  }
 }
 
 input,
