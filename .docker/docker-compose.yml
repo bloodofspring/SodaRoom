@@ -1,4 +1,4 @@
-name: bonesofspring
+name: sodoroom
 
 services:
   app-dev:
@@ -6,21 +6,27 @@ services:
       context: ..
       dockerfile: .docker/Dockerfile.development
     volumes:
-      - ../app:/app
+      - ../:/app
       - /app/node_modules
     ports:
-      - "3000:3000"
+      - "3001:3001"
+      - "5173:5173"
     environment:
       - NODE_ENV=development
     restart: unless-stopped
 
   app-prod:
-    image: bonesofspring/bonesofspring:latest
-    container_name: bonesofspring
+    image: ${DOCKERHUB_USERNAME:-sodoroom}/sodoroom:latest
+    container_name: sodoroom
     restart: always
     ports:
       - "3001:3000"
     environment:
-      # NEXT_PUBLIC_* is inlined at image build time (see Dockerfile.production);
-      # runtime environment entries for it are inert. Pass the build arg in CI.
       - NODE_ENV=production
+      - PORT=3000
+      - SODOROOM_DB=/data/sodoroom.sqlite
+    volumes:
+      - sodoroom-data:/data
+
+volumes:
+  sodoroom-data:

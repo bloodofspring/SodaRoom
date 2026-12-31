@@ -1,55 +1,27 @@
 FROM node:26-alpine AS base
 WORKDIR /app
-
 RUN npm install -g corepack \
   && corepack enable \
   && corepack prepare yarn@1.22.22 --activate
 
-# Install dependencies only when needed
 FROM base AS deps
-COPY app/package.json app/yarn.lock* app/package-lock.json* ./
+COPY package.json yarn.lock ./
+COPY shared/package.json shared/package.json
+COPY server/package.json server/package.json
+COPY client/package.json client/package.json
+COPY tools/generate-map/package.json tools/generate-map/package.json
 RUN yarn install --frozen-lockfile
 
-# Rebuild the source code only when needed
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY app/ .
+FROM deps AS builder
+COPY . .
+RUN yarn workspace @sodoroom/client build
 
-# Set environment variables
-ENV NEXT_TELEMETRY_DISABLED 1
-ENV NODE_ENV production
-
-# NEXT_PUBLIC_* is inlined at build time; a URL change requires a new image.
-ARG NEXT_PUBLIC_API_BASE_URL=""
-ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
-
-# Build the application
-RUN yarn build
-
-# Production image, copy all the files and run next
 FROM base AS runner
 WORKDIR /app
-
-ENV NODE_ENV production
-ENV NEXT_TELEMETRY_DISABLED 1
-
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-# Copy next.config.js
-COPY --from=builder /app/next.config.ts ./
-COPY --from=builder /app/public ./public
-
-# Automatically leverage output traces to reduce image size
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV SODOROOM_DB=/data/sodoroom.sqlite
+COPY --from=builder /app /app
+RUN mkdir -p /data
 EXPOSE 3000
-
-ENV PORT 3000
-
-# Start the application
-CMD ["node", "server.js"] 
+CMD ["yarn", "workspace", "@sodoroom/server", "start"]

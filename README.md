@@ -1,34 +1,34 @@
-# bonesofspring-main
+# SodaRoom
 
-## CI/CD Pipeline
+Браузерный 2D-мир: одна статичная карта, аватар после ввода имени, чат над головой, стрелки к другим игрокам и книги на полках.
 
-This project uses GitHub Actions for continuous integration and continuous deployment:
+## Requirements
 
-- **For Pull Requests**: Build, lint, and test workflows run automatically
-- **For Merges to Master**: Build, lint, test, and deployment to VPS via Docker
+- Node.js from `.nvmrc`
+- Yarn 1.22
 
-### Setting up the Project
+## Setup
 
-1. Clone the repository
-2. Install dependencies:
-   ```
-   cd app
-   yarn install
-   ```
-3. Run development server:
-   ```
-   yarn dev
-   ```
+```bash
+yarn install
+yarn generate-map
+yarn test
+```
 
-### GitHub Secrets Required for Deployment
+Development (two processes):
 
-Set the following secrets in your GitHub repository settings:
+```bash
+yarn workspace @sodoroom/server dev
+yarn workspace @sodoroom/client dev
+```
 
-- `DOCKER_USERNAME`: Your Docker Hub username
-- `DOCKER_PASSWORD`: Your Docker Hub password or access token
-- `VPS_HOST`: The hostname or IP address of your VPS
-- `VPS_USERNAME`: SSH username for your VPS
-- `VPS_SSH_KEY`: SSH private key for accessing your VPS
-- `PROJECT_PATH`: Path on the VPS where the project files are located
+Open http://localhost:5173
 
-See `.github/README.md` for more details on the CI/CD configuration.
+Production:
+
+```bash
+yarn build
+PORT=3000 yarn start
+```
+
+Карта генерируется один раз и лежит в `data/map/`. Книги пишутся в `data/sodoroom.sqlite`.

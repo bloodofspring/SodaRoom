@@ -1,0 +1,11 @@
+{
+  "seed": 20261228,
+  "width": 512,
+  "height": 512,
+  "tileSize": 32,
+  "chunkSize": 32,
+  "spawnTx": 20,
+  "spawnTy": 17,
+  "chunkCountX": 16,
+  "chunkCountY": 16
+}

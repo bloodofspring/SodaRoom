@@ -1,1 +1,0 @@
-export { LoginNotice } from './LoginNotice'

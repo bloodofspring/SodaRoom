@@ -1,48 +1,25 @@
-# Docker Configuration for BonesOfSpring
+# Docker
 
-This directory contains Docker configuration files for both development and production environments.
+One container serves the static client, map chunks, and WebSocket `/ws`. SQLite lives on the `sodoroom-data` volume.
 
 ## Development
-
-To start the development environment:
 
 ```bash
 docker compose -f .docker/docker-compose.yml up app-dev
 ```
 
-This will:
-- Build the development Docker image
-- Mount your local `app` directory into the container
-- Start the Next.js development server with hot-reloading
-- Make the app available at http://localhost:3000
+Vite: http://localhost:5173. Game server: http://localhost:3001.
 
 ## Production
 
-To start the production environment:
-
 ```bash
-docker compose -f .docker/docker-compose.yml up app-prod
+DOCKERHUB_USERNAME=sodoroom docker compose -f .docker/docker-compose.yml up app-prod
 ```
 
-This will:
-- Build a multi-stage production Docker image
-- Run the optimized Next.js application in SSR mode
-- Make the app available at http://localhost:3000
+The image listens on port 3000 inside the container and is published as `3001:3000`. Reverse proxy should terminate HTTPS and forward `/ws`.
 
-## Building images separately
-
-You can also build the images separately:
+## Build
 
 ```bash
-# Build development image
-docker build -t bonesofspring-dev -f .docker/Dockerfile.development .
-
-# Build production image
-docker build -t bonesofspring-prod -f .docker/Dockerfile.production .
+docker build -t sodoroom/sodoroom:latest -f .docker/Dockerfile.production .
 ```
-
-## Notes
-
-- The production build uses Next.js's `standalone` output option for optimized container size
-- Node.js 26 (`node:26-alpine`) is used in both environments; yarn is installed via corepack
-- For production deployments, you may want to adjust resource limits in the docker-compose.yml file 

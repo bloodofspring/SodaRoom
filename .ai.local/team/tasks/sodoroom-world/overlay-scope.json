@@ -1,0 +1,248 @@
+{
+  "paths": [
+    ".",
+    "client",
+    "server",
+    "shared",
+    "tools",
+    "data",
+    "openspec",
+    "package.json",
+    "client/src/game/WorldScene.ts",
+    "shared/src/constants.ts",
+    "tools/generate-map/src/generate.ts",
+    "client/src/style.css",
+    "client/src/game/BootScene.ts",
+    "client/src/main.ts",
+    "client/src/game/env-art.ts",
+    "client/src/game/env-atlas.ts",
+    "client/public/assets/env/atlas.png",
+    "client/public/assets/env/CREDITS.md",
+    "tools/generate-map/src/templates.ts",
+    "client/src/ui.ts",
+    "shared/src/pathfinding.ts",
+    "client/src/book-look.ts",
+    ".ai.local/team/tasks/sodoroom-world/prompt-log.md",
+    "client/src/copy.ts",
+    "shared/src/collision.spec.ts",
+    "server/src/world.ts",
+    "client/src",
+    "client/index.html",
+    "tools/generate-map",
+    "shared/src",
+    "server/src",
+    "client/src/map-loader.ts",
+    "shared/src/spawn.ts",
+    "data/map/manifest.json"
+  ],
+  "chains": [
+    {
+      "for": ".",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "server",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "data",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "openspec",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "package.json",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/WorldScene.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/constants.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools/generate-map/src/generate.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/style.css",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/BootScene.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/main.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/env-art.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/game/env-atlas.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/public/assets/env/atlas.png",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/public/assets/env/CREDITS.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools/generate-map/src/templates.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/ui.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/pathfinding.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/book-look.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": ".ai.local/team/tasks/sodoroom-world/prompt-log.md",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/copy.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/collision.spec.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "server/src/world.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/index.html",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "tools/generate-map",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "server/src",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "client/src/map-loader.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "shared/src/spawn.ts",
+      "overlays": [
+        ".ai.local"
+      ]
+    },
+    {
+      "for": "data/map/manifest.json",
+      "overlays": [
+        ".ai.local"
+      ]
+    }
+  ],
+  "read": [
+    ".ai.local/conventions.md",
+    ".ai.local/rules/task-levels.md"
+  ]
+}

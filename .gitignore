@@ -1,1 +1,10 @@
-/.idea/
+node_modules/
+dist/
+coverage/
+.DS_Store
+.idea/
+data/sodoroom.sqlite
+data/sodoroom.sqlite-*
+*.log
+client/dist/
+server/dist/

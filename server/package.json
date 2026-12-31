@@ -1,0 +1,17 @@
+{
+  "name": "@sodoroom/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "PORT=3001 tsx watch src/index.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx src/index.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sodoroom/shared": "0.1.0",
+    "tsx": "^4.21.0",
+    "ws": "^8.18.3"
+  }
+}

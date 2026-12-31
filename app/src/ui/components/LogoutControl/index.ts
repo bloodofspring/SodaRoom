@@ -1,1 +1,0 @@
-export { LogoutControl } from './LogoutControl'
