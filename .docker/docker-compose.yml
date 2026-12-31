@@ -20,7 +20,7 @@ services:
     container_name: sodoroom
     restart: always
     ports:
-      - "3001:3000"
+      - "3002:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
